@@ -1,10 +1,9 @@
 import { rawSharedData } from './shared-data';
-import { validateSharedData } from './validate-dataset';
+import type { SharedData } from '../domain/types';
 import { selectionIdentity } from '../domain/pokemon-selection';
 
-const checked = validateSharedData(rawSharedData);
-if (!checked.ok) throw new Error(checked.error.map(e => `${e.fieldPath} [${e.recordId ?? 'dataset'}]: ${e.message}`).join('\n'));
-export const sharedData = checked.value;
+// Shared JSON is validated together with the games by data:check.
+export const sharedData = rawSharedData as SharedData;
 export const pokemonById = new Map(sharedData.pokemon.map(p => [p.id, p]));
 export const pokemonIdentity = (id: string) => selectionIdentity(sharedData, id);
 export const pokemonNames = new Map([...sharedData.pokemon.map(pokemon => [pokemon.id, pokemon.name] as const),
