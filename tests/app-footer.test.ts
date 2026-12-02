@@ -14,7 +14,7 @@ it('keeps only the session guidance, credits, fan attribution, and a way back', 
   const html = renderFooter();
   expect(html).toContain('<footer class="app-footer">');
   expect(html).toContain('Route Six');
-  expect(html).toContain('Plans reset when you reload. Export a PNG to keep your team.');
+  expect(html).toContain('This browser keeps your plan. Copy a link to open it elsewhere.');
   expect(html).toContain('Unofficial fan project');
   expect(html).toContain('The Pokémon Company');
   expect(html).toContain('href="#main"');
