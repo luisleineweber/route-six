@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "validators:compile": "tsx scripts/compile-validators.ts",
+    "partner-versions:compile": "tsx scripts/compile-partner-versions.ts",
     "predev": "npm run validators:compile",
     "pretest": "npm run validators:compile",
-    "prebuild": "npm run validators:compile",
+    "prebuild": "npm run validators:compile && npm run partner-versions:compile",
     "dev": "vite --host 0.0.0.0",
     "build": "npm run data:check && tsc -b && vite build && vite build --ssr src/entry-server.tsx && tsx scripts/prerender.ts",
     "preview": "vite preview --host 127.0.0.1",

@@ -7,6 +7,7 @@ import { fusionInstruction } from '../../components/form-change-presentation';
 import { tradeInstructions } from '../../components/trade-presentation';
 import { itemSourceInstructions } from '../../components/item-source-presentation';
 import { isExclusionBlocker } from '../../domain/availability/exclusions';
+import { partnerVersionName } from '../../data/partner-versions';
 import type { AcquisitionPath, AvailabilitySnapshot, Evolution, GameData, PokemonSource } from '../../domain/types';
 
 export interface EvolutionStage {
@@ -124,7 +125,9 @@ export function progressContent(game: GameData, snapshot: AvailabilitySnapshot, 
     !best || compareProgressPaths(game, candidate, best) < 0 ? candidate : best, null);
   if (!path) {
     const exclusion = entry.blockers.find(isExclusionBlocker);
-    const explanation = exclusion?.code === 'other-version'
+    const partner = exclusion?.code === 'other-version' ? partnerVersionName(game.game.id, id) : null;
+    const explanation = partner ? `Found in ${partner}. Player trades are excluded from this planner.`
+      : exclusion?.code === 'other-version'
       ? 'Requires another game version or a player trade. Player trades are excluded from this planner.'
       : exclusion?.code === 'external-event'
         ? 'Requires an external distribution event. These events are excluded from this planner.'

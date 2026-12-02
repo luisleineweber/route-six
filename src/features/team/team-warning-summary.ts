@@ -1,4 +1,5 @@
 import type { AvailabilitySnapshot, TeamWarning } from '../../domain/types';
+import { partnerVersionName } from '../../data/partner-versions';
 
 const reasonSummaries = {
   'other-version': { title: 'Not obtainable in this game', message: null },
@@ -26,6 +27,8 @@ export function groupTeamWarnings(snapshot: AvailabilitySnapshot, warnings: Team
     } else if (warning.code === 'unavailable') {
       if (blocker && blocker.code in reasonSummaries) {
         ({ title, message } = reasonSummaries[blocker.code as keyof typeof reasonSummaries]);
+        const partner = blocker.code === 'other-version' ? partnerVersionName(snapshot.query.gameId, id!) : null;
+        if (partner) message = `Found in ${partner}.`;
       } else {
         title = blocker?.code === 'level-limit' ? 'Above the level limit' : 'Requirement not met';
         message = blocker?.message ?? 'No source meets the selected progress and level limit.';

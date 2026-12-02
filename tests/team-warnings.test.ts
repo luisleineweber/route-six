@@ -46,16 +46,16 @@ describe('team access warnings', () => {
   it('groups repeated issues with the reason before its Pokémon controls', () => {
     const snapshot = blocked([
       ['spiritomb', 'other-version', 'Long source review for Spiritomb.'],
-      ['bastiodon', 'other-version', 'Long source review for Bastiodon.'],
+      ['bulbasaur', 'other-version', 'Long source review for Bulbasaur.'],
       ['alakazam', 'player-trade', 'Evolve kadabra by trading with another player. Player trades are excluded.'],
     ]);
-    const html = render(snapshot, ['spiritomb', 'bastiodon', 'alakazam']);
+    const html = render(snapshot, ['spiritomb', 'bulbasaur', 'alakazam']);
     expect(html).toContain('3 Pokémon unavailable for this plan');
     expect(html.match(/<li>/g)).toHaveLength(2);
     expect(html.match(/Not obtainable in this game/g)).toHaveLength(1);
     expect(html.indexOf('Not obtainable in this game')).toBeLessThan(html.indexOf('View Spiritomb access details'));
     expect(html.indexOf('Player trade required')).toBeLessThan(html.indexOf('View Alakazam access details'));
-    for (const name of ['Spiritomb', 'Bastiodon', 'Alakazam']) {
+    for (const name of ['Spiritomb', 'Bulbasaur', 'Alakazam']) {
       expect(html).toContain(`aria-label="View ${name} access details"`);
     }
     expect(html.match(/aria-haspopup="dialog"/g)).toHaveLength(3);

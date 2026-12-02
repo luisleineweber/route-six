@@ -1,0 +1,89 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { dataset } from './local-data';
+import type { AvailabilitySnapshot, GameData } from '../src/domain/types';
+import { partnerOnlySelectionIds, partnerVersionIndex } from '../src/domain/partner-versions';
+import { partnerGameId } from '../src/data/game-catalogue';
+import { partnerVersionName } from '../src/data/partner-versions';
+import generatedIndex from '../src/data/partner-version-index.json';
+import { groupTeamWarnings } from '../src/features/team/team-warning-summary';
+import { checkTeam } from '../src/domain/team/check-team';
+import { progressContent } from '../src/features/export/progress-content';
+import { AcquisitionDetails } from '../src/components/AcquisitionDetails';
+import { GameContext } from '../src/features/planner/GameContext';
+import { excludesSelection } from '../src/domain/availability/exclusions';
+
+const game = (id: string) => dataset.games.find(entry => entry.game.id === id)!;
+
+function unavailable(data: GameData, ids: string[]): AvailabilitySnapshot {
+  return {
+    query: { gameId: data.game.id, milestoneId: data.game.planner!.defaultMilestoneId, respectLevelLimit: false },
+    levelLimit: null, paths: {}, choiceGroups: [], resourceLimits: {},
+    entries: Object.fromEntries(ids.map(id => {
+      const exclusion = data.exclusions.find(rule => excludesSelection(rule, { pokemonId: id }))!;
+      return [id, { pokemonId: id, status: 'unavailable', currentPathIds: [], futurePathIds: [], firstMilestoneIds: [],
+        blockers: [{ code: exclusion.reason, relatedId: id, message: exclusion.explanation }] }];
+    })),
+  };
+}
+
+describe('partner version hints', () => {
+  it('pairs only the games that have a partner version', () => {
+    expect(partnerGameId('ruby')).toBe('sapphire');
+    expect(partnerGameId('sapphire')).toBe('ruby');
+    expect(partnerGameId('lets-go-eevee')).toBe('lets-go-pikachu');
+    for (const id of ['yellow', 'crystal', 'emerald', 'platinum']) expect(partnerGameId(id)).toBeNull();
+  });
+
+  it('hints a real version exclusive but not a species that neither version has natively', () => {
+    const ids = partnerOnlySelectionIds(game('ruby'), game('sapphire'));
+    expect(ids).toContain('lotad');
+    expect(ids).toContain('seviper');
+    expect(ids).not.toContain('bulbasaur');
+    expect(partnerOnlySelectionIds(game('sapphire'), game('ruby'))).toEqual(expect.arrayContaining(['seedot', 'zangoose']));
+    expect(partnerOnlySelectionIds(game('sapphire'), game('ruby'))).not.toContain('ivysaur');
+  });
+
+  it('does not count a player-trade evolution in the partner version as native', () => {
+    const ids = partnerOnlySelectionIds(game('gold'), game('silver'));
+    expect(ids).toContain('ledyba');
+    expect(ids).not.toContain('gengar');
+    expect(ids).not.toContain('alakazam');
+  });
+
+  it('keeps the generated build index equal to the game data', () => {
+    expect(generatedIndex, 'Run npm run partner-versions:compile').toEqual(partnerVersionIndex(dataset.games, partnerGameId));
+    expect(partnerVersionName('ruby', 'lotad')).toBe('Pokémon Sapphire');
+    expect(partnerVersionName('ruby', 'bulbasaur')).toBeNull();
+    expect(partnerVersionName('emerald', 'lotad')).toBeNull();
+  });
+
+  it('names the partner version in the team warning only for its exclusives', () => {
+    const snapshot = unavailable(game('ruby'), ['lotad', 'bulbasaur']);
+    const groups = groupTeamWarnings(snapshot, checkTeam(snapshot, ['lotad', 'bulbasaur'], 'current-progress').warnings);
+    expect(groups).toEqual([
+      { title: 'Not obtainable in this game', message: 'Found in Pokémon Sapphire.', pokemonIds: ['lotad'] },
+      { title: 'Not obtainable in this game', message: null, pokemonIds: ['bulbasaur'] },
+    ]);
+  });
+
+  it('names the partner version in the PNG export only for its exclusives', () => {
+    const snapshot = unavailable(game('ruby'), ['lotad', 'bulbasaur']);
+    expect(progressContent(game('ruby'), snapshot, 'lotad').missingSource).toEqual({
+      title: 'Not obtainable in Ruby',
+      explanation: 'Found in Pokémon Sapphire. Player trades are excluded from this planner.',
+    });
+    expect(progressContent(game('ruby'), snapshot, 'bulbasaur').missingSource!.explanation)
+      .toBe('Requires another game version or a player trade. Player trades are excluded from this planner.');
+  });
+
+  it('names the partner version in the details only for its exclusives', () => {
+    const snapshot = unavailable(game('ruby'), ['lotad', 'bulbasaur']);
+    const render = (id: string) => renderToStaticMarkup(createElement(GameContext, { value: game('ruby') },
+      createElement(AcquisitionDetails, { id, snapshot, progressPage: true, canAdd: true,
+        onClose: () => {}, onAdd: () => {}, onSwap: () => {}, onNavigate: () => {} })));
+    expect(render('lotad')).toContain('Not obtainable in Ruby. Found in Pokémon Sapphire.');
+    expect(render('bulbasaur')).not.toContain('Found in');
+  });
+});
