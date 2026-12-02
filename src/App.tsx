@@ -41,7 +41,7 @@ export default function App({ initialGame }: { initialGame: GameData }) {
   const teamSlots = useRef<HTMLDivElement>(null);
   const progressUnavailable = page === 'progress' && game.game.planner === null;
   const progressPage = page === 'progress' && !progressUnavailable;
-  const {snapshot,loading,error} = useAvailability(state, progressPage);
+  const {snapshot,loading,error} = useAvailability(state, game, progressPage);
   const gameOption = gameCatalogue.find(option => option.id === state.gameId)!;
   useEffect(() => {
     const root = document.documentElement.style;

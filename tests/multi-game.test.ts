@@ -112,7 +112,7 @@ describe('Separate game loading', () => {
     const first = validGame('first');
     const second = validGame('second');
     second.sources[0].requirements = milestone('gate');
-    const load = createGameLoader(sharedData, { first: async () => first, second: async () => second });
+    const load = createGameLoader({ first: async () => first, second: async () => second });
     const checked = await Promise.all([load('first'), load('second')]);
     expect(checked.every(result => result.ok)).toBe(true);
     const data = { ...sharedData, games: checked.flatMap(result => result.ok ? [result.value] : []) };
@@ -127,7 +127,7 @@ describe('Separate game loading', () => {
   it('loads only the requested game, caches it, and shares concurrent requests', async () => {
     let firstLoads = 0;
     let secondLoads = 0;
-    const load = createGameLoader(sharedData, {
+    const load = createGameLoader({
       first: async () => { firstLoads++; return validGame('first'); },
       second: async () => { secondLoads++; return validGame('second'); },
     });
@@ -141,9 +141,9 @@ describe('Separate game loading', () => {
     expect(secondLoads).toBe(1);
   });
 
-  it('reports invalid game data without preventing another game from loading', async () => {
-    const load = createGameLoader(sharedData, {
-      broken: async () => ({ game: { id: 'broken' } }),
+  it('reports missing game metadata without preventing another game from loading', async () => {
+    const load = createGameLoader({
+      broken: async () => ({}),
       good: async () => validGame('good'),
     });
     const broken = await load('broken');
@@ -153,7 +153,7 @@ describe('Separate game loading', () => {
   });
 
   it('reports unregistered games and registry mismatches', async () => {
-    const load = createGameLoader(sharedData, { registered: async () => validGame('different') });
+    const load = createGameLoader({ registered: async () => validGame('different') });
     expect(await load('missing')).toEqual({ ok: false, error: { code: 'unknown-game', gameId: 'missing' } });
     expect(await load('toString')).toEqual({ ok: false, error: { code: 'unknown-game', gameId: 'toString' } });
     const result = await load('registered');
@@ -163,7 +163,7 @@ describe('Separate game loading', () => {
 
   it('reports a load failure and permits a later retry', async () => {
     let fail = true;
-    const load = createGameLoader(sharedData, { retry: async () => {
+    const load = createGameLoader({ retry: async () => {
       if (fail) throw new Error('Chunk could not load');
       return validGame('retry');
     } });
