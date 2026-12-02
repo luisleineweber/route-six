@@ -71,7 +71,7 @@ describe('search page output', () => {
     const names = gameCatalogue.filter(game => Object.hasOwn(progressGameLoaders, game.id))
       .map(game => game.name.replace('Pokémon ', ''));
     expect(summary.split(/\r?\n/)).toContain(`- Both planners: ${names.join(', ')}`);
-    expect(summary).toContain('Plans reset when the page reloads.');
+    expect(summary).toContain('The browser keeps the plan between visits.');
     expect(summary).toContain('unofficial fan project');
   });
 

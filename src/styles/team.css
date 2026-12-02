@@ -68,6 +68,9 @@
 .section-heading.planner-heading { align-items: center; flex-wrap: nowrap; }
 .planner-heading h1 { min-width: 0; }
 .planner-heading .team-export { flex-shrink: 0; }
+.planner-actions { display: flex; flex-shrink: 0; align-items: flex-start; gap: 0.5rem; }
+/* On phones the button shows only its icon. Keep a full touch target. */
+.copy-link-button { min-width: 2.75rem; }
 .planner-heading .secondary-button { white-space: nowrap; }
 .planner-heading .team-export { margin-bottom: 0; }
 .team-export { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 1rem; margin-bottom: 1rem; }

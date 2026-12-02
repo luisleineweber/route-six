@@ -80,6 +80,9 @@ The Team Planner shows team slots, type analysis, and a simple catalogue.
 Keep progress settings, access status, sources, and level limits in the
 Progress Planner. Start the Progress Planner at Victory Road with the Current
 progress target. Keep the team and progress settings when the view changes.
+The browser keeps the plan between visits. Put Copy link before the PNG export
+in the page heading; on phones it shows only its icon. When a saved plan or a
+plan link cannot open, show one short notice above the planner.
 
 Show Progress Planner settings in a top bar below the page heading and before
 the team slots and catalogue. Wrap controls into rows on narrow screens. Both modes use the full
