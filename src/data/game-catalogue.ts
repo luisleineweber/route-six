@@ -34,6 +34,19 @@ export const gameGroups = generations.map((_, index) => ({
   games: gameCatalogue.filter(game => game.generation === index + 1),
 }));
 
+// Paired versions share a region but each has its own version exclusives.
+const partnerPairs = [
+  ['red', 'blue'], ['gold', 'silver'], ['ruby', 'sapphire'], ['firered', 'leafgreen'],
+  ['heartgold', 'soulsilver'], ['diamond', 'pearl'], ['black', 'white'], ['black-2', 'white-2'],
+  ['x', 'y'], ['omega-ruby', 'alpha-sapphire'], ['sun', 'moon'], ['ultra-sun', 'ultra-moon'],
+  ['lets-go-pikachu', 'lets-go-eevee'],
+] as const;
+const partners = new Map<string, string>(partnerPairs.flatMap(([a, b]) => [[a, b], [b, a]]));
+
+export function partnerGameId(id: string): string | null {
+  return partners.get(id) ?? null;
+}
+
 export function isGameReady(id: string) {
   return Object.hasOwn(gameLoaders, id);
 }
