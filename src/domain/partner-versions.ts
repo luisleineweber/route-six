@@ -34,7 +34,9 @@ export function nativeSelectionIds(game: GameData): Set<string> {
     }
     for (const rule of game.evolutions) {
       if (rule.trigger !== 'player-trade' && native.has(selectionId(rule.fromPokemonId, rule.fromFormId))
-        && pokemonMet(rule.requirements, native)) changed = add(selectionId(rule.toPokemonId, rule.toFormId)) || changed;
+        && pokemonMet(rule.requirements, native)) {
+        for (const id of [selectionId(rule.toPokemonId, rule.toFormId), ...rule.coProductIds]) changed = add(id) || changed;
+      }
     }
     for (const change of game.formChanges ?? []) {
       if (native.has(selectionId(change.pokemonId, change.fromFormId)) && pokemonMet(change.requirements, native)
@@ -46,13 +48,15 @@ export function nativeSelectionIds(game: GameData): Set<string> {
   return native;
 }
 
-/** Selections that this game excludes as another version's, but that the partner version has natively. */
+/**
+ * Selections without a native source in this game that the partner version has natively.
+ * Exclusion codes differ between games, so only the native sources decide.
+ */
 export function partnerOnlySelectionIds(game: GameData, partner: GameData): string[] {
-  const native = nativeSelectionIds(partner);
-  return pokemonSelections(game).filter(selection => game.exclusions.some(rule =>
-    rule.reason === 'other-version' && excludesSelection(rule, selection)))
-    .map(selection => selectionId(selection.pokemonId, selection.formId))
-    .filter(id => native.has(id));
+  const here = nativeSelectionIds(game);
+  const there = nativeSelectionIds(partner);
+  return pokemonSelections(game).map(selection => selectionId(selection.pokemonId, selection.formId))
+    .filter(id => !here.has(id) && there.has(id));
 }
 
 export function partnerVersionIndex(games: GameData[], partnerGameId: (id: string) => string | null): Record<string, string[]> {

@@ -78,6 +78,46 @@ describe('partner version hints', () => {
       .toBe('Requires another game version or a player trade. Player trades are excluded from this planner.');
   });
 
+  it('compares native sources, not the exclusion code', () => {
+    // Unova records version exclusives as external connections.
+    expect(partnerOnlySelectionIds(game('black'), game('white'))).toContain('zekrom');
+    expect(partnerOnlySelectionIds(game('white'), game('black'))).toContain('reshiram');
+    // Evolutions and fusion forms inherit the missing source without an own exclusion.
+    expect(partnerOnlySelectionIds(game('ruby'), game('sapphire'))).toEqual(expect.arrayContaining(['lombre', 'ludicolo']));
+    expect(partnerOnlySelectionIds(game('white-2'), game('black-2'))).toContain('kyurem-black');
+    expect(partnerOnlySelectionIds(game('white-2'), game('black-2'))).not.toContain('kyurem');
+  });
+
+  it('names the partner version for a blocked evolution and an external-connection exclusive', () => {
+    const lombre: AvailabilitySnapshot = { ...unavailable(game('ruby'), []), entries: { lombre: {
+      pokemonId: 'lombre', status: 'blocked', currentPathIds: [], futurePathIds: [], firstMilestoneIds: [],
+      blockers: [{ code: 'pokemon', relatedId: 'lotad', message: 'Requires lotad.' }] } } };
+    expect(groupTeamWarnings(lombre, checkTeam(lombre, ['lombre'], 'current-progress').warnings))
+      .toEqual([{ title: 'Requirement not met', message: 'Requires lotad. Found in Pokémon Sapphire.', pokemonIds: ['lombre'] }]);
+    expect(progressContent(game('ruby'), lombre, 'lombre').missingSource).toEqual({
+      title: 'Requirements not met',
+      explanation: 'Requires Lotad. Found in Pokémon Sapphire.',
+    });
+    const html = renderToStaticMarkup(createElement(GameContext, { value: game('ruby') },
+      createElement(AcquisitionDetails, { id: 'lombre', snapshot: lombre, progressPage: true, canAdd: true,
+        onClose: () => {}, onAdd: () => {}, onSwap: () => {}, onNavigate: () => {} })));
+    expect(html).toContain('Not obtainable in Ruby. Found in Pokémon Sapphire.');
+    const zekrom = unavailable(game('black'), ['zekrom']);
+    expect(groupTeamWarnings(zekrom, checkTeam(zekrom, ['zekrom'], 'current-progress').warnings))
+      .toEqual([{ title: 'External connection required', message: 'Found in Pokémon White.', pokemonIds: ['zekrom'] }]);
+  });
+
+  it('keeps an event reason and adds the partner version', () => {
+    const latias = unavailable(game('ruby'), ['latias']);
+    expect(latias.entries.latias.blockers[0].code).toBe('external-event');
+    expect(groupTeamWarnings(latias, checkTeam(latias, ['latias'], 'current-progress').warnings))
+      .toEqual([{ title: 'External event required', message: 'Found in Pokémon Sapphire.', pokemonIds: ['latias'] }]);
+    expect(progressContent(game('ruby'), latias, 'latias').missingSource).toEqual({
+      title: 'Not obtainable in Ruby',
+      explanation: 'Requires an external distribution event. These events are excluded from this planner. Found in Pokémon Sapphire.',
+    });
+  });
+
   it('names the partner version in the details only for its exclusives', () => {
     const snapshot = unavailable(game('ruby'), ['lotad', 'bulbasaur']);
     const render = (id: string) => renderToStaticMarkup(createElement(GameContext, { value: game('ruby') },

@@ -25,13 +25,20 @@ export function groupTeamWarnings(snapshot: AvailabilitySnapshot, warnings: Team
       title = 'Available later';
       message = 'Choose a later progress point or plan for the whole game.';
     } else if (warning.code === 'unavailable') {
-      if (blocker && blocker.code in reasonSummaries) {
-        ({ title, message } = reasonSummaries[blocker.code as keyof typeof reasonSummaries]);
-        const partner = blocker.code === 'other-version' ? partnerVersionName(snapshot.query.gameId, id!) : null;
-        if (partner) message = `Found in ${partner}.`;
+      // The partner index holds only selections without a native source here, whatever their blocker.
+      const partner = partnerVersionName(snapshot.query.gameId, id!);
+      if (partner && (!blocker || blocker.code === 'other-version')) {
+        title = reasonSummaries['other-version'].title;
+        message = `Found in ${partner}.`;
       } else {
-        title = blocker?.code === 'level-limit' ? 'Above the level limit' : 'Requirement not met';
-        message = blocker?.message ?? 'No source meets the selected progress and level limit.';
+        if (blocker && blocker.code in reasonSummaries) {
+          ({ title, message } = reasonSummaries[blocker.code as keyof typeof reasonSummaries]);
+        } else {
+          title = blocker?.code === 'level-limit' ? 'Above the level limit' : 'Requirement not met';
+          message = blocker?.message ?? 'No source meets the selected progress and level limit.';
+        }
+        // Keep the blocker's own reason, such as an event, and add where the Pokémon is native.
+        if (partner) message = [message, `Found in ${partner}.`].filter(Boolean).join(' ');
       }
     }
     // A conflict without relatedId comes from several choices or resources together, so the general heading stays.
