@@ -14,6 +14,10 @@ export function compatibleGenders(a: PokemonProfile, b: PokemonProfile, ga: Gend
   return ga !== 'genderless' && gb !== 'genderless' && ga !== gb && ae.some(group => be.includes(group));
 }
 
+export function compatibleBreedingParents(a: PokemonProfile, b: PokemonProfile, ga: Gender, gb: Gender): boolean {
+  return compatibleGenders(a, b, ga, gb) && (ga === 'female' || b.breeding!.eggGroupIds.includes('ditto'));
+}
+
 function retained(path: ProofPath): ProofPath['individuals'] {
   return path.individuals.map(p => p.origin === path.outputOrigin && p.use === 'consume'
     ? { ...p, use: 'retain' } : { ...p });
@@ -66,7 +70,7 @@ export function breedingPaths(ctx: AccessContext, source: PokemonSource): ProofP
       if (partner.sourceIds.includes(source.id)) continue;
       const b = profileById.get(selectionId(partner.pokemonId, partner.formId))!;
       for (const ga of parent.genders) for (const gb of partner.genders) {
-        if (compatibleGenders(a, b, ga, gb) && (b.breeding!.eggGroupIds.includes('ditto') || ga === 'female')) {
+        if (compatibleBreedingParents(a, b, ga, gb)) {
           pairs.push({ partner, ga, gb });
         }
       }
@@ -82,7 +86,7 @@ export function breedingPaths(ctx: AccessContext, source: PokemonSource): ProofP
     }
     for (const partner of representatives.values()) for (const ga of parent.genders) for (const gb of partner.genders) {
       const b = profileById.get(selectionId(partner.pokemonId, partner.formId))!;
-      if (!compatibleGenders(a, b, ga, gb) || (!b.breeding!.eggGroupIds.includes('ditto') && ga !== 'female')) continue;
+      if (!compatibleBreedingParents(a, b, ga, gb)) continue;
       for (const req of requirements) {
         const parentProof = retained(parent);
         const partnerProof = retained(partner).map(p => parent.outputOrigin===partner.outputOrigin && p.origin===partner.outputOrigin

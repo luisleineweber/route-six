@@ -2220,5 +2220,28 @@
       ],
       "checkedOn": "2026-10-27"
     }
+  },
+  {
+    "pokemonId": "regigigas",
+    "reason": "external-connection",
+    "explanation": "Regigigas requires Registeel. Trade for it or share the Iron Key via Unova Link to catch it in this game.",
+    "review": {
+      "referenceIds": [
+        "white-2-native-events"
+      ],
+      "checkedOn": "2026-10-27"
+    }
+  },
+  {
+    "pokemonId": "kyurem",
+    "reason": "external-connection",
+    "formId": "kyurem-black",
+    "explanation": "This form change needs Zekrom from another game.",
+    "review": {
+      "referenceIds": [
+        "white-2-native-forms"
+      ],
+      "checkedOn": "2026-10-27"
+    }
   }
 ]

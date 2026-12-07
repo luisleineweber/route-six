@@ -136,6 +136,11 @@
     {"pokemonId":"buzzwole","formId":null,"reason":"other-version","explanation":"This Pokémon or form requires another version in Alola.","review":{"referenceIds":["alola-encounters","alola-static"],"checkedOn":"2026-11-24"}},
     {"pokemonId":"kartana","formId":null,"reason":"other-version","explanation":"This Pokémon or form requires another version in Alola.","review":{"referenceIds":["alola-encounters","alola-static"],"checkedOn":"2026-11-24"}},
     {"pokemonId":"necrozma","formId":"necrozma-dusk","reason":"other-version","explanation":"This Pokémon or form requires another version in Alola.","review":{"referenceIds":["alola-encounters","alola-static"],"checkedOn":"2026-11-24"}},
-    {"pokemonId":"blacephalon","formId":null,"reason":"other-version","explanation":"This Pokémon or form requires another version in Alola.","review":{"referenceIds":["alola-encounters","alola-static"],"checkedOn":"2026-11-24"}}
+    {"pokemonId":"blacephalon","formId":null,"reason":"other-version","explanation":"This Pokémon or form requires another version in Alola.","review":{"referenceIds":["alola-encounters","alola-static"],"checkedOn":"2026-11-24"}},
+    {"pokemonId":"suicune","reason":"external-connection","explanation":"This encounter requires Raikou in the party. Raikou is not obtainable in normal play in Ultra Moon. An event could supply it.","review":{"referenceIds":["alola-static"],"checkedOn":"2026-11-24"}},
+    {"pokemonId":"rayquaza","reason":"external-connection","explanation":"This encounter requires Groudon in the party. Groudon is not obtainable in normal play in Ultra Moon. An event could supply it.","review":{"referenceIds":["alola-static"],"checkedOn":"2026-11-24"}},
+    {"pokemonId":"giratina","formId":null,"reason":"external-connection","explanation":"This encounter requires Dialga in the party. Dialga is not obtainable in normal play in Ultra Moon. An event could supply it.","review":{"referenceIds":["alola-static"],"checkedOn":"2026-11-24"}},
+    {"pokemonId":"landorus","reason":"external-connection","explanation":"This encounter requires Tornadus in the party. Tornadus is not obtainable in normal play in Ultra Moon. An event could supply it.","review":{"referenceIds":["alola-static"],"checkedOn":"2026-11-24"}},
+    {"pokemonId":"kyurem","formId":null,"reason":"external-connection","explanation":"This encounter requires Reshiram in the party. Reshiram is not obtainable in normal play in Ultra Moon. An event could supply it.","review":{"referenceIds":["alola-static"],"checkedOn":"2026-11-24"}}
   ]
 }

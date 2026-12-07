@@ -78,6 +78,16 @@ describe('partner version hints', () => {
       .toBe('Requires another game version or a player trade. Player trades are excluded from this planner.');
   });
 
+  it('labels Rayquaza as requiring an external connection in the HeartGold PNG export', () => {
+    const heartgold = game('heartgold');
+    const snapshot = unavailable(heartgold, ['rayquaza']);
+    const result = progressContent(heartgold, snapshot, 'rayquaza').missingSource;
+    expect(result).toEqual({
+      title: 'External connection required',
+      explanation: expect.stringContaining('Groudon caught at the Embedded Tower in SoulSilver'),
+    });
+  });
+
   it('compares native sources, not the exclusion code', () => {
     // Unova records version exclusives as external connections.
     expect(partnerOnlySelectionIds(game('black'), game('white'))).toContain('zekrom');

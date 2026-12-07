@@ -1060,5 +1060,16 @@
       ],
       "checkedOn": "2026-11-05"
     }
+  },
+  {
+    "pokemonId": "rayquaza",
+    "reason": "external-connection",
+    "explanation": "Rayquaza requires Groudon caught at the Embedded Tower in SoulSilver and Kyogre caught at the Embedded Tower in HeartGold.",
+    "review": {
+      "referenceIds": [
+        "heartgold-source"
+      ],
+      "checkedOn": "2026-11-05"
+    }
   }
 ]
