@@ -1,9 +1,11 @@
 import type { AvailabilitySnapshot, TeamWarning } from '../../domain/types';
 import { partnerVersionName } from '../../data/partner-versions';
 
+export const externalConnectionTitle = 'External connection required';
+
 const reasonSummaries = {
   'other-version': { title: 'Not obtainable in this game', message: null },
-  'external-connection': { title: 'External connection required', message: null },
+  'external-connection': { title: externalConnectionTitle, message: null },
   'external-event': { title: 'External event required', message: null },
   'player-trade': { title: 'Player trade required', message: 'Player trades are excluded from this plan.' },
 } as const;

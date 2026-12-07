@@ -87,7 +87,9 @@ export function getAvailability(data: Dataset, query: AvailabilityQuery): Result
     const now = currentPaths.get(id) ?? [];
     const later = futurePaths.get(id) ?? [];
     const blockers = now.length ? [] : pokemonBlockers(game, current, id);
-    const unavailable = !later.length && blockers.some(isExclusionBlocker);
+    const exclusionIndex = later.length ? -1 : blockers.findIndex(isExclusionBlocker);
+    const unavailable = exclusionIndex >= 0;
+    if (exclusionIndex > 0) blockers.unshift(...blockers.splice(exclusionIndex, 1));
     const firstMilestoneIds = firstPoints(game, [...new Set((now.length ? now : later).flatMap(p => p.firstMilestoneIds))]);
     const canonical = new Map<string, ProofPath>();
     const currentKeys = new Set(now.map(pathSignature));

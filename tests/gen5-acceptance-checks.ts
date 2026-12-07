@@ -3,6 +3,8 @@ import type { AvailabilitySnapshot, GameData } from '../src/domain/types';
 import { solve } from '../src/domain/availability/solve';
 import { checkTeam } from '../src/domain/team/check-team';
 import type { AccessContext } from '../src/domain/availability/context';
+import { excludesSelection } from '../src/domain/availability/exclusions';
+import { pokemonSelections, selectionId } from '../src/domain/pokemon-selection';
 import { leaves } from '../src/domain/requirements';
 
 export function checkGen5Game(game: GameData) {
@@ -141,9 +143,12 @@ export function checkGen5Game(game: GameData) {
       .every(s => s.maxUses === null));
   }
   const full = at('national-dex');
-  assert(game.exclusions.every(e => !full.paths.has(e.pokemonId)));
+  const selections = pokemonSelections(game);
+  assert(selections.every(profile => !full.paths.has(selectionId(profile.pokemonId, profile.formId))
+    || !game.exclusions.some(exclusion => excludesSelection(exclusion, profile))));
   const conditional = sequel ? 'regigigas' : 'landorus';
-  assert.deepEqual(game.profiles.filter(p => !full.paths.has(p.pokemonId)
-    && !game.exclusions.some(e => e.pokemonId === p.pokemonId)).map(p => p.pokemonId), [conditional]);
+  assert(game.exclusions.some(exclusion => exclusion.pokemonId === conditional && exclusion.reason === 'external-connection'));
+  assert.deepEqual(game.profiles.filter(profile => !full.paths.has(profile.pokemonId)
+    && !game.exclusions.some(exclusion => excludesSelection(exclusion, profile))).map(profile => profile.pokemonId), []);
   return { game: id, checkpoints, finalAvailable: full.paths.size };
 }

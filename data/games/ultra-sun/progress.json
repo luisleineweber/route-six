@@ -138,6 +138,11 @@
     {"pokemonId":"pheromosa","formId":null,"reason":"other-version","explanation":"This Pokémon or form requires another version in Alola.","review":{"referenceIds":["alola-encounters","alola-static"],"checkedOn":"2026-11-24"}},
     {"pokemonId":"celesteela","formId":null,"reason":"other-version","explanation":"This Pokémon or form requires another version in Alola.","review":{"referenceIds":["alola-encounters","alola-static"],"checkedOn":"2026-11-24"}},
     {"pokemonId":"necrozma","formId":"necrozma-dawn","reason":"other-version","explanation":"This Pokémon or form requires another version in Alola.","review":{"referenceIds":["alola-encounters","alola-static"],"checkedOn":"2026-11-24"}},
-    {"pokemonId":"stakataka","formId":null,"reason":"other-version","explanation":"This Pokémon or form requires another version in Alola.","review":{"referenceIds":["alola-encounters","alola-static"],"checkedOn":"2026-11-24"}}
+    {"pokemonId":"stakataka","formId":null,"reason":"other-version","explanation":"This Pokémon or form requires another version in Alola.","review":{"referenceIds":["alola-encounters","alola-static"],"checkedOn":"2026-11-24"}},
+    {"pokemonId":"suicune","reason":"external-connection","explanation":"This encounter requires Entei in the party. Entei is not obtainable in normal play in Ultra Sun. An event could supply it.","review":{"referenceIds":["alola-static"],"checkedOn":"2026-11-24"}},
+    {"pokemonId":"rayquaza","reason":"external-connection","explanation":"This encounter requires Kyogre in the party. Kyogre is not obtainable in normal play in Ultra Sun. An event could supply it.","review":{"referenceIds":["alola-static"],"checkedOn":"2026-11-24"}},
+    {"pokemonId":"giratina","formId":null,"reason":"external-connection","explanation":"This encounter requires Palkia in the party. Palkia is not obtainable in normal play in Ultra Sun. An event could supply it.","review":{"referenceIds":["alola-static"],"checkedOn":"2026-11-24"}},
+    {"pokemonId":"landorus","reason":"external-connection","explanation":"This encounter requires Thundurus in the party. Thundurus is not obtainable in normal play in Ultra Sun. An event could supply it.","review":{"referenceIds":["alola-static"],"checkedOn":"2026-11-24"}},
+    {"pokemonId":"kyurem","formId":null,"reason":"external-connection","explanation":"This encounter requires Zekrom in the party. Zekrom is not obtainable in normal play in Ultra Sun. An event could supply it.","review":{"referenceIds":["alola-static"],"checkedOn":"2026-11-24"}}
   ]
 }
