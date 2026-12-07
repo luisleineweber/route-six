@@ -97,7 +97,7 @@ describe('access check retry', () => {
     let retry = () => {};
     let error: string | null = null;
     function Harness() {
-      const result = useAvailability({ ...initialState, target: 'current-progress' }, true);
+      const result = useAvailability({ ...initialState, target: 'current-progress' }, emerald, true);
       retry = result.retry; error = result.error;
       return null;
     }

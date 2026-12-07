@@ -43,7 +43,7 @@ export default function App({ initialGame }: { initialGame: GameData }) {
   const teamSlots = useRef<HTMLDivElement>(null);
   const progressUnavailable = page === 'progress' && game.game.planner === null;
   const progressPage = page === 'progress' && !progressUnavailable;
-  const {snapshot,loading,error,retry} = useAvailability(state, progressPage);
+  const {snapshot,loading,error,retry} = useAvailability(state, game, progressPage);
   const planNotice = useSavedPlan(state, page, plan => {
     currentGame.current = plan.game; currentState.current = plan.state;
     setGame(plan.game);

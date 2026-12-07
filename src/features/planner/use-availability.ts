@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { AvailabilitySnapshot } from '../../domain/types';
+import type { AvailabilityQuery, AvailabilitySnapshot, GameData } from '../../domain/types';
 import type { PlannerState } from './state';
 
-export function useAvailability(state: PlannerState, enabled = true) {
+export type AvailabilityRequest = { id: number; query: AvailabilityQuery; game?: GameData };
+
+export function useAvailability(state: PlannerState, game: GameData, enabled = true) {
   const worker = useRef<Worker | null>(null);
   const sequence = useRef(0);
+  const workerGames = useRef(new Set<GameData>());
   const [snapshot, setSnapshot] = useState<AvailabilitySnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Each retry starts a new worker and sends the current query again.
@@ -18,6 +21,7 @@ export function useAvailability(state: PlannerState, enabled = true) {
     if (!enabled || worker.current) return;
     const instance = new Worker(new URL('./availability.worker.ts', import.meta.url), { type: 'module' });
     worker.current = instance;
+    workerGames.current.clear();
     instance.onmessage = event => {
       if (worker.current !== instance || event.data.id !== sequence.current) return;
       if (event.data.error || !event.data.result.ok) {
@@ -37,13 +41,17 @@ export function useAvailability(state: PlannerState, enabled = true) {
     worker.current = null;
   }, []);
   useEffect(() => {
-    if (!enabled || state.milestoneId === null) return;
+    const instance = worker.current;
+    if (!enabled || state.milestoneId === null || !instance) return;
     sequence.current++;
     setError(null);
-    worker.current?.postMessage({ id: sequence.current, query: {
+    const request: AvailabilityRequest = { id: sequence.current, query: {
       gameId: state.gameId, milestoneId: state.milestoneId, respectLevelLimit: state.respectLevelLimit,
-    } });
-  }, [enabled, state.gameId, state.milestoneId, state.respectLevelLimit, attempt]);
+    } };
+    if (!workerGames.current.has(game)) request.game = game;
+    instance.postMessage(request);
+    workerGames.current.add(game);
+  }, [enabled, game, state.gameId, state.milestoneId, state.respectLevelLimit, attempt]);
   const loading = enabled && (!snapshot || snapshot.query.gameId !== state.gameId || snapshot.query.milestoneId !== state.milestoneId || snapshot.query.respectLevelLimit !== state.respectLevelLimit);
   return { snapshot: enabled && !loading ? snapshot : null, loading, error: enabled ? error : null, retry };
 }

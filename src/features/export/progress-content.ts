@@ -7,6 +7,7 @@ import { fusionInstruction } from '../../components/form-change-presentation';
 import { tradeInstructions } from '../../components/trade-presentation';
 import { itemSourceInstructions } from '../../components/item-source-presentation';
 import { isExclusionBlocker } from '../../domain/availability/exclusions';
+import { partnerVersionName } from '../../data/partner-versions';
 import type { AcquisitionPath, AvailabilitySnapshot, Evolution, GameData, PokemonSource } from '../../domain/types';
 
 export interface EvolutionStage {
@@ -124,15 +125,20 @@ export function progressContent(game: GameData, snapshot: AvailabilitySnapshot, 
     !best || compareProgressPaths(game, candidate, best) < 0 ? candidate : best, null);
   if (!path) {
     const exclusion = entry.blockers.find(isExclusionBlocker);
-    const explanation = exclusion?.code === 'other-version'
+    const partner = partnerVersionName(game.game.id, id);
+    // Like the team warning: the partner hint replaces only a missing or other-version reason.
+    const replace = partner !== null && (!entry.blockers.length || entry.blockers[0].code === 'other-version');
+    const reason = replace ? `Found in ${partner}. Player trades are excluded from this planner.`
+      : exclusion?.code === 'other-version'
       ? 'Requires another game version or a player trade. Player trades are excluded from this planner.'
       : exclusion?.code === 'external-event'
         ? 'Requires an external distribution event. These events are excluded from this planner.'
         : exclusion?.code === 'external-connection' ? exclusion.message
         : entry.blockers[0]?.message.replace(/\b[a-z]+(?:-[a-z]+)*\b/g, word => pokemonById.get(word)?.name ?? word)
           ?? 'No acquisition path meets the selected progress and level settings.';
+    const explanation = partner && !replace ? `${reason} Found in ${partner}.` : reason;
     return { location: null, method: '', methodIconSrc: null, acquisition: [], routeOptions: [], stages: [], availableLater: false, missingSource: {
-      title: exclusion ? `Not obtainable in ${game.game.name.replace(/^Pokémon /, '')}` : 'Requirements not met', explanation,
+      title: exclusion || replace ? `Not obtainable in ${game.game.name.replace(/^Pokémon /, '')}` : 'Requirements not met', explanation,
     } };
   }
   const source = pathSource(game, path);

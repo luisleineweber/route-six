@@ -29,6 +29,12 @@ npm run typecheck
 `npm run build` also fails for invalid data, missing images or a wrong game
 registry entry. The large-data chunk warning is expected.
 
+The page loads one game at a time. To name the paired version of an exclusive,
+it reads `src/data/partner-version-index.json`. Each build writes this file
+again. After a change to game data, run `npm run partner-versions:compile`;
+`npm test` fails while the file is out of date. The version pairs are in
+`src/data/game-catalogue.ts`.
+
 ## Project layout
 
 | Path | Content |
