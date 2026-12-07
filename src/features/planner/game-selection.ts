@@ -58,6 +58,13 @@ export function createGameSelection(options: GameSelectionOptions) {
       options.onUndoAvailable(false);
       return true;
     },
+    /** A restored or linked plan replaces the game: drop a pending switch and its undo. */
+    cancel: () => {
+      ++request;
+      clearUndo();
+      options.onLoading(null);
+      options.onUndoAvailable(false);
+    },
     dispose: () => { ++request; clearUndo(); },
   };
 }

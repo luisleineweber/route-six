@@ -19,7 +19,15 @@ export function useAvailability(state: PlannerState, game: GameData, enabled = t
   }, []);
   useEffect(() => {
     if (!enabled || worker.current) return;
-    const instance = new Worker(new URL('./availability.worker.ts', import.meta.url), { type: 'module' });
+    let instance: Worker;
+    try {
+      instance = new Worker(new URL('./availability.worker.ts', import.meta.url), { type: 'module' });
+    } catch (cause) {
+      // The browser can refuse a worker, for example under a strict security policy.
+      const message = cause instanceof Error ? cause.message : String(cause);
+      console.error('Availability worker did not start:', message); setError(message || 'The access check could not start.');
+      return;
+    }
     worker.current = instance;
     workerGames.current.clear();
     instance.onmessage = event => {

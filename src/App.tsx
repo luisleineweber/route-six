@@ -44,12 +44,6 @@ export default function App({ initialGame }: { initialGame: GameData }) {
   const progressUnavailable = page === 'progress' && game.game.planner === null;
   const progressPage = page === 'progress' && !progressUnavailable;
   const {snapshot,loading,error,retry} = useAvailability(state, game, progressPage);
-  const planNotice = useSavedPlan(state, page, plan => {
-    currentGame.current = plan.game; currentState.current = plan.state;
-    setGame(plan.game);
-    dispatch({type:'restore',state:plan.state});
-    setPage(plan.page);
-  });
   const gameOption = gameCatalogue.find(option => option.id === state.gameId)!;
   useEffect(() => {
     const root = document.documentElement.style;
@@ -68,6 +62,8 @@ export default function App({ initialGame }: { initialGame: GameData }) {
       console.error('Game data failed:', message); setGameError(message);
     },
     onChange: (next, nextState) => {
+      // The switch or undo counted as an edit when the player chose it.
+      planNotice.noteApplied(nextState);
       currentGame.current = next; currentState.current = nextState;
       setGame(next);
       dispatch({type:'restore',state:nextState});
@@ -81,6 +77,21 @@ export default function App({ initialGame }: { initialGame: GameData }) {
     },
   }));
   useEffect(() => () => gameSelection.dispose(), [gameSelection]);
+  const planNotice = useSavedPlan(state, page, plan => {
+    // The plan replaces the game. Only a switch from before the restore can still load here, because
+    // a switch that starts during the restore counts as an edit and keeps the plan from applying.
+    gameSelection.cancel();
+    currentGame.current = plan.game; currentState.current = plan.state;
+    setGame(plan.game);
+    dispatch({type:'restore',state:plan.state});
+    setPage(plan.page);
+    // Open details and slots belong to the previous plan, as in a game change.
+    setActiveSlot(null); setDetails(null); setSwapping(null);
+  });
+  const selectGame = (gameId:string) => {
+    if (gameId !== currentState.current.gameId) planNotice.noteEdit();
+    void gameSelection.select(gameId);
+  };
   const choose = (slot:number) => {
     setActiveSlot(slot);
     document.getElementById('pokemon-search')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
@@ -116,10 +127,10 @@ export default function App({ initialGame }: { initialGame: GameData }) {
   };
   return <GameContext value={game}>
     <a className="skip-link" href="#main">Skip to planner</a>
-    <AppHeader gameId={state.gameId} loadingGameId={loadingGameId} onGameChange={gameSelection.select} page={page} onPageChange={setPage} />
+    <AppHeader gameId={state.gameId} loadingGameId={loadingGameId} onGameChange={selectGame} page={page} onPageChange={setPage} />
     {loadingGameId ? <GameLoadingNotice gameId={loadingGameId} /> : canUndoGame && <div className="game-change-notice" role="group" aria-label="Game change">
       <p>Switched to <strong>{game.game.name}</strong>.</p>
-      <button ref={undoButton} type="button" className="secondary-button" onClick={() => gameSelection.undo()}><Undo2 size={17} aria-hidden="true" />Undo</button>
+      <button ref={undoButton} type="button" className="secondary-button" onClick={() => { planNotice.noteEdit(); gameSelection.undo(); }}><Undo2 size={17} aria-hidden="true" />Undo</button>
     </div>}
     {!progressUnavailable && <TeamBar team={state.team} teamRef={teamSlots} activeSlot={activeSlot} onChoose={choose} onDetails={setDetails} onRemove={remove} />}
     <div className="app-shell" aria-busy={loadingGameId !== null}>

@@ -71,14 +71,22 @@ function linkedPlan(hash: string): string | null {
   return new URLSearchParams(text).has('v') ? text : null;
 }
 
+export function isPlanLink(hash: string): boolean {
+  return linkedPlan(hash) !== null;
+}
+
 /** Storage access can throw, for example when site data is blocked. The page then works without it. */
-function readStored(storage: () => PlanStorage): string | null {
+export function readStored(storage: () => PlanStorage): string | null {
   try { return storage().getItem(planStorageKey); }
   catch (error) { console.warn('The browser did not give access to the saved plan.', error); return null; }
 }
 
-function removeStored(storage: () => PlanStorage) {
-  try { storage().removeItem(planStorageKey); }
+/**
+ * Removes an invalid saved plan. The check for a valid plan waits for game
+ * data, so another tab can save a new plan meanwhile; that plan stays.
+ */
+function removeStored(storage: () => PlanStorage, text: string) {
+  try { if (storage().getItem(planStorageKey) === text) storage().removeItem(planStorageKey); }
   catch (error) { console.warn('The browser did not remove the saved plan.', error); }
 }
 
@@ -87,34 +95,48 @@ export function savePlan(storage: () => PlanStorage, plan: Plan): { ok: true } |
   catch (error) { return { ok: false, error }; }
 }
 
+/**
+ * `invalid`: the link can never open, so the page removes it from the address.
+ * `load-failed`: the game data did not load, so the link stays for a reload.
+ */
+export type LinkStatus = 'none' | 'opened' | 'invalid' | 'load-failed';
+
 export interface RestoredPlan {
   plan: (Plan & { game: GameData }) | null;
   notice: string | null;
-  fromLink: boolean;
+  link: LinkStatus;
+  /** The saved plan did not load and stays in storage, so the page must not overwrite it unasked. */
+  storedKept: boolean;
 }
 
 /**
- * Finds the plan to show at start. A plan link has priority over the saved
- * plan. The player sees a notice when a link or saved plan cannot open.
+ * Finds the plan to show. A plan link has priority over the saved plan. At
+ * start, `fallback` opens the saved plan when there is no usable link; for a
+ * link that the player opens in a running page, the current plan stays. The
+ * player sees a notice when a link or saved plan cannot open.
  */
-export async function restorePlan({ hash, storage, loadGame }: {
-  hash: string; storage: () => PlanStorage; loadGame: LoadGame;
+export async function restorePlan({ hash, storage, loadGame, fallback }: {
+  hash: string; storage: () => PlanStorage; loadGame: LoadGame; fallback: boolean;
 }): Promise<RestoredPlan> {
-  const link = linkedPlan(hash);
+  const linkText = linkedPlan(hash);
+  let link: LinkStatus = 'none';
   let linkNotice: string | null = null;
-  if (link !== null) {
-    const opened = await openPlan(link, loadGame);
-    if (opened.ok) return { plan: opened.plan, notice: null, fromLink: true };
+  if (linkText !== null) {
+    const opened = await openPlan(linkText, loadGame);
+    if (opened.ok) return { plan: opened.plan, notice: null, link: 'opened', storedKept: false };
     console.warn('Plan link did not open:', opened.message);
-    linkNotice = 'This plan link is not valid.';
+    link = opened.reason === 'load-failed' ? 'load-failed' : 'invalid';
+    linkNotice = link === 'load-failed'
+      ? `This plan link could not open. ${opened.message} Reload the page to try again.`
+      : 'This plan link is not valid.';
   }
+  if (!fallback) return { plan: null, notice: linkNotice && link === 'invalid' ? `${linkNotice} The planner kept your plan.` : linkNotice, link, storedKept: false };
   const stored = readStored(storage);
-  const fromLink = link !== null;
-  if (stored === null) return { plan: null, notice: linkNotice && `${linkNotice} The planner started a new plan.`, fromLink };
+  if (stored === null) return { plan: null, notice: linkNotice && `${linkNotice} The planner started a new plan.`, link, storedKept: false };
   const opened = await openPlan(stored, loadGame);
-  if (opened.ok) return { plan: opened.plan, notice: linkNotice && `${linkNotice} The planner opened your saved plan.`, fromLink };
+  if (opened.ok) return { plan: opened.plan, notice: linkNotice && `${linkNotice} The planner opened your saved plan.`, link, storedKept: false };
   console.warn('Saved plan did not open:', opened.message);
-  if (opened.reason === 'load-failed') return { plan: null, notice: `${linkNotice ?? ''} Your saved plan could not open. ${opened.message}`.trim(), fromLink };
-  removeStored(storage);
-  return { plan: null, notice: `${linkNotice ?? ''} Your saved plan could not be restored. The planner started a new plan.`.trim(), fromLink };
+  if (opened.reason === 'load-failed') return { plan: null, notice: `${linkNotice ?? ''} Your saved plan could not open. ${opened.message}`.trim(), link, storedKept: true };
+  removeStored(storage, stored);
+  return { plan: null, notice: `${linkNotice ?? ''} Your saved plan could not be restored. The planner started a new plan.`.trim(), link, storedKept: false };
 }

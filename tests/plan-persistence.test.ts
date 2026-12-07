@@ -3,7 +3,7 @@ import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { emerald, initialState } from './local-data';
+import { dataset, emerald, initialState } from './local-data';
 import App from '../src/App';
 import { planStorageKey, writePlan, type Plan } from '../src/features/planner/saved-plan';
 import { useAvailability } from '../src/features/planner/use-availability';
@@ -11,6 +11,9 @@ import { useAvailability } from '../src/features/planner/use-availability';
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 const savedPlan: Plan = { page: 'team', state: { ...initialState, team: ['treecko', null, null, null, null, 'absol'] } };
+const letsGo = dataset.games.find(game => game.game.id === 'lets-go-pikachu')!;
+const letsGoPlan: Plan = { page: 'team', state: { gameId: 'lets-go-pikachu', milestoneId: letsGo.game.planner!.defaultMilestoneId,
+  respectLevelLimit: true, target: 'current-progress', team: ['pikachu-partner', null, null, null, null, null] } };
 
 let root: ReturnType<typeof createRoot> | null = null;
 afterEach(() => {
@@ -46,7 +49,8 @@ describe('plan persistence', () => {
     history.replaceState(null, '', `/#${linked}`);
     mount();
     await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Torchic'));
-    expect(location.hash).toBe('');
+    // The link leaves the address once its plan is saved.
+    await vi.waitFor(() => expect(location.hash).toBe(''));
     // A reload without the link keeps the opened plan.
     await vi.waitFor(() => expect(localStorage.getItem(planStorageKey)).toBe(linked));
   }, 30_000);
@@ -56,6 +60,77 @@ describe('plan persistence', () => {
     mount();
     await vi.waitFor(() => expect(document.body.textContent).toContain('Your saved plan could not be restored.'));
     expect(localStorage.getItem(planStorageKey)).toBeNull();
+  }, 30_000);
+
+  it('closes details from the start game when the saved plan of another game opens', async () => {
+    localStorage.setItem(planStorageKey, writePlan(letsGoPlan));
+    mount();
+    // The restore waits for the Let's Go data. Details opened meanwhile belong to Emerald.
+    act(() => { document.querySelector<HTMLButtonElement>('button[aria-label="View Treecko details"]')!.click(); });
+    await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Pikachu (Partner)'));
+    await vi.waitFor(() => expect(document.querySelector('.acquisition-dialog')?.hasAttribute('open')).toBe(false));
+  }, 30_000);
+
+  it('keeps changes that the player made while the saved plan loaded, and says so', async () => {
+    localStorage.setItem(planStorageKey, writePlan(letsGoPlan));
+    mount();
+    act(() => { document.querySelector<HTMLButtonElement>('button[aria-label="Add Mudkip to team"]')!.click(); });
+    await vi.waitFor(() => expect(document.body.textContent).toContain('The planner kept your changes.'));
+    expect(slotLabel(1)).toBe('Team slot 1: Mudkip');
+    await vi.waitFor(() => expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ page: 'team',
+      state: { ...initialState, team: ['mudkip', null, null, null, null, null] } })));
+  }, 30_000);
+
+  it('opens a plan link that the player pastes into an open page', async () => {
+    mount();
+    await vi.waitFor(() => expect(localStorage.getItem(planStorageKey)).toBeNull());
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    history.replaceState(null, '', '/#main');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    expect(document.querySelector('.plan-notice')).toBeNull();
+    history.replaceState(null, '', `/#${writePlan(savedPlan)}`);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Treecko'));
+    await vi.waitFor(() => expect(location.hash).toBe(''));
+  }, 30_000);
+
+  it('keeps restoring the saved plan when the skip link changes the hash during start', async () => {
+    localStorage.setItem(planStorageKey, writePlan(letsGoPlan));
+    mount();
+    history.replaceState(null, '', '/#main');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Pikachu (Partner)'));
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    expect(localStorage.getItem(planStorageKey)).toBe(writePlan(letsGoPlan));
+  }, 30_000);
+
+  it('falls back to the saved plan when an invalid plan link arrives during start', async () => {
+    localStorage.setItem(planStorageKey, writePlan(letsGoPlan));
+    mount();
+    history.replaceState(null, '', '/#v=1&game=emerald');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Pikachu (Partner)'));
+    expect(document.body.textContent).toContain('This plan link is not valid. The planner opened your saved plan.');
+    expect(localStorage.getItem(planStorageKey)).toBe(writePlan(letsGoPlan));
+  }, 30_000);
+
+  it('saves changes that the player made during start when there is no saved plan', async () => {
+    mount();
+    act(() => { document.querySelector<HTMLButtonElement>('button[aria-label="Add Mudkip to team"]')!.click(); });
+    await vi.waitFor(() => expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ page: 'team',
+      state: { ...initialState, team: ['mudkip', null, null, null, null, null] } })));
+  }, 30_000);
+
+  it('tells the player when the browser does not save the plan', async () => {
+    vi.stubGlobal('localStorage', {
+      getItem: () => null, removeItem: () => {}, clear: () => {},
+      setItem: () => { throw new Error('Quota exceeded.'); },
+    });
+    mount();
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    act(() => { document.querySelector<HTMLButtonElement>('button[aria-label="Add Mudkip to team"]')!.click(); });
+    await vi.waitFor(() => expect(document.body.textContent).toContain('This browser did not save your plan.'));
   }, 30_000);
 
   it('renders the same start page with a saved plan, so hydration has no mismatch', () => {
@@ -109,5 +184,28 @@ describe('access check retry', () => {
     expect(error).toBeNull();
     expect(workers).toHaveLength(2);
     expect(workers[1].posted).toHaveLength(1);
+  });
+
+  it('shows a worker that cannot start as an access check error that the player can retry', () => {
+    let fail = true;
+    let made = 0;
+    vi.stubGlobal('Worker', class {
+      constructor() { if (fail) throw new Error('Workers are blocked.'); made++; }
+      postMessage() {}
+      terminate() {}
+    });
+    let retry = () => {};
+    let error: string | null = null;
+    function Harness() {
+      const result = useAvailability({ ...initialState, target: 'current-progress' }, emerald, true);
+      retry = result.retry; error = result.error;
+      return null;
+    }
+    mount(createElement(Harness));
+    expect(error).toBe('Workers are blocked.');
+    fail = false;
+    act(() => retry());
+    expect(made).toBe(1);
+    expect(error).toBeNull();
   });
 });
