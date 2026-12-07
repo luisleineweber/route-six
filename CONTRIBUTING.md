@@ -88,7 +88,12 @@ game rules. Every record keeps its reference IDs and review date.
 - A game's `pokemon.json` is its supported species list. A missing profile
   means "not in this game". An exclusion means "in this game, but no native
   source". Do not use exclusions to hide unfinished data.
-- Every profile needs a source, an incoming evolution or an exclusion.
+- Every profile needs a native path or documented external access. An
+  evolution from an excluded Pokémon or a player-trade evolution can document
+  a profile. These paths do not satisfy native requirements.
+- Use an `external-connection` exclusion when a documented encounter or
+  form change requires a Pokémon from another game. Keep the encounter or
+  form change so the planner can explain the requirement.
 - `previousIds` gives mandatory access. List order and `displayOrder` never
   grant access.
 - Requirements are tagged trees: `all`, `any`, `milestone`, `location`,

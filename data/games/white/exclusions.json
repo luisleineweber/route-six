@@ -2374,5 +2374,16 @@
       ],
       "checkedOn": "2026-10-27"
     }
+  },
+  {
+    "pokemonId": "landorus",
+    "reason": "external-connection",
+    "explanation": "Landorus requires Tornadus, which is not obtainable in normal play in White. An event could supply Tornadus. The party must also include Thundurus with your Trainer ID.",
+    "review": {
+      "referenceIds": [
+        "white-native-events"
+      ],
+      "checkedOn": "2026-10-27"
+    }
   }
 ]

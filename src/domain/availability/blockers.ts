@@ -36,7 +36,9 @@ export function pokemonBlockers(game: GameData, ctx: AccessContext, id: string, 
   const next = new Set([...seen, id]);
   const profile = selectionProfile(game, id);
   const exclusion = game.exclusions.find(e => excludesSelection(e, profile));
-  if (exclusion) return [{ code: exclusion.reason, relatedId: id, message: exclusion.explanation }];
+  if (exclusion && exclusion.reason !== 'external-connection') {
+    return [{ code: exclusion.reason, relatedId: id, message: exclusion.explanation }];
+  }
   const reasons: Blocker[] = [];
   const locations = new Map(game.locations.map(l => [l.id, l]));
   for (const source of game.sources.filter(s => selectionId(s.pokemonId, s.formId) === id)) {
@@ -76,6 +78,7 @@ export function pokemonBlockers(game: GameData, ctx: AccessContext, id: string, 
     }
     reasons.push(...requirementBlockers(ctx, evolutionRequirements(evolution, game)));
   }
+  if (exclusion) reasons.push({ code: exclusion.reason, relatedId: id, message: exclusion.explanation });
   const distinct = [...new Map(reasons.map(b => [`${b.code}:${b.relatedId}:${b.message}`, b])).values()];
   return distinct.length ? distinct : [{ code: 'condition', relatedId: id, message: 'No compatible acquisition proof meets the current requirements.' }];
 }

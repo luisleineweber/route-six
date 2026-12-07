@@ -6,6 +6,7 @@ import { encounterInstructions } from '../../components/encounter-presentation';
 import { fusionInstruction } from '../../components/form-change-presentation';
 import { tradeInstructions } from '../../components/trade-presentation';
 import { itemSourceInstructions } from '../../components/item-source-presentation';
+import { externalConnectionTitle } from '../team/team-warning-summary';
 import { isExclusionBlocker } from '../../domain/availability/exclusions';
 import { partnerVersionName } from '../../data/partner-versions';
 import type { AcquisitionPath, AvailabilitySnapshot, Evolution, GameData, PokemonSource } from '../../domain/types';
@@ -138,7 +139,9 @@ export function progressContent(game: GameData, snapshot: AvailabilitySnapshot, 
           ?? 'No acquisition path meets the selected progress and level settings.';
     const explanation = partner && !replace ? `${reason} Found in ${partner}.` : reason;
     return { location: null, method: '', methodIconSrc: null, acquisition: [], routeOptions: [], stages: [], availableLater: false, missingSource: {
-      title: exclusion || replace ? `Not obtainable in ${game.game.name.replace(/^Pokémon /, '')}` : 'Requirements not met', explanation,
+      title: exclusion?.code === 'external-connection' ? externalConnectionTitle
+        : exclusion || replace ? `Not obtainable in ${game.game.name.replace(/^Pokémon /, '')}` : 'Requirements not met',
+      explanation,
     } };
   }
   const source = pathSource(game, path);

@@ -51,7 +51,7 @@ describe('Complete Emerald integration',()=>{
     const now=query('flannery-defeated');expect(checkTeam(now,['lileep','anorith'],'current-progress').feasible).toBe(false);expect(checkTeam(now,['lileep','anorith'],'whole-game').feasible).toBe(true);expect(checkTeam(late,['lileep','anorith'],'current-progress').feasible).toBe(true);
   });
   it('keeps player trades blocked and Johto starters gated by the Hoenn Dex',()=>{
-    expect(late.entries.alakazam.status).toBe('blocked');expect(late.entries.chikorita.status).toBe('blocked');expect(late.entries.chikorita.blockers.some(b=>b.relatedId==='hoenn-dex')).toBe(true);expect(late.entries.meowth.status).toBe('available');expect(late.levelLimit).toBeNull();
+    expect(late.entries.alakazam.status).toBe('blocked');expect(late.entries.chikorita.status).toBe('unavailable');expect(late.entries.chikorita.blockers.some(b=>b.relatedId==='hoenn-dex')).toBe(true);expect(late.entries.meowth.status).toBe('available');expect(late.levelLimit).toBeNull();
   });
   it('has grounded, resolvable breeding witnesses',()=>{
     for(const path of Object.values(late.paths))for(const step of path.breedingSteps)for(const parent of step.parents){expect(late.paths[parent.pathId],parent.pathId).toBeDefined();expect(late.paths[parent.pathId].pokemonId).toBe(parent.pokemonId);}

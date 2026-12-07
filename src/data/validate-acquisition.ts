@@ -6,7 +6,7 @@ import { formChangeRequirements } from '../domain/availability/form-changes';
 import { validateUnovaSource } from './validate-unova-sources';
 import { excludesSelection } from '../domain/availability/exclusions';
 import { compatibleBreedingParents } from '../domain/availability/breeding';
-import { evolutionRequirements } from '../domain/availability/evolution-actions';
+import { conditionRequirement, evolutionRequirements, moveLearningOptions } from '../domain/availability/evolution-actions';
 
 function requiresCapability(requirement: Requirement, id: string): boolean {
   if (requirement.kind === 'all') return requirement.requirements.some(child => requiresCapability(child, id));
@@ -18,8 +18,10 @@ export function validateAcquisition(game: GameData, base: string): ValidationIss
   const issues: ValidationIssue[] = validateItemSources(game, base);
   const issue = (id: string, file: string, message: string) => issues.push({ recordId: id, fieldPath: base+file+'.json', message });
   const profiles = new Map(pokemonSelections(game).map(p => [selectionId(p.pokemonId, p.formId), p]));
-  const locations = new Set(game.locations.map(l => l.id));
-  const items = new Set(game.items.map(i => i.id));
+  const locations = new Map(game.locations.map(location => [location.id, location]));
+  const capabilities = new Map(game.capabilities.map(capability => [capability.id, capability]));
+  const items = new Map(game.items.map(item => [item.id, item]));
+  const sources = new Map(game.sources.map(source => [source.id, source]));
   const rules = new Map(game.breedingRules.map(r => [r.id, r]));
   const choices = new Map(game.choices.map(c => [c.id, c]));
   const has = (req: Requirement, kind: string, id: string, consumed?: boolean) => leaves(req).some(l => l.kind === kind && l.id === id && (consumed === undefined || ('consumed' in l && l.consumed === consumed)));
@@ -141,7 +143,7 @@ export function validateAcquisition(game: GameData, base: string): ValidationIss
       issue(evolution.id, 'evolutions', 'Unknown evolution species or form.'); continue;
     }
     for (const id of evolution.excludedSourceIds ?? []) {
-      if (game.sources.find(source => source.id === id)?.pokemonId !== evolution.fromPokemonId) {
+      if (sources.get(id)?.pokemonId !== evolution.fromPokemonId) {
         issue(evolution.id, 'evolutions', 'Evolution source restriction must name a source of its parent species.');
       }
     }
@@ -193,43 +195,144 @@ export function validateAcquisition(game: GameData, base: string): ValidationIss
       issue(change.id, 'form-changes', 'Fusion needs another supported species as its partner.');
     }
   }
-  const grounded = new Map<string, Set<Gender>>();
+  type Source = GameData['sources'][number];
+  type Acquisition = { source?: Source; gender: Gender; minimumLevel: number; knownMoveIds: string[]; tradedSources: Source[] };
+  const grounded = new Map<string, Map<string, Acquisition>>();
+  const nativeSources = new Set<string>();
   let changed = true;
-  const ground = (id: string, genders: Iterable<Gender>) => {
-    for (const gender of genders) {
-      const known = grounded.get(id) ?? new Set<Gender>();
-      if (known.has(gender)) continue;
-      known.add(gender);
-      grounded.set(id, known);
-      changed = true;
+  const ground = (id: string, acquisition: Acquisition, available = grounded) => {
+    const key = JSON.stringify([acquisition.source?.id, acquisition.gender, acquisition.knownMoveIds, acquisition.tradedSources.map(source => source.id)]);
+    const known = available.get(id) ?? new Map<string, Acquisition>();
+    const previous = known.get(key);
+    if (previous && previous.minimumLevel <= acquisition.minimumLevel) return;
+    known.set(key, acquisition);
+    available.set(id, known);
+    changed = true;
+  };
+  const canCoexist = (a: Acquisition, b: Acquisition) => {
+    const uses = new Map<string, number>();
+    const selected = new Map<string, Set<string>>();
+    for (const source of [a.source, b.source, ...a.tradedSources, ...b.tradedSources]) {
+      if (!source) continue;
+      const count = (uses.get(source.id) ?? 0) + 1;
+      if (source.maxUses !== null && count > source.maxUses) return false;
+      uses.set(source.id, count);
+      if (!source.choice) continue;
+      const { groupId, optionId } = source.choice;
+      const options = selected.get(groupId) ?? new Set<string>();
+      options.add(optionId);
+      if (options.size > (choices.get(groupId)?.maximumSelections ?? 0)) return false;
+      selected.set(groupId, options);
     }
+    return true;
   };
-  const groundRequirement = (r:Requirement, seen=new Set<string>()):boolean => {
-    if('requirements' in r)return r.kind==='all'?r.requirements.every(c=>groundRequirement(c,seen)):r.requirements.some(c=>groundRequirement(c,seen));
-    if(r.kind==='milestone')return true;
-    if(r.kind==='pokemon')return grounded.has(r.id);
-    const key=`${r.kind}:${r.id}`;if(seen.has(key))return false;
-    const next=new Set([...seen,key]);
-    if(r.kind==='location'){const l=game.locations.find(l=>l.id===r.id);return !!l&&groundRequirement(l.requirements,next);}
-    if(r.kind==='capability'){const c=game.capabilities.find(c=>c.id===r.id);return !!c&&groundRequirement(c.requirements,next);}
-    const item=game.items.find(i=>i.id===r.id);
-    return !!item&&item.sources.some(s=>{
-      const holder=s.details?game.sources.find(capture=>capture.id===s.details!.pokemonSourceId):null;
-      if(s.details&&(!holder||!grounded.has(selectionId(holder.pokemonId,holder.formId))||!groundRequirement(holder.requirements,next)))return false;
-      return groundRequirement(s.requirements,next)&&groundRequirement(game.locations.find(l=>l.id===s.locationId)?.requirements??{kind:'any',requirements:[]},next);
-    });
+  const groundRequirement = (requirement: Requirement, available = grounded, seen = new Set<string>()): boolean => {
+    if (requirement.kind === 'all') return requirement.requirements.every(child => groundRequirement(child, available, seen));
+    if (requirement.kind === 'any') return requirement.requirements.some(child => groundRequirement(child, available, seen));
+    if (requirement.kind === 'milestone') return true;
+    if (requirement.kind === 'pokemon') return available.has(requirement.id);
+
+    const key = `${requirement.kind}:${requirement.id}`;
+    if (seen.has(key)) return false;
+    const next = new Set([...seen, key]);
+    if (requirement.kind === 'location' || requirement.kind === 'capability') {
+      const records = requirement.kind === 'location' ? locations : capabilities;
+      const record = records.get(requirement.id);
+      return !!record && groundRequirement(record.requirements, available, next);
+    }
+
+    return items.get(requirement.id)?.sources.some(source => {
+      if (source.details) {
+        const holder = sources.get(source.details.pokemonSourceId);
+        if (!holder || !available.has(selectionId(holder.pokemonId, holder.formId))
+          || !groundRequirement(holder.requirements, available, next)) return false;
+      }
+      return groundRequirement(source.requirements, available, next)
+        && groundRequirement({ kind: 'location', id: source.locationId }, available, next);
+    }) ?? false;
   };
+  const hasSourceAccess = (source: GameData['sources'][number], available = grounded) =>
+    groundRequirement({ kind: 'location', id: source.locationId }, available)
+    && groundRequirement(source.requirements, available);
   const evolutionAccess = game.evolutions.map(evolution => ({
     evolution,
     requirements: evolutionRequirements(evolution, game),
+    partyPartners: evolution.conditions.flatMap(condition => {
+      if (condition.kind !== 'party-pokemon' && condition.kind !== 'party-type') return [];
+      return [leaves(conditionRequirement(condition, game, evolution.fromPokemonId)!)
+        .filter(requirement => requirement.kind === 'pokemon').map(requirement => requirement.id)];
+    }),
   }));
+  const groundEvolutions = (available: typeof grounded) => {
+    for (const { evolution, requirements, partyPartners } of evolutionAccess) {
+      const from = available.get(selectionId(evolution.fromPokemonId, evolution.fromFormId));
+      if (!from || (evolution.trigger === 'player-trade' && available === grounded) || !groundRequirement(requirements, available)) continue;
+      // A trading partner can provide the held item.
+      if (evolution.trigger !== 'player-trade' && evolution.itemId && !groundRequirement({
+        kind: 'item', id: evolution.itemId, quantity: 1, consumed: true,
+      }, available)) continue;
+      for (const parent of from.values()) {
+        if (parent.source && evolution.excludedSourceIds?.includes(parent.source.id)) continue;
+        if (!partyPartners.every(ids => ids.some(id => {
+          for (const partner of available.get(id)?.values() ?? []) {
+            if (canCoexist(parent, partner)) return true;
+          }
+          return false;
+        }))) continue;
+        const genders = evolution.genderTransitions
+          ? evolution.genderTransitions.filter(transition => transition.from === parent.gender).map(transition => transition.to)
+          : [parent.gender];
+        let minimumLevel = evolution.trigger === 'level-up'
+          ? Math.max(evolution.minimumLevel ?? 1, parent.minimumLevel + 1) : parent.minimumLevel;
+        const knownMoveIds = new Set(parent.knownMoveIds);
+        for (const condition of evolution.conditions) {
+          if (condition.kind !== 'known-move') continue;
+          const levels = moveLearningOptions(condition, parent).flatMap(route => {
+            if (!route) return [0];
+            if (route.kind === 'level-up') return [route.level];
+            return groundRequirement(route.requirements, available) ? [route.minimumLevel + 1] : [];
+          });
+          minimumLevel = Math.max(minimumLevel, Math.min(...levels));
+          knownMoveIds.add(condition.moveId);
+        }
+        if (minimumLevel > 100) continue;
+        const evolved = { ...parent, minimumLevel, knownMoveIds: [...knownMoveIds].sort() };
+        for (const gender of genders) ground(selectionId(evolution.toPokemonId, evolution.toFormId), { ...evolved, gender }, available);
+        if (!genders.length) continue;
+        for (const id of evolution.coProductIds) {
+          const profile = profiles.get(id);
+          if (!profile) continue;
+          const productGenders = profile.genders.includes(parent.gender) ? [parent.gender] : profile.genders;
+          for (const gender of productGenders) ground(id, { ...evolved, gender }, available);
+        }
+      }
+    }
+  };
+  const fusions = new Set((game.formChanges ?? []).filter(change => change.fusionPartnerPokemonId)
+    .map(change => selectionId(change.pokemonId, change.toFormId)));
+  const anyTradeOffers = () => {
+    const offers: Acquisition[] = [];
+    let repeatable: Acquisition | undefined;
+    for (const [id, paths] of grounded) {
+      if (fusions.has(id)) continue;
+      for (const offer of paths.values()) {
+        // One repeatable, uncommitted source can cover any number of trades.
+        if (offer.source?.maxUses === null && !offer.source.choice && !offer.tradedSources.length) {
+          if (!repeatable || offer.minimumLevel < repeatable.minimumLevel) repeatable = offer;
+        } else {
+          offers.push(offer);
+        }
+      }
+    }
+    return repeatable ? [repeatable] : offers;
+  };
   while (changed) {
     changed = false;
+    let unrestrictedOffers: Acquisition[] | undefined;
     for (const source of game.sources) {
       const id = selectionId(source.pokemonId, source.formId);
-      const location = game.locations.find(l => l.id === source.locationId);
-      if (!location || !groundRequirement(location.requirements) || !groundRequirement(source.requirements)) continue;
-      if (source.details.kind === 'game-trade' && source.details.offeredPokemonId === null && !grounded.size) continue;
+      const trade = source.details.kind === 'game-trade' ? source.details : undefined;
+      if ((!trade && nativeSources.has(source.id)) || !hasSourceAccess(source)) continue;
       if (source.details.kind === 'breeding') {
         const rule = rules.get(source.details.ruleId);
         if (!game.game.breeding || !rule?.offspringPokemonIds.some(offspring => offspring === id || offspring === source.pokemonId)) continue;
@@ -238,53 +341,87 @@ export function validateAcquisition(game: GameData, base: string): ValidationIss
         })) continue;
         const hasPair = [...rule.parentPokemonIds, ...(rule.parentFormIds ?? [])].some(parentId => {
           const parent = profiles.get(parentId);
-          const genders = grounded.get(parentId);
-          if (!parent || !genders) return false;
-          for (const [partnerId, partnerGenders] of grounded) {
+          const parents = grounded.get(parentId);
+          if (!parent || !parents) return false;
+          for (const [partnerId, partners] of grounded) {
             const partner = profiles.get(partnerId);
-            if (partner && [...genders].some(ga => [...partnerGenders].some(gb =>
-              compatibleBreedingParents(parent, partner, ga, gb)))) return true;
+            if (!partner) continue;
+            for (const a of parents.values()) for (const b of partners.values()) {
+              if (compatibleBreedingParents(parent, partner, a.gender, b.gender) && canCoexist(a, b)) return true;
+            }
           }
           return false;
         });
         if (!hasPair) continue;
       }
-      ground(id, source.genders);
-    }
-    for (const { evolution, requirements } of evolutionAccess) {
-      const from = grounded.get(selectionId(evolution.fromPokemonId, evolution.fromFormId));
-      if (!from || evolution.trigger === 'player-trade' || !groundRequirement(requirements)) continue;
-      if (evolution.itemId && !groundRequirement({
-        kind: 'item', id: evolution.itemId, quantity: 1, consumed: true,
-      })) continue;
-      const genders = evolution.genderTransitions
-        ? evolution.genderTransitions.filter(transition => from.has(transition.from)).map(transition => transition.to)
-        : [...from];
-      ground(selectionId(evolution.toPokemonId, evolution.toFormId), genders);
-      for (const id of evolution.coProductIds) {
-        const profile = profiles.get(id);
-        if (!profile || !genders.length) continue;
-        const sharedGenders = profile.genders.filter(gender => from.has(gender));
-        ground(id, sharedGenders.length ? sharedGenders : profile.genders);
+      const offers = !trade ? [undefined] : trade.offeredPokemonId === null
+        ? (unrestrictedOffers ??= anyTradeOffers())
+        : [...(grounded.get(trade.offeredPokemonId)?.values() ?? [])];
+      for (const offer of offers) {
+        const tradedSources = offer?.source ? [...offer.tradedSources, offer.source] : [];
+        if (tradedSources.includes(source)) continue;
+        tradedSources.sort((a, b) => a.id.localeCompare(b.id));
+        const minimumLevel = source.level.kind === 'fixed' ? source.level.value
+          : source.level.kind === 'range' ? source.level.minimum : offer?.minimumLevel ?? 1;
+        const knownMoveIds = [...source.knownMoveIds ?? []].sort();
+        for (const gender of source.genders) ground(id, { source, gender, minimumLevel, knownMoveIds, tradedSources });
+        nativeSources.add(source.id);
       }
     }
+    groundEvolutions(grounded);
     for (const change of game.formChanges ?? []) {
       const from = grounded.get(selectionId(change.pokemonId, change.fromFormId));
       const to = selectionId(change.pokemonId, change.toFormId);
       if (from && groundRequirement(formChangeRequirements(change))) {
-        ground(to, profiles.get(to)?.genders.filter(gender => from.has(gender)) ?? []);
+        for (const parent of from.values()) {
+          if (profiles.get(to)?.genders.includes(parent.gender)) ground(to, parent);
+        }
       }
     }
   }
-  for (const [id, profile] of profiles) {
-    if (!grounded.has(id) && !game.exclusions.some(exclusion => excludesSelection(exclusion, profile))) {
+  // Exclusions and player-trade evolutions can document profiles without
+  // satisfying the prerequisites for native sources.
+  const excludedProfiles = new Map([...profiles].map(([id, profile]) =>
+    [id, game.exclusions.filter(exclusion => excludesSelection(exclusion, profile))]));
+  const coverageSeeds = (ignored?: GameData['exclusions'][number]) => {
+    const covered = new Map([...grounded].map(([id, paths]) => [id, new Map(paths)]));
+    for (const [id, exclusions] of excludedProfiles) {
+      if (!exclusions.some(exclusion => exclusion !== ignored)) continue;
+      for (const gender of profiles.get(id)!.genders) {
+        ground(id, { gender, minimumLevel: 1, knownMoveIds: [], tradedSources: [] }, covered);
+      }
+    }
+    return covered;
+  };
+  const extendCoverage = (covered: typeof grounded) => {
+    do {
+      changed = false;
+      groundEvolutions(covered);
+    } while (changed);
+    return covered;
+  };
+  const covered = extendCoverage(coverageSeeds());
+  for (const [id] of profiles) {
+    if (!covered.has(id)) {
       issue(id, 'pokemon', 'Species or form has no grounded source, evolution, or exclusion.');
     }
   }
   for (const exclusion of game.exclusions) {
     const id = selectionId(exclusion.pokemonId, exclusion.formId);
     if (profiles.get(id)?.pokemonId !== exclusion.pokemonId) issue(id, 'exclusions', 'Unknown excluded species or form.');
-    if (game.sources.some(s => excludesSelection(exclusion, s) && s.details.kind !== 'breeding')) issue(id, 'exclusions', 'Excluded selection also has a direct source.');
+    let independentSeeds: typeof grounded | undefined;
+    let independentCoverage: typeof grounded | undefined;
+    for (const source of game.sources) {
+      if (!excludesSelection(exclusion, source) || source.details.kind === 'breeding') continue;
+      const documentedExternalAccess = exclusion.reason === 'external-connection'
+        && !nativeSources.has(source.id)
+        && (hasSourceAccess(source, independentSeeds ??= coverageSeeds(exclusion))
+          || hasSourceAccess(source, independentCoverage ??= extendCoverage(independentSeeds)));
+      if (!documentedExternalAccess) {
+        issue(id, 'exclusions', 'Excluded selection also has a direct source.');
+        break;
+      }
+    }
     if (exclusion.formId !== undefined && game.exclusions.some(e => e.pokemonId === exclusion.pokemonId && e.formId === undefined)) {
       issue(id, 'exclusions', 'This selection already has a species-wide exclusion.');
     }

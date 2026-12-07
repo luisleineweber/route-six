@@ -23,7 +23,10 @@ describe.each(['black', 'white', 'black-2', 'white-2'])('%s native Progress Plan
       expect(result.value.entries.snivy.status).toBe('available');
       expect(result.value.entries.mew.status).toBe('unavailable');
       expect(result.value.entries.conkeldurr.status).toBe('unavailable');
-      expect(result.value.entries[id.endsWith('-2') ? 'regigigas' : 'landorus'].status).toBe('blocked');
+      const externalEncounter = result.value.entries[id.endsWith('-2') ? 'regigigas' : 'landorus'];
+      expect(externalEncounter.status).toBe('unavailable');
+      expect(externalEncounter.blockers[0].code).toBe('external-connection');
+      expect(externalEncounter.blockers.some(blocker => blocker.code === 'pokemon')).toBe(true);
     });
   }, 240_000);
 

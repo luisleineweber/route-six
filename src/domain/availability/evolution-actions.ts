@@ -21,6 +21,15 @@ export function evolutionRequirements(evolution: Evolution, game: GameData): Req
       .filter(requirement => requirement !== null)] };
 }
 
+export function moveLearningOptions(
+  condition: Extract<EvolutionCondition, { kind: 'known-move' }>,
+  parent: Pick<ProofPath, 'knownMoveIds' | 'minimumLevel'>,
+) {
+  if (parent.knownMoveIds?.includes(condition.moveId)) return [null];
+  // A capture above this level cannot go back and learn the missed move.
+  return condition.learning.filter(route => route.kind === 'teach' || parent.minimumLevel < route.level);
+}
+
 /** Keep each teaching cost on the individual that will evolve. */
 export function evolutionWitnesses(ctx: AccessContext, evolution: Evolution, parent: ProofPath): Witness[] {
   const minimumLevel = evolution.trigger === 'level-up'
@@ -29,13 +38,12 @@ export function evolutionWitnesses(ctx: AccessContext, evolution: Evolution, par
     .map(witness => ({ ...witness, minimumLevel }));
   for (const condition of evolution.conditions) {
     if (condition.kind !== 'known-move') continue;
-    const learning = parent.knownMoveIds?.includes(condition.moveId) ? [emptyWitness()]
-      : condition.learning.flatMap(route => {
-        if (route.kind === 'teach') return requirementWitnesses(ctx, route.requirements)
-          .map(witness => ({ ...witness, minimumLevel: route.minimumLevel + 1 }));
-        // A capture above this level cannot go back and learn the missed move.
-        return parent.minimumLevel < route.level ? [{ ...emptyWitness(), minimumLevel: route.level }] : [];
-      });
+    const learning = moveLearningOptions(condition, parent).flatMap(route => {
+      if (!route) return [emptyWitness()];
+      if (route.kind === 'teach') return requirementWitnesses(ctx, route.requirements)
+        .map(witness => ({ ...witness, minimumLevel: route.minimumLevel + 1 }));
+      return [{ ...emptyWitness(), minimumLevel: route.level }];
+    });
     witnesses = witnesses.flatMap(witness => learning.map(route => mergeWitness(witness, route)));
   }
   return witnesses;

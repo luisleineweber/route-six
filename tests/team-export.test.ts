@@ -111,10 +111,24 @@ describe('team PNG content', () => {
     });
   });
 
+  it('uses the external connection title and preserves the explanation', () => {
+    const state = snapshot([], []);
+    state.entries.raichu.blockers = [
+      { code: 'progress', relatedId: 'gate', message: 'Reach the gate.' },
+      { code: 'external-connection', relatedId: 'raichu', message: 'Requires an external connection.' },
+    ];
+    expect(progressContent(emerald, state, 'raichu').missingSource).toEqual({
+      title: 'External connection required',
+      explanation: 'Requires an external connection.',
+    });
+  });
+
   it('distinguishes external events from an unmet level limit', () => {
     const state = snapshot([], []);
     state.entries.raichu.blockers = [{ code: 'external-event', relatedId: null, message: 'External event.' }];
-    expect(progressContent(emerald, state, 'raichu').missingSource!.explanation).toContain('external distribution event');
+    expect(progressContent(emerald, state, 'raichu').missingSource).toMatchObject({
+      title: 'Not obtainable in Emerald', explanation: expect.stringContaining('external distribution event'),
+    });
     state.entries.raichu.blockers = [{ code: 'level-limit', relatedId: null, message: 'Evolution needs level 30; the current limit is 20.' }];
     expect(progressContent(emerald, state, 'raichu').missingSource).toEqual({
       title: 'Requirements not met', explanation: 'Evolution needs level 30; the current limit is 20.',

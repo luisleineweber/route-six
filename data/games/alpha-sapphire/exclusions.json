@@ -2913,5 +2913,50 @@
       ],
       "checkedOn": "2026-10-31"
     }
+  },
+  {
+    "pokemonId": "shellos",
+    "formId": null,
+    "reason": "other-version",
+    "explanation": "West Sea Shellos is native to Omega Ruby. Alpha Sapphire encounters East Sea Shellos.",
+    "review": {
+      "referenceIds": [
+        "oras-reviewed-wild"
+      ],
+      "checkedOn": "2026-10-31"
+    }
+  },
+  {
+    "pokemonId": "giratina",
+    "reason": "external-connection",
+    "explanation": "This source needs Palkia from another game.",
+    "review": {
+      "referenceIds": [
+        "oras-reviewed-fixed"
+      ],
+      "checkedOn": "2026-10-31"
+    }
+  },
+  {
+    "pokemonId": "landorus",
+    "reason": "external-connection",
+    "explanation": "This source needs Tornadus from another game.",
+    "review": {
+      "referenceIds": [
+        "oras-reviewed-fixed"
+      ],
+      "checkedOn": "2026-10-31"
+    }
+  },
+  {
+    "pokemonId": "kyurem",
+    "reason": "external-connection",
+    "explanation": "This source needs Reshiram from another game.",
+    "review": {
+      "referenceIds": [
+        "oras-reviewed-fixed"
+      ],
+      "checkedOn": "2026-10-31"
+    }
   }
 ]
