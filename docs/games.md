@@ -27,7 +27,8 @@ Route Six does not count:
 - Trades with other players. Pokémon that evolve only by trade show as blocked.
 - Transfers from other games, Pokémon GO and the Poké Ball Plus.
 - External events and distributions, such as the Eon Ticket or a Mew event.
-- Pokémon that only appear in the other version of a game.
+- Pokémon that only appear in the other version of a game. When the paired
+  version has one, the details, team warnings and PNG export name that version.
 
 ## What Route Six does not track
 
