@@ -8,3 +8,9 @@ export function excludesSelection(exclusion: Exclusion, selection: { pokemonId: 
   return exclusion.pokemonId === selection.pokemonId
     && (exclusion.formId === undefined || exclusion.formId === (selection.formId ?? null));
 }
+
+/** A stable key for one exclusion. An omitted form covers the species, null covers the base selection only. */
+export function exclusionKey(exclusion: Pick<Exclusion, 'pokemonId' | 'formId'>): string {
+  if (exclusion.formId === undefined) return exclusion.pokemonId;
+  return `${exclusion.pokemonId}/${exclusion.formId ?? 'base'}`;
+}

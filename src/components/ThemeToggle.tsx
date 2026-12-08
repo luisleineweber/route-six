@@ -1,5 +1,6 @@
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '../theme/use-theme';
+import { useI18n } from '../i18n/use-i18n';
 
 /**
  * Icon-only square button. It shows the theme that a press selects: a moon in
@@ -8,8 +9,9 @@ import { useTheme } from '../theme/use-theme';
  */
 export function ThemeToggle() {
   const [theme, toggle] = useTheme();
-  return <button type="button" className="theme-toggle" aria-label="Dark theme"
-    aria-pressed={theme === 'dark'} title={theme === 'dark' ? 'Use light theme' : 'Use dark theme'} onClick={toggle}>
+  const { t } = useI18n();
+  return <button type="button" className="theme-toggle" aria-label={t('theme.dark')}
+    aria-pressed={theme === 'dark'} title={t(theme === 'dark' ? 'theme.useLight' : 'theme.useDark')} onClick={toggle}>
     <Moon className="theme-toggle-moon" size={22} aria-hidden="true" />
     <Sun className="theme-toggle-sun" size={22} aria-hidden="true" />
   </button>;

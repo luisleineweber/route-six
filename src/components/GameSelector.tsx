@@ -3,6 +3,8 @@ import { ChevronDown } from 'lucide-react';
 import { gameCatalogue, gameGroups, isGameReady } from '../data/game-catalogue';
 import { GameLogo } from './GameLogo';
 import { LoadingMark } from './Loading';
+import { useI18n } from '../i18n/use-i18n';
+import type { MessageKey } from '../i18n/messages';
 
 function fitDropdown(details: HTMLDetailsElement | null) {
   if (!details?.open) return;
@@ -13,7 +15,9 @@ function fitDropdown(details: HTMLDetailsElement | null) {
 export function GameSelector({ gameId, loadingGameId, onChange }: { gameId: string; loadingGameId: string | null; onChange: (id: string) => void }) {
   const details = useRef<HTMLDetailsElement>(null);
   const list = useRef<HTMLDivElement>(null);
+  const { t } = useI18n();
   const selected = gameCatalogue.find(game => game.id === gameId)!;
+  const gameName = (id: string) => t(`gameNames.${id}` as MessageKey);
   useEffect(() => {
     const closeOutside = (event: PointerEvent) => {
       if (event.target instanceof Node && !details.current?.contains(event.target)) details.current?.removeAttribute('open');
@@ -42,18 +46,18 @@ export function GameSelector({ gameId, loadingGameId, onChange }: { gameId: stri
   }}>
     <summary>
       <GameLogo gameId={gameId} />
-      <span className="selected-game"><strong>{selected.name}</strong><span>{loadingGameId ? 'Loading game…' : 'Change game'}</span></span>
+      <span className="selected-game"><strong>{gameName(selected.id)}</strong><span>{loadingGameId ? t('gameSelector.loading') : t('gameSelector.changeGame')}</span></span>
       {loadingGameId ? <LoadingMark size="sm" /> : <ChevronDown size={18} className="chevron" aria-hidden="true" />}
     </summary>
-    <div className="game-dropdown" role="region" aria-label="Choose a game">
+    <div className="game-dropdown" role="region" aria-label={t('gameSelector.chooseGame')}>
       <div className="game-list" ref={list}>
         {gameGroups.map(group => <section className="game-generation" key={group.generation} aria-labelledby={`generation-${group.generation}`}>
-          <h2 id={`generation-${group.generation}`}>Generation {group.generation}</h2>
+          <h2 id={`generation-${group.generation}`}>{t('gameSelector.generation', { generation: group.generation })}</h2>
           <div className="game-options">{group.games.map(game => <button key={game.id} type="button" className="game-option"
-            disabled={!isGameReady(game.id)} title={game.name} aria-label={game.name} aria-describedby={!isGameReady(game.id) ? `${game.id}-planned` : undefined}
+            disabled={!isGameReady(game.id)} title={gameName(game.id)} aria-label={gameName(game.id)} aria-describedby={!isGameReady(game.id) ? `${game.id}-planned` : undefined}
             aria-pressed={game.id === gameId} onClick={() => { onChange(game.id); close(); }}>
             <GameLogo gameId={game.id} lazy />
-            {!isGameReady(game.id) && <span className="game-option-note" id={`${game.id}-planned`}>Planned</span>}
+            {!isGameReady(game.id) && <span className="game-option-note" id={`${game.id}-planned`}>{t('gameSelector.planned')}</span>}
           </button>)}</div>
         </section>)}
       </div>

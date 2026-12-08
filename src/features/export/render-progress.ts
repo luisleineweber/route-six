@@ -3,6 +3,7 @@ import { colors, pngBlob, setFont, wrap } from './canvas-tools';
 import { layoutProgressRows, layoutProgressAlternativesSection, progressText, type TextBlock } from './progress-layout';
 import { drawPokemonPoster, drawSheetCredit, drawSheetHeading, drawSheetNotes, posterWidth,
   exportImage, sheetCreditHeight, sheetHeadingHeight, sheetMargin, sheetWidth, type ExportImages } from './render-poster';
+import { translate } from '../../i18n/runtime';
 
 export function drawTextBlocks(ctx: CanvasRenderingContext2D, blocks: TextBlock[], images: ExportImages, x: number, y: number) {
   for (const block of blocks) {
@@ -15,6 +16,7 @@ export function drawTextBlocks(ctx: CanvasRenderingContext2D, blocks: TextBlock[
 
 /** Keep the team in two aligned rows. Extra locations share one section below it. */
 export function renderProgressPng(model: TeamExport, images: ExportImages): Promise<Blob> {
+  const t = translate();
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('The browser could not create the PNG.');
@@ -59,7 +61,7 @@ export function renderProgressPng(model: TeamExport, images: ExportImages): Prom
   });
   if (alternatives.placements.length) {
     setFont(ctx, 24, true); ctx.fillStyle = colors.ink;
-    ctx.fillText('Other encounter options', sheetMargin, alternatives.headingY);
+    ctx.fillText(t('export.otherEncounterOptions'), sheetMargin, alternatives.headingY);
     alternatives.placements.forEach(({ group, x, y }) => drawTextBlocks(ctx, group.blocks, images, x, y));
   }
   drawSheetNotes(ctx, notes, bottom, colors.weak);

@@ -2,8 +2,10 @@ import type { AcquisitionPath, GameData } from '../domain/types';
 import { pokemonIdentity } from '../data/dataset';
 import { selectionId } from '../domain/pokemon-selection';
 import { encounterInstructions } from './encounter-presentation';
+import { translate } from '../i18n/runtime';
 
 export function itemSourceInstructions(game: GameData, path: AcquisitionPath): string[] {
+  const t = translate();
   const used = new Set(path.claims.map(claim => claim.resourceId));
   return game.items.flatMap(item => item.sources.flatMap(source => {
     const details = source.details;
@@ -14,14 +16,14 @@ export function itemSourceInstructions(game: GameData, path: AcquisitionPath): s
     const location = game.locations.find(value => value.id === source.locationId);
     if (!location) throw new Error(`Missing item holder location: ${source.locationId}`);
     if (details.kind === 'received-held-item') return [
-      `Obtain ${name} at ${location.name}, then take its ${item.name}. Keep the Pokémon. This item is available once.`,
+      t('acquisition.itemReceived', { pokemon: name, location: location.name, item: item.name }),
       ...encounterInstructions(capture),
     ];
     if (details.kind === 'pickup') return [
-      `Use ${name} with Pickup at Lv. ${details.minimumLevel}–${details.maximumLevel}. Obtain it at ${location.name}. Keep its held item slot empty. Check it after battle. Each eligible battle has a ${details.ratePercent}% chance to give ${item.name}.`,
+      t('acquisition.itemPickup', { pokemon: name, minimum: details.minimumLevel, maximum: details.maximumLevel, location: location.name, percent: details.ratePercent, item: item.name }),
       ...encounterInstructions(capture),
     ];
-    return [`Capture ${name} at ${location.name}, then take its ${item.name}. Normal held-item chance: ${details.ratePercent}%. Keep the Pokémon.`,
+    return [t('acquisition.itemCapture', { pokemon: name, location: location.name, item: item.name, percent: details.ratePercent }),
       ...encounterInstructions(capture)];
   }));
 }

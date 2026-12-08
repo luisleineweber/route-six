@@ -12,7 +12,8 @@ import { checkTeam } from '../src/domain/team/check-team';
 import { progressContent } from '../src/features/export/progress-content';
 import { AcquisitionDetails } from '../src/components/AcquisitionDetails';
 import { GameContext } from '../src/features/planner/GameContext';
-import { excludesSelection } from '../src/domain/availability/exclusions';
+import { excludesSelection, exclusionKey } from '../src/domain/availability/exclusions';
+import { domainText } from '../src/i18n/domain-text';
 
 const game = (id: string) => dataset.games.find(entry => entry.game.id === id)!;
 
@@ -23,7 +24,7 @@ function unavailable(data: GameData, ids: string[]): AvailabilitySnapshot {
     entries: Object.fromEntries(ids.map(id => {
       const exclusion = data.exclusions.find(rule => excludesSelection(rule, { pokemonId: id }))!;
       return [id, { pokemonId: id, status: 'unavailable', currentPathIds: [], futurePathIds: [], firstMilestoneIds: [],
-        blockers: [{ code: exclusion.reason, relatedId: id, message: exclusion.explanation }] }];
+        blockers: [{ code: exclusion.reason, relatedId: id, detail: { kind: 'exclusion', exclusionKey: exclusionKey(exclusion) } }] }];
     })),
   };
 }
@@ -61,7 +62,7 @@ describe('partner version hints', () => {
 
   it('names the partner version in the team warning only for its exclusives', () => {
     const snapshot = unavailable(game('ruby'), ['lotad', 'bulbasaur']);
-    const groups = groupTeamWarnings(snapshot, checkTeam(snapshot, ['lotad', 'bulbasaur'], 'current-progress').warnings);
+    const groups = groupTeamWarnings(snapshot, checkTeam(snapshot, ['lotad', 'bulbasaur'], 'current-progress').warnings, domainText(game('ruby')));
     expect(groups).toEqual([
       { title: 'Not obtainable in this game', message: 'Found in Pokémon Sapphire.', pokemonIds: ['lotad'] },
       { title: 'Not obtainable in this game', message: null, pokemonIds: ['bulbasaur'] },
@@ -101,26 +102,26 @@ describe('partner version hints', () => {
   it('names the partner version for a blocked evolution and an external-connection exclusive', () => {
     const lombre: AvailabilitySnapshot = { ...unavailable(game('ruby'), []), entries: { lombre: {
       pokemonId: 'lombre', status: 'blocked', currentPathIds: [], futurePathIds: [], firstMilestoneIds: [],
-      blockers: [{ code: 'pokemon', relatedId: 'lotad', message: 'Requires lotad.' }] } } };
-    expect(groupTeamWarnings(lombre, checkTeam(lombre, ['lombre'], 'current-progress').warnings))
-      .toEqual([{ title: 'Requirement not met', message: 'Requires lotad. Found in Pokémon Sapphire.', pokemonIds: ['lombre'] }]);
+      blockers: [{ code: 'pokemon', relatedId: 'lotad', detail: { kind: 'obtain-pokemon', pokemonId: 'lotad', quantity: 1, consumed: false } }] } } };
+    expect(groupTeamWarnings(lombre, checkTeam(lombre, ['lombre'], 'current-progress').warnings, domainText(game('ruby'))))
+      .toEqual([{ title: 'Requirement not met', message: 'Obtain 1 Lotad for this action. Found in Pokémon Sapphire.', pokemonIds: ['lombre'] }]);
     expect(progressContent(game('ruby'), lombre, 'lombre').missingSource).toEqual({
       title: 'Requirements not met',
-      explanation: 'Requires Lotad. Found in Pokémon Sapphire.',
+      explanation: 'Obtain 1 Lotad for this action. Found in Pokémon Sapphire.',
     });
     const html = renderToStaticMarkup(createElement(GameContext, { value: game('ruby') },
       createElement(AcquisitionDetails, { id: 'lombre', snapshot: lombre, progressPage: true, canAdd: true,
         onClose: () => {}, onAdd: () => {}, onSwap: () => {}, onNavigate: () => {} })));
     expect(html).toContain('Not obtainable in Ruby. Found in Pokémon Sapphire.');
     const zekrom = unavailable(game('black'), ['zekrom']);
-    expect(groupTeamWarnings(zekrom, checkTeam(zekrom, ['zekrom'], 'current-progress').warnings))
+    expect(groupTeamWarnings(zekrom, checkTeam(zekrom, ['zekrom'], 'current-progress').warnings, domainText(game('black'))))
       .toEqual([{ title: 'External connection required', message: 'Found in Pokémon White.', pokemonIds: ['zekrom'] }]);
   });
 
   it('keeps an event reason and adds the partner version', () => {
     const latias = unavailable(game('ruby'), ['latias']);
     expect(latias.entries.latias.blockers[0].code).toBe('external-event');
-    expect(groupTeamWarnings(latias, checkTeam(latias, ['latias'], 'current-progress').warnings))
+    expect(groupTeamWarnings(latias, checkTeam(latias, ['latias'], 'current-progress').warnings, domainText(game('ruby'))))
       .toEqual([{ title: 'External event required', message: 'Found in Pokémon Sapphire.', pokemonIds: ['latias'] }]);
     expect(progressContent(game('ruby'), latias, 'latias').missingSource).toEqual({
       title: 'Not obtainable in Ruby',

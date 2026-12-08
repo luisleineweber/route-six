@@ -1,4 +1,6 @@
-import { pokemonById, pokemonIdentity } from '../../data/dataset';
+import { pokemonIdentity } from '../../data/dataset';
+import { formatBlocker } from '../../i18n/format-domain';
+import { domainText } from '../../i18n/domain-text';
 import { selectionId, selectionProfile } from '../../domain/pokemon-selection';
 import { pathSource, pathOptionName, breedingHeldItemText, breedingParentName, sourceMethod } from '../../components/acquisition-presentation';
 import { evolutionConditionText, evolutionGenderLabel, evolutionItemLabels, evolutionLabels } from '../../components/evolution-presentation';
@@ -6,7 +8,7 @@ import { encounterInstructions } from '../../components/encounter-presentation';
 import { fusionInstruction } from '../../components/form-change-presentation';
 import { tradeInstructions } from '../../components/trade-presentation';
 import { itemSourceInstructions } from '../../components/item-source-presentation';
-import { externalConnectionTitle } from '../team/team-warning-summary';
+import { translate } from '../../i18n/runtime';
 import { isExclusionBlocker } from '../../domain/availability/exclusions';
 import { partnerVersionName } from '../../data/partner-versions';
 import type { AcquisitionPath, AvailabilitySnapshot, Evolution, GameData, PokemonSource } from '../../domain/types';
@@ -40,9 +42,10 @@ export interface ProgressRouteOption {
 }
 
 function evolutionRequirement(game: GameData, rule: Evolution) {
+  const t = translate();
   return rule.trigger === 'use-item' ? game.items.find(item => item.id === rule.itemId)!.name
-    : rule.trigger === 'player-trade' ? 'Player trade'
-    : rule.minimumLevel ? `Lv. ${rule.minimumLevel}` : 'Level up';
+    : rule.trigger === 'player-trade' ? t('evolutionConditions.playerTrade')
+    : rule.minimumLevel ? t('evolutionConditions.level', { level: rule.minimumLevel }) : t('evolutionConditions.levelUp');
 }
 
 function extraEvolutionNotes(game: GameData, path: AcquisitionPath, selectedPath: AcquisitionPath) {
@@ -56,19 +59,20 @@ function extraEvolutionNotes(game: GameData, path: AcquisitionPath, selectedPath
 }
 
 function encounterLabels(source: PokemonSource) {
+  const t = translate();
   return (source.encounterConditions ?? []).map(condition => {
     switch (condition.kind) {
-      case 'sos': return condition.weather ? `SOS in ${condition.weather}` : 'SOS call';
-      case 'time': return condition.periods.map(period => period[0].toUpperCase() + period.slice(1)).join('/');
-      case 'season': return condition.seasons.map(season => season[0].toUpperCase() + season.slice(1)).join('/');
-      case 'weekday': return condition.day[0].toUpperCase() + condition.day.slice(1);
-      case 'swarm': return 'Swarm';
-      case 'funfest': return 'Mushrooms’ Hide-and-Seek';
-      case 'daily': return 'Daily rotation';
-      case 'radio': return condition.sound === 'hoenn' ? 'Hoenn Sound' : 'Sinnoh Sound';
-      case 'headbutt-tree': return `${condition.category} tree`;
-      case 'safari-blocks': return 'Safari blocks';
-      case 'feebas-tiles': return 'Feebas tiles';
+      case 'sos': return condition.weather ? t('encounterLabels.sosWeather', { weather: t(`words.weather.${condition.weather}`) }) : t('encounterLabels.sos');
+      case 'time': return condition.periods.map(period => t(`words.periodsTitle.${period}`)).join('/');
+      case 'season': return condition.seasons.map(season => t(`words.seasonsTitle.${season}`)).join('/');
+      case 'weekday': return t(`words.weekdays.${condition.day}`);
+      case 'swarm': return t('encounterLabels.swarm');
+      case 'funfest': return t('encounterLabels.funfest');
+      case 'daily': return t('encounterLabels.daily');
+      case 'radio': return t(condition.sound === 'hoenn' ? 'encounterLabels.radioHoenn' : 'encounterLabels.radioSinnoh');
+      case 'headbutt-tree': return t('encounterLabels.tree', { category: t(`words.treeCategories.${condition.category}`) });
+      case 'safari-blocks': return t('encounterLabels.safariBlocks');
+      case 'feebas-tiles': return t('encounterLabels.feebasTiles');
     }
   });
 }
@@ -124,23 +128,24 @@ export function progressContent(game: GameData, snapshot: AvailabilitySnapshot, 
   const paths = ids.map(id => snapshot.paths[id]);
   const path = selectedPath ?? paths.reduce<AcquisitionPath | null>((best, candidate) =>
     !best || compareProgressPaths(game, candidate, best) < 0 ? candidate : best, null);
+  const t = translate();
   if (!path) {
     const exclusion = entry.blockers.find(isExclusionBlocker);
     const partner = partnerVersionName(game.game.id, id);
     // Like the team warning: the partner hint replaces only a missing or other-version reason.
     const replace = partner !== null && (!entry.blockers.length || entry.blockers[0].code === 'other-version');
-    const reason = replace ? `Found in ${partner}. Player trades are excluded from this planner.`
+    const reason = replace ? t('progressExport.foundInPartner', { partner: partner! })
       : exclusion?.code === 'other-version'
-      ? 'Requires another game version or a player trade. Player trades are excluded from this planner.'
+      ? t('progressExport.otherVersion')
       : exclusion?.code === 'external-event'
-        ? 'Requires an external distribution event. These events are excluded from this planner.'
-        : exclusion?.code === 'external-connection' ? exclusion.message
-        : entry.blockers[0]?.message.replace(/\b[a-z]+(?:-[a-z]+)*\b/g, word => pokemonById.get(word)?.name ?? word)
-          ?? 'No acquisition path meets the selected progress and level settings.';
-    const explanation = partner && !replace ? `${reason} Found in ${partner}.` : reason;
+        ? t('progressExport.externalEvent')
+        : exclusion?.code === 'external-connection' ? formatBlocker(exclusion.detail, domainText(game))
+        : entry.blockers[0] ? formatBlocker(entry.blockers[0].detail, domainText(game))
+          : t('progressExport.noPath');
+    const explanation = partner && !replace ? t('progressExport.withPartner', { reason, partner }) : reason;
     return { location: null, method: '', methodIconSrc: null, acquisition: [], routeOptions: [], stages: [], availableLater: false, missingSource: {
-      title: exclusion?.code === 'external-connection' ? externalConnectionTitle
-        : exclusion || replace ? `Not obtainable in ${game.game.name.replace(/^Pokémon /, '')}` : 'Requirements not met',
+      title: exclusion?.code === 'external-connection' ? t('teamWarnings.titleExternalConnection')
+        : exclusion || replace ? t('progressExport.notObtainableIn', { game: game.game.name.replace(/^Pokémon /, '') }) : t('progressExport.requirementsNotMet'),
       explanation,
     } };
   }
@@ -159,29 +164,29 @@ export function progressContent(game: GameData, snapshot: AvailabilitySnapshot, 
   }
   const acquisition = path.breedingSteps.flatMap(step => {
     const heldItem = breedingHeldItemText(game, step.ruleId);
-    return [`Parents: ${step.parents.map(parent => breedingParentName(parent, snapshot)).join(' + ')}.`, ...(heldItem ? [heldItem] : [])];
+    return [t('progressExport.parents', { parents: step.parents.map(parent => breedingParentName(parent, snapshot)).join(' + ') }), ...(heldItem ? [heldItem] : [])];
   });
   acquisition.push(...encounterInstructions(source));
   acquisition.push(...itemSourceInstructions(game,path));
   for (const id of path.formChangeIds ?? []) {
     const change = game.formChanges!.find(change => change.id === id)!;
-    acquisition.push(`Change form: ${pokemonIdentity(selectionId(change.pokemonId, change.toFormId)).name}.`);
+    acquisition.push(t('progressExport.changeFormTo', { pokemon: pokemonIdentity(selectionId(change.pokemonId, change.toFormId)).name }));
     const fusion = fusionInstruction(change);
     if (fusion) acquisition.push(fusion);
-    if (change.heldItemId) acquisition.push(`Keep ${game.items.find(item => item.id === change.heldItemId)!.name} held by this Pokémon.`);
+    if (change.heldItemId) acquisition.push(t('progressExport.keepHeld', { item: game.items.find(item => item.id === change.heldItemId)!.name }));
   }
   const selected = pokemonIdentity(selectionId(path.pokemonId, path.formId));
-  if (path.formChangeIds?.length && stages.at(-1)!.name !== selected.name) stages.push(stage(game, selected.selectionId, 'Change form'));
+  if (path.formChangeIds?.length && stages.at(-1)!.name !== selected.name) stages.push(stage(game, selected.selectionId, t('progressExport.changeForm')));
   if (source.details.kind === 'game-trade') {
     if (source.details.offeredPokemonId === null) acquisition.push(...tradeInstructions(source));
-    else acquisition.push(`Offer ${pokemonIdentity(source.details.offeredPokemonId).name}.`);
+    else acquisition.push(t('progressExport.offer', { pokemon: pokemonIdentity(source.details.offeredPokemonId).name }));
   }
   if (source.details.kind === 'fossil') {
     const itemId = source.details.itemId;
-    acquisition.push(`Revive ${game.items.find(item => item.id === itemId)!.name}.`);
+    acquisition.push(t('progressExport.revive', { item: game.items.find(item => item.id === itemId)!.name }));
   }
-  const area = source.details.kind === 'wild' ? pathOptionName(game, { ...path, evolutionIds: [] }) : 'Source option';
-  const locationName = area === 'Source option' ? location.name : `${location.name} · ${area.replace(/\bb?\d+f\b/gi, floor => floor.toUpperCase())}`;
+  const area = source.details.kind === 'wild' ? pathOptionName(game, { ...path, evolutionIds: [] }) : null;
+  const locationName = area === null || area === t('acquisition.sourceOption') ? location.name : `${location.name} · ${area.replace(/\bb?\d+f\b/gi, floor => floor.toUpperCase())}`;
   return { location: locationName,
     method: method.name,
     methodIconSrc: method.iconSrc,

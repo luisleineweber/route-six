@@ -1,17 +1,19 @@
 import type { PokemonSource } from '../domain/types';
 import { pokemonIdentity } from '../data/dataset';
 import { selectionId } from '../domain/pokemon-selection';
+import { translate } from '../i18n/runtime';
 
 export function tradeInstructions(source: PokemonSource): string[] {
   if (source.details.kind !== 'game-trade') return [];
   const details = source.details;
-  const offer = details.offeredPokemonId === null ? 'any hatched, unfused Pokémon'
+  const t = translate();
+  const offer = details.offeredPokemonId === null ? t('acquisition.tradeAnyPokemon')
     : pokemonIdentity(details.offeredPokemonId).name;
-  const level = source.level.kind === 'fixed' ? `at level ${source.level.value}`
-    : source.level.kind === 'range' ? `at level ${source.level.minimum}–${source.level.maximum}`
-    : 'at the offered Pokémon’s level';
+  const level = source.level.kind === 'fixed' ? t('acquisition.tradeAtLevel', { level: source.level.value })
+    : source.level.kind === 'range' ? t('acquisition.tradeAtLevelRange', { minimum: source.level.minimum, maximum: source.level.maximum })
+    : t('acquisition.tradeAtOfferedLevel');
   const received = pokemonIdentity(selectionId(source.pokemonId, source.formId)).name;
-  const instructions = [`Give ${offer} to ${details.traderName ?? 'the game character'}. Receive ${received} ${level}.`];
-  if (details.cyclePosition) instructions.push(`Trade ${details.cyclePosition} of 12. You can trade once per day. After trade 12, the cycle starts again.`);
+  const instructions = [t('acquisition.tradeGive', { offer, trader: details.traderName ?? t('acquisition.tradeGameCharacter'), received, level })];
+  if (details.cyclePosition) instructions.push(t('acquisition.tradeCycle', { position: details.cyclePosition }));
   return instructions;
 }

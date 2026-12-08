@@ -4,6 +4,7 @@ import type { AvailabilitySnapshot } from '../../domain/types';
 import { LoadingMark } from '../../components/Loading';
 import { useGameData } from '../planner/GameContext';
 import type { PlannerState } from '../planner/state';
+import { useI18n } from '../../i18n/use-i18n';
 
 const successMs = 2000;
 
@@ -11,6 +12,7 @@ export function ExportTeamButton({ state, progressPage, snapshot }: {
   state: PlannerState; progressPage: boolean; snapshot: AvailabilitySnapshot | null;
 }) {
   const game = useGameData();
+  const { t } = useI18n();
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
@@ -32,15 +34,15 @@ export function ExportTeamButton({ state, progressPage, snapshot }: {
       setSaved(true);
     } catch (cause) {
       console.error('Team PNG export failed:', cause);
-      setError('Could not export the team. Try again.');
+      setError(t('export.failed'));
     } finally { setBusy(false); }
   }
   return <div className="team-export">
     <button className={`secondary-button export-button${saved ? ' export-saved' : ''}${busy ? ' is-busy' : ''}`} disabled={disabled} aria-busy={busy} onClick={exportTeam}>
       {busy ? <LoadingMark size="sm" /> : <span className="export-icons" aria-hidden="true"><Download size={18} className="export-icon" /><Check size={18} className="export-done-icon" /></span>}
-      <span className="export-label">{busy ? 'Creating PNG...' : 'Export team as PNG'}</span><span className="export-label-short">{busy ? 'Creating...' : 'Export PNG'}</span>
+      <span className="export-label">{busy ? t('export.creatingPng') : t('export.teamAsPng')}</span><span className="export-label-short">{busy ? t('export.creating') : t('export.png')}</span>
     </button>
-    <p className="sr-only" role="status">{saved ? 'Team PNG saved.' : ''}</p>
+    <p className="sr-only" role="status">{saved ? t('export.saved') : ''}</p>
     {error && <p className="small" role="alert">{error}</p>}
   </div>;
 }

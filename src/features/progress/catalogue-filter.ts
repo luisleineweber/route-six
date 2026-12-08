@@ -1,4 +1,5 @@
-import { pokemonById, pokemonNames } from '../../data/dataset';
+import { pokemonById, pokemonIdentity, sharedData } from '../../data/dataset';
+import { selectionIdentity } from '../../domain/pokemon-selection';
 import type { AvailabilityEntry, AvailabilitySnapshot, GameData, PlanningTarget } from '../../domain/types';
 import { regionalDexName, sortPokemonByPokedex } from '../planner/pokedex-order';
 
@@ -36,7 +37,8 @@ export function matchingCataloguePokemon(game: GameData, query: string, selected
     const preferred = selections.findIndex(selection => selection.id === (starterForm?.formId ?? alolanFormId));
     if (preferred > 0) selections.unshift(...selections.splice(preferred, 1));
     const ids = selections.filter(({ id, types }) => {
-      const terms = `${pokemonNames.get(id)} ${dexTerms} ${types.join(' ')}`.toLowerCase();
+      // Players can search by the name in the selected language or by the English name.
+      const terms = `${pokemonIdentity(id).name} ${selectionIdentity(sharedData, id).name} ${dexTerms} ${types.join(' ')}`.toLowerCase();
       return words.every(word => terms.includes(word)) && matchesCatalogueTypes(types, selectedTypes);
     }).map(selection => selection.id);
     return ids.length ? [{ profile, ids }] : [];

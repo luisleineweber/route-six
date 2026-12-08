@@ -1,5 +1,6 @@
 import type { ExportSlot } from './export-model';
 import { colors, setFont, wrap } from './canvas-tools';
+import { translate } from '../../i18n/runtime';
 import { posterGap, posterHeight, posterWidth, sheetMargin } from './render-poster';
 
 export const progressText = {
@@ -46,7 +47,7 @@ export function layoutProgressContent(ctx: CanvasRenderingContext2D, slot: Expor
   };
   const content = slot.progress;
   if (slot.dex !== null && content) {
-    text(content.missingSource ? 'Availability' : content.availableLater ? 'Available later' : 'Location', 20, true);
+    text(translate()(content.missingSource ? 'progressExport.availability' : content.availableLater ? 'progressExport.availableLater' : 'progressExport.location'), 20, true);
     text(content.location ?? content.missingSource?.title ?? '', 23, !!content.missingSource,
       content.missingSource ? colors.weak : colors.ink);
     if (content.location) {
@@ -74,10 +75,10 @@ export function layoutProgressContent(ctx: CanvasRenderingContext2D, slot: Expor
   let conditions: string[] = [];
   if (stages.length) {
     y += 18;
-    text('Evolution', 20, true);
+    text(translate()('progressExport.evolution'), 20, true);
     evolutionY = y;
     if (stages.length < 2) {
-      text('No evolution needed.', progressText.body, false, colors.detail);
+      text(translate()('progressExport.noEvolution'), progressText.body, false, colors.detail);
     } else {
       y += 80 + nameHeight + 8 + requirementHeight;
     }

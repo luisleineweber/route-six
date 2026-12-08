@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { emerald, initialState } from './local-data';
 import type { AcquisitionPath, AvailabilitySnapshot } from '../src/domain/types';
+import { exclusionKey } from '../src/domain/availability/exclusions';
+import type { Exclusion } from '../src/domain/types';
 import { buildTeamExport } from '../src/features/export/export-model';
 import { progressContent } from '../src/features/export/progress-content';
 
@@ -81,9 +83,9 @@ describe('team PNG content', () => {
 
   it('keeps absent sources explicit without exporting warning paragraphs', () => {
     const state = snapshot([], []);
-    state.entries.raichu.blockers = [{ code: 'item', relatedId: 'thunder-stone', message: 'Thunder Stone is required.' }];
+    state.entries.raichu.blockers = [{ code: 'item', relatedId: 'thunder-stone', detail: { kind: 'needs-item', itemId: 'thunder-stone', consumed: true } }];
     expect(progressContent(emerald, state, 'raichu')).toMatchObject({ location: null, missingSource: {
-      title: 'Requirements not met', explanation: 'Thunder Stone is required.',
+      title: 'Requirements not met', explanation: 'Requires Thunder Stone (consumed).',
     } });
     const model = buildTeamExport(emerald, { ...initialState, milestoneId: state.query.milestoneId, team: ['raichu', null, null, null, null, null] }, true, state);
     expect(model.notes).toEqual([]);
@@ -104,7 +106,7 @@ describe('team PNG content', () => {
     const state = snapshot([], []);
     const exclusion = emerald.exclusions.find(exclusion => exclusion.pokemonId === 'surskit')!;
     state.entries.surskit = { ...state.entries.raichu, pokemonId: 'surskit', status: 'unavailable',
-      blockers: [{ code: exclusion.reason, relatedId: 'surskit', message: exclusion.explanation }] };
+      blockers: [{ code: exclusion.reason, relatedId: 'surskit', detail: { kind: 'exclusion', exclusionKey: exclusionKey(exclusion) } }] };
     expect(progressContent(emerald, state, 'surskit').missingSource).toEqual({
       title: 'Not obtainable in Emerald',
       explanation: 'Requires another game version or a player trade. Player trades are excluded from this planner.',
@@ -112,12 +114,13 @@ describe('team PNG content', () => {
   });
 
   it('uses the external connection title and preserves the explanation', () => {
+    const connection: Exclusion = { pokemonId: 'raichu', reason: 'external-connection', explanation: 'Requires an external connection.', review: emerald.exclusions[0].review };
     const state = snapshot([], []);
     state.entries.raichu.blockers = [
-      { code: 'progress', relatedId: 'gate', message: 'Reach the gate.' },
-      { code: 'external-connection', relatedId: 'raichu', message: 'Requires an external connection.' },
+      { code: 'progress', relatedId: 'gate', detail: { kind: 'reach-milestone', milestoneId: emerald.milestones[1].id } },
+      { code: 'external-connection', relatedId: 'raichu', detail: { kind: 'exclusion', exclusionKey: exclusionKey(connection) } },
     ];
-    expect(progressContent(emerald, state, 'raichu').missingSource).toEqual({
+    expect(progressContent({ ...emerald, exclusions: [...emerald.exclusions, connection] }, state, 'raichu').missingSource).toEqual({
       title: 'External connection required',
       explanation: 'Requires an external connection.',
     });
@@ -125,11 +128,11 @@ describe('team PNG content', () => {
 
   it('distinguishes external events from an unmet level limit', () => {
     const state = snapshot([], []);
-    state.entries.raichu.blockers = [{ code: 'external-event', relatedId: null, message: 'External event.' }];
+    state.entries.raichu.blockers = [{ code: 'external-event', relatedId: null, detail: { kind: 'no-proof' } }];
     expect(progressContent(emerald, state, 'raichu').missingSource).toMatchObject({
       title: 'Not obtainable in Emerald', explanation: expect.stringContaining('external distribution event'),
     });
-    state.entries.raichu.blockers = [{ code: 'level-limit', relatedId: null, message: 'Evolution needs level 30; the current limit is 20.' }];
+    state.entries.raichu.blockers = [{ code: 'level-limit', relatedId: null, detail: { kind: 'evolution-level', level: 30, limit: 20 } }];
     expect(progressContent(emerald, state, 'raichu').missingSource).toEqual({
       title: 'Requirements not met', explanation: 'Evolution needs level 30; the current limit is 20.',
     });

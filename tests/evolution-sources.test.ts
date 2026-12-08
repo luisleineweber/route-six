@@ -38,7 +38,7 @@ describe('Evolution source restrictions', () => {
     const result = getAvailability(data, { gameId: game.game.id, milestoneId: 'end', respectLevelLimit: false });
     expect(result.ok && result.value.entries.raichu.status).toBe('blocked');
     if (result.ok) expect(result.value.entries.raichu.blockers).toContainEqual({
-      code: 'condition', relatedId: 'pikachu-to-raichu', message: 'This evolution cannot use the available acquisition sources.',
+      code: 'condition', relatedId: 'pikachu-to-raichu', detail: { kind: 'unusable-sources' },
     });
   });
 

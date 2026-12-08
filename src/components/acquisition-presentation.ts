@@ -2,39 +2,22 @@ import type { AcquisitionPath, AvailabilityEntry, AvailabilitySnapshot, GameData
 import { pokemonIdentity } from '../data/dataset';
 import { selectionId } from '../domain/pokemon-selection';
 import { evolutionLabels } from './evolution-presentation';
+import { translate } from '../i18n/runtime';
+import type { MessageKey } from '../i18n/messages';
 
-const sourceMethodNames = {
-  grass: 'Grass', surf: 'Surf', 'old-rod': 'Old Rod', 'good-rod': 'Good Rod',
-  'super-rod': 'Super Rod', 'rock-smash': 'Rock Smash', starter: 'Starter',
-  headbutt: 'Headbutt', 'bug-contest': 'Bug-Catching Contest',
-  gift: 'Gift', static: 'Fixed encounter', roaming: 'Roaming encounter', egg: 'Egg', fossil: 'Fossil revival',
-  'honey-tree': 'Honey Tree', 'poke-radar': 'Poké Radar',
-  'dark-grass': 'Dark grass', 'grass-spots': 'Shaking grass', 'cave-spots': 'Dust cloud',
-  'bridge-spots': 'Bridge shadow', 'surf-spots': 'Surf in rippling water',
-  'super-rod-spots': 'Super Rod in rippling water',
-  horde: 'Horde', 'rough-terrain': 'Rough terrain', 'yellow-flowers': 'Yellow flowers',
-  'red-flowers': 'Red flowers', 'purple-flowers': 'Purple flowers',
-  'ceiling-ambush': 'Ceiling ambush', 'ground-ambush': 'Ground ambush',
-  'rustling-bush-ambush': 'Rustling bush', 'sky-ambush': 'Sky ambush',
-  'trash-can-ambush': 'Shaking trash can', 'berry-tree': 'Berry tree pests',
-  'long-grass': 'Long grass', dive: 'Dive in seaweed', dexnav: 'DexNav hidden Pokémon',
-  'game-trade': 'In-game trade', breeding: 'Breeding',
-  'hidden-grotto': 'Hidden Grotto', 'white-forest': 'White Forest resident',
-  sos: 'SOS Battle', 'island-scan': 'Island Scan', fishing: 'Fishing', 'fishing-spots': 'Fishing at a bubbling spot',
-  'berry-piles': 'Berry pile', ambush: 'Ambush encounter', 'poke-pelago': 'Poké Pelago',
-} as const;
 
 export function sourceMethod(details: SourceDetails) {
   if (details.kind === 'overworld') {
-    const terrain = { land: 'On land', air: 'In the air', water: 'On water' }[details.habitat];
-    return { name: details.rare ? `Rare spawn · ${terrain.toLowerCase()}` : terrain,
+    const t = translate();
+    const terrain = t(`methods.overworld.${details.habitat}`);
+    return { name: details.rare ? t('methods.rareSpawn', { terrain: terrain.toLocaleLowerCase() }) : terrain,
       iconSrc: details.habitat === 'water' ? '/methods/surf.svg' : null };
   }
   const key = details.kind === 'wild' ? details.method : details.kind;
   const rod = key === 'super-rod-spots' ? 'super-rod' : key;
   const itemIcon = rod === 'old-rod' || rod === 'good-rod' || rod === 'super-rod' ? `/items/${rod}.png` : null;
   const methodIcon = key === 'grass' ? '/methods/grass.svg' : key === 'surf' || key === 'surf-spots' ? '/methods/surf.svg' : null;
-  return { name: sourceMethodNames[key], iconSrc: itemIcon ?? methodIcon };
+  return { name: translate()(`methods.${key}` as MessageKey), iconSrc: itemIcon ?? methodIcon };
 }
 
 export function pathSource(game: GameData, path: AcquisitionPath) {
@@ -51,7 +34,7 @@ export function breedingHeldItemText(game: GameData, ruleId: string): string | n
   if (!rule.requiredHeldItemId) return null;
   const item = game.items.find(item => item.id === rule.requiredHeldItemId);
   if (!item) throw new Error(`Missing breeding held item: ${rule.requiredHeldItemId}`);
-  return `One parent must hold ${item.name}. The held item is kept.`;
+  return translate()('acquisition.heldItem', { item: item.name });
 }
 
 export function breedingParentName(parent: ParentWitness, snapshot: AvailabilitySnapshot): string {
@@ -64,7 +47,7 @@ function acquisitionGroup(game: GameData, path: AcquisitionPath) {
     const evolution = game.evolutions.find(evolution => evolution.id === evolutionId);
     if (!evolution) throw new Error(`Missing acquisition evolution: ${evolutionId}`);
     return { id: JSON.stringify(['evolution', path.pokemonId, evolution.id]),
-      title: `Evolve ${pokemonIdentity(selectionId(evolution.fromPokemonId, evolution.fromFormId)).name}`,
+      title: translate()('acquisition.evolveFrom', { pokemon: pokemonIdentity(selectionId(evolution.fromPokemonId, evolution.fromFormId)).name }),
       method: evolutionLabels(game, evolution).join(' · '), iconSrc: null,
       // The level the method already names, such as 23 in "Level up at Lv. 23+".
       methodLevel: evolution.minimumLevel };
@@ -73,7 +56,7 @@ function acquisitionGroup(game: GameData, path: AcquisitionPath) {
   const location = game.locations.find(location => location.id === source.locationId)!;
   const method = sourceMethod(source.details);
   return { id: JSON.stringify([location.id, source.details.kind, method.name]),
-    title: source.details.kind === 'breeding' ? 'Day Care breeding' : location.name,
+    title: source.details.kind === 'breeding' ? translate()('acquisition.dayCareBreeding') : location.name,
     method: method.name, iconSrc: method.iconSrc, methodLevel: null };
 }
 
@@ -103,8 +86,8 @@ export function firstAccessLabel(game: GameData, path: AcquisitionPath, mileston
   const { title } = acquisitionGroup(game, path);
   if (title === point.name) return title;
   // Places read as plain text; event names keep quotes so they read as one name.
-  if (point.kind === 'route' || point.kind === 'area') return `${title} at ${point.name}`;
-  return `${title} after “${point.name}”`;
+  if (point.kind === 'route' || point.kind === 'area') return translate()('acquisition.firstAccessAt', { title, point: point.name });
+  return translate()('acquisition.firstAccessAfter', { title, point: point.name });
 }
 
 export function firstAccessOptions(game: GameData, snapshot: AvailabilitySnapshot, entry: AvailabilityEntry) {
@@ -146,5 +129,5 @@ export function pathOptionName(game: GameData, path: AcquisitionPath) {
       if (area) return area[0].toUpperCase() + area.slice(1);
     }
   }
-  return source.details.kind === 'breeding' ? 'Parent pair' : 'Source option';
+  return translate()(source.details.kind === 'breeding' ? 'acquisition.parentPair' : 'acquisition.sourceOption');
 }

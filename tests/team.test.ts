@@ -50,7 +50,7 @@ describe('Team feasibility',()=>{
     const check=checkTeam(snapshot(data),['treecko','raichu','pikachu'],'current-progress');
     expect(check.warnings).toHaveLength(1);
     expect(check.warnings[0]).toMatchObject({relatedId:null,slotIndexes:[0,1,2],
-      message:'These members cannot all be obtained in one playthrough. Select another family or source.'});
+      detail:{kind:'combined-conflict'}});
   });
   it('leaves out a member that can take a free path when shared sources run out',()=>{
     // Three Pikachu share two single sources. Raichu can use either source or catch its own.

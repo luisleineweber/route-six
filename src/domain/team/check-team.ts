@@ -76,29 +76,27 @@ function conflictCore(snapshot: AvailabilitySnapshot, options: MemberOptions[], 
   return core;
 }
 
-function conflictWarning(snapshot: AvailabilitySnapshot, slotIndexes: number[], conflicts: Conflict[]): TeamWarning {
+function conflictWarning(slotIndexes: number[], conflicts: Conflict[]): TeamWarning {
   if (conflicts.length !== 1) {
     // Several choices or resources block the members together, so no single one can be named.
     const code = conflicts.every(conflict => conflict.kind === 'choice-conflict') ? 'choice-conflict' : 'finite-resource';
-    return { code, relatedId: null, slotIndexes,
-      message: 'These members cannot all be obtained in one playthrough. Select another family or source.' };
+    return { code, relatedId: null, slotIndexes, detail: { kind: 'combined-conflict' } };
   }
   const [conflict] = conflicts;
-  const group = snapshot.choiceGroups.find(g => g.id === conflict.id);
   return { code: conflict.kind, relatedId: conflict.id, slotIndexes,
-    message: group ? `These members need incompatible choices in ${group.name}. Select another family or source.`
-      : `These members need more uses of ${conflict.id.replace(/^(source|item-source):/, '')} than one playthrough supplies.` };
+    detail: conflict.kind === 'choice-conflict' ? { kind: 'choice-conflict', groupId: conflict.id }
+      : { kind: 'resource-limit', resourceId: conflict.id } };
 }
 
 export function checkTeam(snapshot: AvailabilitySnapshot, team: string[], target: PlanningTarget): TeamCheck {
   const warnings: TeamWarning[] = [];
-  if (team.length > 6) warnings.push({ code: 'too-many-members', slotIndexes: team.map((_, i) => i), relatedId: null, message: 'A team can have at most six Pokémon.' });
+  if (team.length > 6) warnings.push({ code: 'too-many-members', slotIndexes: team.map((_, i) => i), relatedId: null, detail: { kind: 'too-many-members' } });
   const options = team.map((id, index) => {
     const entry = snapshot.entries[id];
     if (!entry) throw new Error(`Unknown team Pokémon: ${id}`);
     const paths = target === 'whole-game' ? [...entry.currentPathIds, ...entry.futurePathIds] : entry.currentPathIds;
     if (!paths.length) warnings.push({ code: entry.status === 'later' ? 'later' : 'unavailable', slotIndexes: [index], relatedId: id,
-      message: entry.status === 'later' ? `${id} becomes available later.` : `${id}: ${entry.blockers[0]?.message ?? 'No valid acquisition path.'}` });
+      detail: entry.status === 'later' ? { kind: 'later', pokemonId: id } : { kind: 'unavailable', pokemonId: id, blocker: entry.blockers[0] ?? null } });
     return memberOptions(snapshot, [...new Set(paths)].map(id => snapshot.paths[id]));
   });
   // Members without a path are already reported. The others must still fit together.
@@ -110,6 +108,6 @@ export function checkTeam(snapshot: AvailabilitySnapshot, team: string[], target
     return { feasible: !warnings.length, chosenPathIds, warnings };
   }
   const core = conflictCore(snapshot, options, reachable);
-  warnings.push(conflictWarning(snapshot, core, teamConflicts(snapshot, options, core)));
+  warnings.push(conflictWarning(core, teamConflicts(snapshot, options, core)));
   return { feasible: false, chosenPathIds: team.map(() => null), warnings };
 }

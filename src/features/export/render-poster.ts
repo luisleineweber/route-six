@@ -1,6 +1,8 @@
 import type { ExportSlot, TeamExport } from './export-model';
 import { colors, setFont, wrap } from './canvas-tools';
 import { typeColor } from './type-colors';
+import { translate } from '../../i18n/runtime';
+import { typeName } from '../../i18n/format-domain';
 
 export const sheetWidth = 1200;
 export const sheetMargin = 40;
@@ -50,6 +52,7 @@ export function posterHeight(ctx: CanvasRenderingContext2D, slot: ExportSlot, wi
 }
 
 export function drawPokemonPoster(ctx: CanvasRenderingContext2D, slot: ExportSlot, index: number, images: ExportImages, x: number, y: number, width = posterWidth, height = posterHeight(ctx, slot, width)) {
+  const t = translate();
   ctx.save();
   ctx.beginPath(); ctx.roundRect(x, y, width, height, 12); ctx.clip();
   if (!slot.types.length) { ctx.fillStyle = colors.tile; ctx.fillRect(x, y, width, height); }
@@ -77,10 +80,10 @@ export function drawPokemonPoster(ctx: CanvasRenderingContext2D, slot: ExportSlo
   });
   ctx.globalAlpha = 1;
   ctx.fillStyle = colors.ink; setFont(ctx, 16, true);
-  ctx.fillText(`Slot ${index + 1}`, x + 20, y + 18);
+  ctx.fillText(t('export.slot', { slot: index + 1 }), x + 20, y + 18);
   if (slot.dex !== null) {
     ctx.textAlign = 'right'; setFont(ctx, 16);
-    ctx.fillText(`Dex #${String(slot.dex).padStart(3, '0')}`, x + width - 20, y + 18);
+    ctx.fillText(t('export.dexNumber', { dex: String(slot.dex).padStart(3, '0') }), x + width - 20, y + 18);
     ctx.textAlign = 'left';
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(exportImage(images, slot.spriteSrc), x + (width - 152) / 2, y + 34, 152, 152);
@@ -94,7 +97,7 @@ export function drawPokemonPoster(ctx: CanvasRenderingContext2D, slot: ExportSlo
   names.forEach((line, i) => ctx.fillText(line, x + 20, y + height - 68 - (names.length - 1 - i) * 34));
   const typeY = y + height - 32;
   setFont(ctx, 16);
-  ctx.fillText(slot.types.map(type => type[0].toUpperCase() + type.slice(1)).join(' · '), x + 20, typeY);
+  ctx.fillText(slot.types.map(type => typeName(t, type)).join(' · '), x + 20, typeY);
   ctx.restore();
 }
 
@@ -125,11 +128,12 @@ export function sheetCreditHeight(ctx: CanvasRenderingContext2D) {
 
 /** The Route Six logo sits left of the site name and URL, centred on the text block. */
 export function drawSheetCredit(ctx: CanvasRenderingContext2D, images: ExportImages, y: number) {
+  const t = translate();
   const { siteLines, textHeight, height } = creditLayout(ctx);
   ctx.drawImage(exportImage(images, sheetLogoSrc), sheetMargin, y + (height - creditLogoSize) / 2, creditLogoSize, creditLogoSize);
   const textY = y + (height - textHeight) / 2;
   ctx.fillStyle = colors.ink; setFont(ctx, 20, true);
-  ctx.fillText('Made with Route Six', creditTextX, textY);
+  ctx.fillText(t('export.madeWith'), creditTextX, textY);
   ctx.fillStyle = colors.muted; setFont(ctx, 18);
   siteLines.forEach((line, index) => ctx.fillText(line, creditTextX, textY + 28 + index * 24));
 }

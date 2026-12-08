@@ -3,12 +3,13 @@ import App from './App';
 import { gameLoadMessage, loadGame } from './data/game-loader';
 import { defaultGameId } from './data/game-registry';
 import type { GameData } from './domain/types';
+import { translate } from './i18n/runtime';
 
 class StartupErrorBoundary extends Component<{children:ReactNode},{error:string|null}> {
   state = {error:null as string|null};
   static getDerivedStateFromError(error:Error) {return {error:error.message};}
   componentDidCatch(error:Error) {console.error('Planner failed:',error);}
-  render() {return this.state.error ? <main className="startup-error" role="alert"><h1>The planner could not start.</h1><p>{this.state.error}</p><button onClick={()=>window.location.reload()}>Reload planner</button></main> : this.props.children;}
+  render() {const t = translate(); return this.state.error ? <main className="startup-error" role="alert"><h1>{t('startup.plannerFailed')}</h1><p>{this.state.error}</p><button onClick={()=>window.location.reload()}>{t('startup.reloadPlanner')}</button></main> : this.props.children;}
 }
 
 /** Loads the game that the start page shows. The build and the browser use the same game. */

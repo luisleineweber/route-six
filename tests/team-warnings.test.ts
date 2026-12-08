@@ -1,28 +1,35 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import type { AvailabilitySnapshot, Blocker } from '../src/domain/types';
+import type { AvailabilitySnapshot, Blocker, BlockerDetail, GameData } from '../src/domain/types';
+import { GameContext } from '../src/features/planner/GameContext';
+import { domainText } from '../src/i18n/domain-text';
 import { TeamWarnings } from '../src/features/team/TeamWarnings';
 import { checkTeam } from '../src/domain/team/check-team';
 import { groupTeamWarnings } from '../src/features/team/team-warning-summary';
 import { evolution, fixture, milestone, none, review, source } from './fixtures';
+import { emerald } from './local-data';
 import { buildTeamExport } from '../src/features/export/export-model';
 import { createInitialState } from '../src/features/planner/state';
 import { getAvailability } from '../src/domain/availability';
 
-function blocked(members: [string, Blocker['code'], string][]): AvailabilitySnapshot {
+function blocked(members: [string, Blocker['code'], BlockerDetail][]): AvailabilitySnapshot {
   return {
     query: { gameId: 'diamond', milestoneId: 'victory-road', respectLevelLimit: true },
     levelLimit: null, paths: {}, choiceGroups: [], resourceLimits: {},
-    entries: Object.fromEntries(members.map(([id, code, message]) => [id, {
+    entries: Object.fromEntries(members.map(([id, code, detail]) => [id, {
       pokemonId: id, status: 'unavailable', currentPathIds: [], futurePathIds: [],
-      firstMilestoneIds: [], blockers: [{ code, message, relatedId: id }],
+      firstMilestoneIds: [], blockers: [{ code, detail, relatedId: id }],
     }])),
   };
 }
 
-function render(snapshot: AvailabilitySnapshot, team: string[], target: 'current-progress' | 'whole-game' = 'current-progress') {
-  return renderToStaticMarkup(createElement(TeamWarnings, { snapshot, team, target, onDetails: () => {} }));
+const plainGame = { ...fixture(['ralts']).game, items: emerald.items };
+const exclusion = (id: string): BlockerDetail => ({ kind: 'exclusion', exclusionKey: id });
+
+function render(snapshot: AvailabilitySnapshot, team: string[], target: 'current-progress' | 'whole-game' = 'current-progress', game: GameData = plainGame) {
+  return renderToStaticMarkup(createElement(GameContext, { value: game },
+    createElement(TeamWarnings, { snapshot, team, target, onDetails: () => {} })));
 }
 
 describe('team access warnings', () => {
@@ -35,7 +42,7 @@ describe('team access warnings', () => {
     const result = getAvailability(data, { gameId: 'emerald', milestoneId: 'gate', respectLevelLimit: true });
     if (!result.ok) throw new Error('Invalid test query');
     const team = ['treecko', 'raichu', 'pikachu'];
-    const html = render(result.value, team);
+    const html = render(result.value, team, 'current-progress', game);
     expect(html).toContain('Team requirements conflict');
     expect(html).not.toContain('Not enough shared resources');
     expect(html).not.toContain('Conflicting team choices');
@@ -45,9 +52,9 @@ describe('team access warnings', () => {
 
   it('groups repeated issues with the reason before its Pokémon controls', () => {
     const snapshot = blocked([
-      ['spiritomb', 'other-version', 'Long source review for Spiritomb.'],
-      ['bulbasaur', 'other-version', 'Long source review for Bulbasaur.'],
-      ['alakazam', 'player-trade', 'Evolve kadabra by trading with another player. Player trades are excluded.'],
+      ['spiritomb', 'other-version', exclusion('spiritomb')],
+      ['bulbasaur', 'other-version', exclusion('bulbasaur')],
+      ['alakazam', 'player-trade', { kind: 'player-trade-evolution', pokemonId: 'kadabra' }],
     ]);
     const html = render(snapshot, ['spiritomb', 'bulbasaur', 'alakazam']);
     expect(html).toContain('3 Pokémon unavailable for this plan');
@@ -61,18 +68,17 @@ describe('team access warnings', () => {
     expect(html.match(/aria-haspopup="dialog"/g)).toHaveLength(3);
     expect(html.match(/type="button"/g)).toHaveLength(3);
     expect(html).toContain('Select a Pokémon for access details.');
-    expect(html).not.toContain('Long source review');
-    expect(snapshot.entries.spiritomb.blockers[0].message).toBe('Long source review for Spiritomb.');
+    expect(snapshot.entries.spiritomb.blockers[0].detail).toEqual(exclusion('spiritomb'));
     expect(html).toContain('Player trades are excluded from this plan.');
   });
 
   it('keeps external events and external connections distinct', () => {
     const snapshot = blocked([
-      ['mew', 'external-event', 'Event review.'],
-      ['spiritomb', 'external-connection', 'Connection review.'],
+      ['mew', 'external-event', exclusion('mew')],
+      ['spiritomb', 'external-connection', exclusion('spiritomb')],
     ]);
     const team = ['mew', 'spiritomb'];
-    const groups = groupTeamWarnings(snapshot, checkTeam(snapshot, team, 'current-progress').warnings);
+    const groups = groupTeamWarnings(snapshot, checkTeam(snapshot, team, 'current-progress').warnings, domainText(plainGame));
     expect(groups).toEqual([
       { title: 'External event required', message: null, pokemonIds: ['mew'] },
       { title: 'External connection required', message: null, pokemonIds: ['spiritomb'] },
@@ -81,12 +87,12 @@ describe('team access warnings', () => {
 
   it('keeps the six-member screenshot example in two reason groups', () => {
     const snapshot = blocked([
-      ['suicune', 'other-version', 'Suicune source review.'],
-      ['entei', 'other-version', 'Entei source review.'],
-      ['raikou', 'other-version', 'Raikou source review.'],
-      ['ho-oh', 'external-event', 'Ho-Oh event review.'],
-      ['lugia', 'external-event', 'Lugia event review.'],
-      ['tyranitar', 'other-version', 'Tyranitar source review.'],
+      ['suicune', 'other-version', exclusion('suicune')],
+      ['entei', 'other-version', exclusion('entei')],
+      ['raikou', 'other-version', exclusion('raikou')],
+      ['ho-oh', 'external-event', exclusion('ho-oh')],
+      ['lugia', 'external-event', exclusion('lugia')],
+      ['tyranitar', 'other-version', exclusion('tyranitar')],
     ]);
     const html = render(snapshot, ['suicune', 'entei', 'raikou', 'ho-oh', 'lugia', 'tyranitar']);
     expect(html).toContain('6 Pokémon unavailable for this plan');
@@ -97,14 +103,14 @@ describe('team access warnings', () => {
   });
 
   it('counts duplicate team slots but shows a single details control per species', () => {
-    const snapshot = blocked([['raichu', 'item', 'Requires Thunder Stone (consumed).']]);
+    const snapshot = blocked([['raichu', 'item', { kind: 'needs-item', itemId: 'thunder-stone', consumed: true }]]);
     const html = render(snapshot, ['raichu', 'raichu']);
     expect(html).toContain('2 Pokémon unavailable for this plan');
     expect(html.match(/View Raichu access details/g)).toHaveLength(1);
   });
 
   it('keeps specific requirements and shows a readable Pokémon name', () => {
-    const snapshot = blocked([['raichu', 'item', 'Requires Thunder Stone (consumed).']]);
+    const snapshot = blocked([['raichu', 'item', { kind: 'needs-item', itemId: 'thunder-stone', consumed: true }]]);
     const html = render(snapshot, ['raichu']);
     expect(html).toContain('1 Pokémon unavailable for this plan');
     expect(html).toContain('Requirement not met');
@@ -113,15 +119,17 @@ describe('team access warnings', () => {
   });
 
   it('labels level limits separately without hiding the specific blocker', () => {
-    const html = render(blocked([['dragonite', 'level-limit', 'Minimum level 55 exceeds the level limit of 49.']]), ['dragonite']);
+    const html = render(blocked([['dragonite', 'level-limit', { kind: 'source-level', level: 55, limit: 49 }]]), ['dragonite']);
     expect(html).toContain('Above the level limit');
-    expect(html).toContain('Minimum level 55 exceeds the level limit of 49.');
+    expect(html).toContain('Source level 55 exceeds the level limit of 49.');
   });
 
   it('keeps team resource conflicts visible without inventing a species link', () => {
     const snapshot = blocked([]);
+    const { game } = fixture(['treecko']);
+    game.choices.push({ id: 'starter', name: 'Starter', options: ['treecko'], maximumSelections: 1, review });
     const message = 'These members need incompatible choices in Starter. Select another family or source.';
-    expect(groupTeamWarnings(snapshot, [{ code: 'choice-conflict', message, relatedId: 'starter', slotIndexes: [0, 1] }]))
+    expect(groupTeamWarnings(snapshot, [{ code: 'choice-conflict', detail: { kind: 'choice-conflict', groupId: 'starter' }, relatedId: 'starter', slotIndexes: [0, 1] }], domainText(game)))
       .toEqual([{ title: 'Conflicting team choices', message, pokemonIds: [] }]);
   });
 
@@ -131,7 +139,7 @@ describe('team access warnings', () => {
     for (const id of ['treecko', 'torchic']) source(game, id, id, 5, none, { maxUses: 1, choice: { groupId: 'starter', optionId: id } });
     const result = getAvailability(data, { gameId: 'emerald', milestoneId: 'gate', respectLevelLimit: false });
     if (!result.ok) throw new Error('Fixture query failed');
-    const html = render(result.value, ['treecko', 'torchic']);
+    const html = render(result.value, ['treecko', 'torchic'], 'current-progress', game);
     expect(html).toContain('This team needs a change');
     expect(html).toContain('Conflicting team choices');
     expect(html).not.toContain('Pokémon unavailable');
@@ -169,13 +177,13 @@ describe('team access warnings', () => {
     expect(team.map(id => snapshot.entries[id].status)).toEqual(['available', 'available']);
     expect(checkTeam(snapshot, team, 'current-progress').feasible).toBe(false);
     expect(checkTeam(snapshot, team, 'whole-game').feasible).toBe(true);
-    const html = render(snapshot, team, 'whole-game');
+    const html = render(snapshot, team, 'whole-game', game);
     expect(html).toContain('Team available over the whole game.');
     expect(html).not.toContain('Team available at your selected progress.');
   });
 
   it('shows Pokémon names instead of raw ids in warning reasons', () => {
-    const single = render(blocked([['zekrom', 'pokemon', 'Obtain 1 zekrom for this action.']]), ['zekrom']);
+    const single = render(blocked([['zekrom', 'pokemon', { kind: 'obtain-pokemon', pokemonId: 'zekrom', quantity: 1, consumed: false }]]), ['zekrom']);
     expect(single).toContain('Obtain 1 Zekrom for this action.');
     expect(single).not.toContain('1 zekrom');
   });

@@ -372,11 +372,31 @@ export interface AcquisitionPath {
   coProductIds: Id[];
 }
 
+/** Why a requirement is not met. The interface turns it into text in the selected language. */
+export type BlockerDetail =
+  | { kind: "requirement-cycle"; requirementId: Id }
+  | { kind: "reach-milestone"; milestoneId: Id }
+  | { kind: "reach-location"; locationId: Id }
+  | { kind: "needs-capability"; capabilityId: Id }
+  | { kind: "obtain-pokemon"; pokemonId: Id; quantity: number; consumed: boolean }
+  | { kind: "needs-item"; itemId: Id; consumed: boolean }
+  | { kind: "breeding-cycle" }
+  /** `exclusionKey` names the exclusion whose explanation applies. */
+  | { kind: "exclusion"; exclusionKey: string }
+  | { kind: "source-level"; level: Level; limit: Level }
+  | { kind: "breeding-parents" }
+  | { kind: "player-trade-evolution"; pokemonId: Id }
+  | { kind: "unusable-sources" }
+  | { kind: "evolution-level"; level: Level; limit: Level }
+  | { kind: "party-type"; typeId: Id }
+  | { kind: "known-move"; moveId: Id; moveName: string }
+  | { kind: "no-proof" };
+
 export interface Blocker {
   code: "progress" | "level-limit" | "item" | "pokemon" | "condition"
     | "breeding-parents" | "player-trade" | Exclusion['reason'];
   relatedId: Id | null;
-  message: string;
+  detail: BlockerDetail;
 }
 
 export interface AvailabilityEntry {
@@ -403,8 +423,17 @@ export interface TeamWarning {
   code: "too-many-members" | "unavailable" | "later" | "choice-conflict" | "finite-resource";
   slotIndexes: number[];
   relatedId: Id | null;
-  message: string;
+  detail: TeamWarningDetail;
 }
+
+export type TeamWarningDetail =
+  | { kind: "too-many-members" }
+  | { kind: "later"; pokemonId: Id }
+  | { kind: "unavailable"; pokemonId: Id; blocker: Blocker | null }
+  /** Several choices or resources block the members together, so no single one is named. */
+  | { kind: "combined-conflict" }
+  | { kind: "choice-conflict"; groupId: Id }
+  | { kind: "resource-limit"; resourceId: Id };
 
 export interface TeamCheck {
   feasible: boolean;

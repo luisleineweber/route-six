@@ -58,7 +58,7 @@ describe.each(ids)('%s team search with path-rich members', id => {
     expect(check.feasible).toBe(false);
     expect(check.chosenPathIds).toEqual(team.map(() => null));
     expect(check.warnings).toEqual([{ code: 'choice-conflict', relatedId: 'kalos-starter', slotIndexes: core,
-      message: 'These members need incompatible choices in Kalos starter. Select another family or source.' }]);
+      detail: { kind: 'choice-conflict', groupId: 'kalos-starter' } }]);
   });
 
   it.each([

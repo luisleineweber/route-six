@@ -21,15 +21,30 @@ import { AcquisitionDetails } from './components/AcquisitionDetails';
 import { ExportTeamButton } from './features/export/ExportTeamButton';
 import { GameLoadingNotice } from './components/GameLoadingNotice';
 import { LoadingNote } from './components/Loading';
+import { activeLocale, loadGameCatalog, localizedGame, translate } from './i18n/runtime';
+import { useI18n } from './i18n/use-i18n';
+
+/** Loads a game and its text in the active language, so a game switch never shows another language. */
+async function loadShownGame(gameId: string): ReturnType<typeof loadGame> {
+  const result = await loadGame(gameId);
+  if (!result.ok) return result;
+  try { await loadGameCatalog(activeLocale(), gameId); }
+  catch (error) { return { ok: false, error: { code: 'load-failed', gameId, message: error instanceof Error ? error.message : String(error) } }; }
+  return result;
+}
 
 export default function App({ initialGame }: { initialGame: GameData }) {
   const [state,dispatch] = useReducer(plannerReducer,initialGame,createInitialState);
-  const [game,setGame] = useState(initialGame);
+  // `sourceGame` holds the English source data for the access rules; `game` is the same game in the active language.
+  const [sourceGame,setGame] = useState(initialGame);
+  const { t } = useI18n();
+  useEffect(() => { document.title = t('site.title'); }, [t]);
+  const game = localizedGame(sourceGame);
   const [loadingGameId,setLoadingGameId] = useState<string|null>(null);
   const [gameError,setGameError] = useState<string|null>(null);
   const currentState = useRef(state);
-  const currentGame = useRef(game);
-  useLayoutEffect(() => { currentState.current = state; currentGame.current = game; }, [state, game]);
+  const currentGame = useRef(sourceGame);
+  useLayoutEffect(() => { currentState.current = state; currentGame.current = sourceGame; }, [state, sourceGame]);
   const [canUndoGame,setCanUndoGame] = useState(false);
   const undoButton = useRef<HTMLButtonElement>(null);
   const [page,setPage] = useState<PlannerPage>('team');
@@ -41,7 +56,7 @@ export default function App({ initialGame }: { initialGame: GameData }) {
   const teamSlots = useRef<HTMLDivElement>(null);
   const progressUnavailable = page === 'progress' && game.game.planner === null;
   const progressPage = page === 'progress' && !progressUnavailable;
-  const {snapshot,loading,error} = useAvailability(state, game, progressPage);
+  const {snapshot,loading,error} = useAvailability(state, sourceGame, progressPage);
   const gameOption = gameCatalogue.find(option => option.id === state.gameId)!;
   useEffect(() => {
     const root = document.documentElement.style;
@@ -52,7 +67,7 @@ export default function App({ initialGame }: { initialGame: GameData }) {
   const [gameSelection] = useState(() => createGameSelection({
     getState: () => currentState.current,
     getGame: () => currentGame.current,
-    loadGame,
+    loadGame: loadShownGame,
     onLoading: setLoadingGameId,
     onError: error => {
       if (!error) { setGameError(null); return; }
@@ -64,12 +79,12 @@ export default function App({ initialGame }: { initialGame: GameData }) {
       setGame(next);
       dispatch({type:'restore',state:nextState});
       setActiveSlot(null); setDetails(null); setSwapping(null);
-      setAnnouncement(`Switched to ${next.game.name}.`);
+      setAnnouncement(translate()('gameSelector.switched', { game: localizedGame(next).game.name }));
     },
     onUndoAvailable: available => {
       if (!available && undoButton.current === document.activeElement) document.querySelector<HTMLElement>('.game-selector > summary')?.focus();
       setCanUndoGame(available);
-      if (available) setAnnouncement(`Switched to ${currentGame.current.game.name}. Undo is available for five seconds.`);
+      if (available) setAnnouncement(translate()('gameSelector.undoAvailable', { game: localizedGame(currentGame.current).game.name }));
     },
   }));
   useEffect(() => () => gameSelection.dispose(), [gameSelection]);
@@ -83,7 +98,7 @@ export default function App({ initialGame }: { initialGame: GameData }) {
     if (slot<0) return;
     dispatch({type:'add',pokemonId:id,slot});
     setActiveSlot(null);
-    setAnnouncement(`${pokemonIdentity(id).name} added to slot ${slot+1}.`);
+    setAnnouncement(t('teamBar.addedAnnouncement', { pokemon: pokemonIdentity(id).name, slot: slot+1 }));
   };
   // Both dialogs close in their own effects. Child effects run first, so this
   // effect moves focus after the dialogs closed and no longer make the page inert.
@@ -99,33 +114,33 @@ export default function App({ initialGame }: { initialGame: GameData }) {
     dispatch({type:'add',pokemonId:id,slot});
     swappedSlot.current = slot;
     setSwapping(null); setDetails(null);
-    setAnnouncement(`${pokemonIdentity(id).name} replaced ${pokemonIdentity(replaced).name} in slot ${slot+1}.`);
+    setAnnouncement(t('teamBar.replacedAnnouncement', { added: pokemonIdentity(id).name, replaced: pokemonIdentity(replaced).name, slot: slot+1 }));
   };
   const remove = (slot:number) => {
     dispatch({type:'remove',slot});
     if(activeSlot===slot)setActiveSlot(null);
-    setAnnouncement(`Slot ${slot+1} is now empty.`);
+    setAnnouncement(t('teamBar.removedAnnouncement', { slot: slot+1 }));
   };
   return <GameContext value={game}>
-    <a className="skip-link" href="#main">Skip to planner</a>
+    <a className="skip-link" href="#main">{t('header.skipToPlanner')}</a>
     <AppHeader gameId={state.gameId} loadingGameId={loadingGameId} onGameChange={gameSelection.select} page={page} onPageChange={setPage} />
-    {loadingGameId ? <GameLoadingNotice gameId={loadingGameId} /> : canUndoGame && <div className="game-change-notice" role="group" aria-label="Game change">
-      <p>Switched to <strong>{game.game.name}</strong>.</p>
-      <button ref={undoButton} type="button" className="secondary-button" onClick={() => gameSelection.undo()}><Undo2 size={17} aria-hidden="true" />Undo</button>
+    {loadingGameId ? <GameLoadingNotice gameId={loadingGameId} /> : canUndoGame && <div className="game-change-notice" role="group" aria-label={t('gameSelector.gameChange')}>
+      <p>{t('gameSelector.switched', { game: game.game.name })}</p>
+      <button ref={undoButton} type="button" className="secondary-button" onClick={() => gameSelection.undo()}><Undo2 size={17} aria-hidden="true" />{t('common.undo')}</button>
     </div>}
     {!progressUnavailable && <TeamBar team={state.team} teamRef={teamSlots} activeSlot={activeSlot} onChoose={choose} onDetails={setDetails} onRemove={remove} />}
     <div className="app-shell" aria-busy={loadingGameId !== null}>
-      {gameError && <div className="error-message" role="alert"><strong>The selected game could not load.</strong><p>{gameError}</p><p>Select the game again to retry.</p></div>}
+      {gameError && <div className="error-message" role="alert"><strong>{t('gameSelector.loadFailed')}</strong><p>{gameError}</p><p>{t('gameSelector.retry')}</p></div>}
       <main ref={main} id="main" tabIndex={-1}>
-        <div className="section-heading planner-heading"><h1>{page === 'team' ? 'Team Planner' : 'Progress Planner'}</h1>{!progressUnavailable && <ExportTeamButton key={page} state={state} progressPage={progressPage} snapshot={snapshot} />}</div>
+        <div className="section-heading planner-heading"><h1>{t(page === 'team' ? 'header.teamPlanner' : 'header.progressPlanner')}</h1>{!progressUnavailable && <ExportTeamButton key={page} state={state} progressPage={progressPage} snapshot={snapshot} />}</div>
         {progressPage && <PlannerSettings state={state} dispatch={dispatch} />}
-        {progressUnavailable ? <section className="empty-results" aria-labelledby="progress-not-ready-title"><h2 id="progress-not-ready-title">Progress Planner is not available for {game.game.name} yet.</h2><p>You can still build a team and check its types.</p><button className="secondary-button" onClick={()=>{setPage('team');main.current?.focus();}}>Open Team Planner</button></section> : <>
-        {game.game.planner === null && <p className="field-hint" role="status">You can still use the Team Planner for {game.game.name}. Progress planning is not available yet.</p>}
-        {progressPage && error && <div className="error-message" role="alert"><strong>The guide could not check access.</strong><p>{error}</p><button className="secondary-button" onClick={()=>window.location.reload()}>Reload guide</button></div>}
+        {progressUnavailable ? <section className="empty-results" aria-labelledby="progress-not-ready-title"><h2 id="progress-not-ready-title">{t('progress.notAvailable', { game: game.game.name })}</h2><p>{t('progress.teamStillAvailable')}</p><button className="secondary-button" onClick={()=>{setPage('team');main.current?.focus();}}>{t('header.teamPlanner')}</button></section> : <>
+        {game.game.planner === null && <p className="field-hint" role="status">{t('progress.unavailableHint', { game: game.game.name })}</p>}
+        {progressPage && error && <div className="error-message" role="alert"><strong>{t('progress.checkFailed')}</strong><p>{error}</p><button className="secondary-button" onClick={()=>window.location.reload()}>{t('common.reloadGuide')}</button></div>}
         <section className="team-section" aria-labelledby="team-title">
-          <h2 id="team-title" className="sr-only">Your team</h2>
+          <h2 id="team-title" className="sr-only">{t('teamBar.yourTeam')}</h2>
           <div ref={teamSlots}><TeamSlots team={state.team} snapshot={progressPage ? snapshot : null} progressPage={progressPage} activeSlot={activeSlot} onChoose={choose} onDetails={setDetails} onRemove={remove} /></div>
-          {progressPage && (snapshot ? <TeamWarnings snapshot={snapshot} team={team} target={state.target} onDetails={setDetails} /> : <LoadingNote title="Checking team access…" detail={state.respectLevelLimit ? 'Using the level limit for each team member.' : 'Checking without the level limit.'} />)}
+          {progressPage && (snapshot ? <TeamWarnings snapshot={snapshot} team={team} target={state.target} onDetails={setDetails} /> : <LoadingNote title={t('progress.checkingTeamAccess')} detail={state.respectLevelLimit ? t('progress.usingLevelLimits') : t('progress.withoutLevelLimit')} />)}
         </section>
         {page==='team' && <TypeAnalysis team={state.team} />}
         <PokemonSearch key={state.gameId} snapshot={snapshot} target={state.target} progressPage={page==='progress'} team={state.team} activeSlot={activeSlot} onAdd={add} onSwap={setSwapping} onDetails={setDetails} onCancel={()=>setActiveSlot(null)} />
@@ -136,6 +151,6 @@ export default function App({ initialGame }: { initialGame: GameData }) {
     <div className="sr-only" role="status" aria-live="polite">{announcement}</div>
     <AcquisitionDetails onNavigate={setDetails} id={details} snapshot={snapshot} progressPage={progressPage} onClose={()=>setDetails(null)} onAdd={add} onSwap={setSwapping} canAdd={activeSlot!==null || state.team.includes(null)} />
     <SwapTeamDialog pokemonId={swapping} team={state.team} onSwap={swap} onClose={()=>setSwapping(null)} />
-    {progressPage && loading && <span className="sr-only" aria-live="polite">Checking Pokémon availability.</span>}
+    {progressPage && loading && <span className="sr-only" aria-live="polite">{t('progress.checkingAvailability')}</span>}
   </GameContext>;
 }

@@ -6,6 +6,9 @@ import { analyzeTypes, damageMultiplier } from '../../domain/team/analyze-types'
 import { checkTeam } from '../../domain/team/check-team';
 import type { AvailabilitySnapshot, GameData, PlanningTarget } from '../../domain/types';
 import type { PlannerState } from '../planner/state';
+import { formatTeamWarning } from '../../i18n/format-domain';
+import { domainText } from '../../i18n/domain-text';
+import { activeLocale, translate } from '../../i18n/runtime';
 import { progressContent, compareProgressPaths, type ProgressContent } from './progress-content';
 
 interface EmptyExportSlot {
@@ -41,7 +44,7 @@ export interface TeamExport {
   notes: string[];
 }
 
-const memberNames = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
+const memberNames = () => new Intl.ListFormat(activeLocale(), { style: 'long', type: 'conjunction' });
 
 function selectTeamPaths(game: GameData, snapshot: AvailabilitySnapshot, members: string[], target: PlanningTarget) {
   const sorted = (ids: string[]) => [...ids].sort((first, second) =>
@@ -56,8 +59,8 @@ function selectTeamPaths(game: GameData, snapshot: AvailabilitySnapshot, members
     paths: result.chosenPathIds.map(id => id === null ? undefined : snapshot.paths[id]),
     notes: result.warnings.filter(warning => warning.code === 'choice-conflict' || warning.code === 'finite-resource')
       // The sheet has no member list, so it names the Pokémon instead of "These members".
-      .map(warning => `Team conflict: ${warning.message.replace(/^These members/,
-        memberNames.format(warning.slotIndexes.map(index => pokemonIdentity(members[index]).name)))}`),
+      .map(warning => translate()('teamWarnings.exportConflict', { conflict: formatTeamWarning(warning.detail, domainText(game),
+        memberNames().format(warning.slotIndexes.map(index => pokemonIdentity(members[index]).name))) })),
   };
 }
 
@@ -69,16 +72,23 @@ export function buildTeamExport(game: GameData, state: PlannerState, progress: b
   const selected = progress ? selectTeamPaths(game, snapshot!, members, state.target) : { paths: [], notes: [] };
   const selectedPaths = selected.paths;
   const analysis = analyzeTypes(game, members);
-  const mode = progress ? 'My playthrough team' : 'My Pokémon team';
-  const subtitle = progress ? [game.milestones.find(point => point.id === state.milestoneId)!.name,
-    ...(state.target === 'whole-game' ? ['Whole game'] : []),
-    state.respectLevelLimit ? snapshot!.levelLimit ? `Level limit: ${snapshot!.levelLimit.level}` : 'No active level limit' : 'Level limit off'].join(' · ') : 'Base stats · Highest value in red';
+  const t = translate();
+  const mode = t(progress ? 'export.playthroughTeam' : 'export.pokemonTeam');
+  const milestone = progress ? game.milestones.find(point => point.id === state.milestoneId)!.name : '';
+  const limit = progress ? snapshot!.levelLimit?.level : undefined;
+  const subtitle = progress
+    ? state.target === 'whole-game'
+      ? limit !== undefined ? t('export.wholeGameWithLimit', { milestone, level: limit })
+        : state.respectLevelLimit ? t('export.wholeGameNoActiveLimit', { milestone }) : t('export.wholeGameLimitOff', { milestone })
+      : limit !== undefined ? t('export.atPointWithLimit', { milestone, level: limit })
+        : state.respectLevelLimit ? t('export.atPointNoActiveLimit', { milestone }) : t('export.atPointLimitOff', { milestone })
+    : t('export.baseStatsSubtitle');
   return {
     kind: progress ? 'progress' : 'team', title: mode, subtitle,
     logoSrc: `/games/${state.gameId}-logo.webp`,
     filename: `${state.gameId}-${progress ? 'progress' : 'team'}-planner.png`,
     slots: state.team.map(id => {
-      if (!id) return { name: 'Empty slot', dex: null, spriteSrc: null, types: [], progress: null };
+      if (!id) return { name: t('teamAnalysis.emptySlot'), dex: null, spriteSrc: null, types: [], progress: null };
       const pokemon = pokemonIdentity(id);
       const profile = selectionProfile(game, id);
       return { name: pokemon.name, dex: pokemon.nationalDex, spriteSrc: profile.spriteSrc, types: profile.types,

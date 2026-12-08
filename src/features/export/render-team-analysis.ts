@@ -1,6 +1,9 @@
 import type { TeamExport } from './export-model';
 import { colors, panel, setFont, wrap } from './canvas-tools';
 import { exportImage, sheetMargin as margin, sheetWidth } from './render-poster';
+import { translate } from '../../i18n/runtime';
+import { typeName } from '../../i18n/format-domain';
+import type { Translate } from '../../i18n/messages';
 
 const contentWidth = sheetWidth - margin * 2;
 const labelWidth = 190;
@@ -9,18 +12,18 @@ const rowHeight = 32;
 const coverageColumns = 8;
 const coverageRowHeight = 38;
 
-const defenseMarks = [
-  { value: 4, label: 'Strong weakness', symbol: '▲▲', color: colors.strongWeak },
-  { value: 2, label: 'Weakness', symbol: '▲', color: colors.weak },
-  { value: 1, label: 'Normal damage', symbol: '●', color: null },
-  { value: 0.5, label: 'Resistance', symbol: '▼', color: colors.resist },
-  { value: 0.25, label: 'Strong resistance', symbol: '▼▼', color: colors.strongResist },
-  { value: 0, label: 'Immunity', symbol: '◆', color: colors.immune },
-  { value: null, label: 'Empty slot', symbol: '—', color: null },
+const defenseMarks = (t: Translate) => [
+  { value: 4, label: t('exportAnalysis.strongWeakness'), symbol: '▲▲', color: colors.strongWeak },
+  { value: 2, label: t('exportAnalysis.weakness'), symbol: '▲', color: colors.weak },
+  { value: 1, label: t('exportAnalysis.normalDamage'), symbol: '●', color: null },
+  { value: 0.5, label: t('exportAnalysis.resistance'), symbol: '▼', color: colors.resist },
+  { value: 0.25, label: t('exportAnalysis.strongResistance'), symbol: '▼▼', color: colors.strongResist },
+  { value: 0, label: t('exportAnalysis.immunity'), symbol: '◆', color: colors.immune },
+  { value: null, label: t('teamAnalysis.emptySlot'), symbol: '—', color: null },
 ];
 
-function drawDefenseMark(ctx: CanvasRenderingContext2D, value: number | null, x: number, y: number) {
-  const mark = defenseMarks.find(mark => mark.value === value);
+function drawDefenseMark(ctx: CanvasRenderingContext2D, value: number | null, x: number, y: number, marks: ReturnType<typeof defenseMarks>) {
+  const mark = marks.find(mark => mark.value === value);
   if (!mark) throw new Error(`Unknown damage multiplier: ${value}`);
   if (mark.color) {
     ctx.fillStyle = mark.color;
@@ -32,10 +35,10 @@ function drawDefenseMark(ctx: CanvasRenderingContext2D, value: number | null, x:
   ctx.textAlign = 'left';
 }
 
-function coverageGroups(model: TeamExport) {
+function coverageGroups(model: TeamExport, t: Translate) {
   return [
-    { title: 'Hit super-effectively', types: model.coverage },
-    { title: 'Not hit super-effectively', types: model.defense.map(row => row.type).filter(type => !model.coverage.includes(type)) },
+    { title: t('exportAnalysis.hitSuperEffectively'), types: model.coverage },
+    { title: t('exportAnalysis.notHitSuperEffectively'), types: model.defense.map(row => row.type).filter(type => !model.coverage.includes(type)) },
   ];
 }
 
@@ -46,7 +49,7 @@ function defenseHeading(ctx: CanvasRenderingContext2D, model: TeamExport) {
 }
 
 /** One pass gives every section position, so the measured height always matches the drawing. */
-function teamAnalysisLayout(ctx: CanvasRenderingContext2D, model: TeamExport, top: number) {
+function teamAnalysisLayout(ctx: CanvasRenderingContext2D, model: TeamExport, top: number, t: Translate) {
   const titleY = top + 32;
   const subtitleY = titleY + 38;
   const legendY = subtitleY + 36;
@@ -56,7 +59,7 @@ function teamAnalysisLayout(ctx: CanvasRenderingContext2D, model: TeamExport, to
   const coverageTitleY = rowsY + model.defense.length * rowHeight + 32;
   const coverageSubtitleY = coverageTitleY + 38;
   let y = coverageSubtitleY + 40;
-  const groups = coverageGroups(model).map(group => {
+  const groups = coverageGroups(model, t).map(group => {
     const groupTitleY = y;
     const typesY = groupTitleY + 36;
     y = typesY + Math.max(1, Math.ceil(group.types.length / coverageColumns)) * coverageRowHeight + 16;
@@ -67,29 +70,31 @@ function teamAnalysisLayout(ctx: CanvasRenderingContext2D, model: TeamExport, to
 
 export function teamAnalysisHeight(ctx: CanvasRenderingContext2D, model: TeamExport): number {
   if (!model.defense.length) return 0;
-  return teamAnalysisLayout(ctx, model, 0).bottom;
+  return teamAnalysisLayout(ctx, model, 0, translate()).bottom;
 }
 
 export function renderTeamAnalysis(ctx: CanvasRenderingContext2D, model: TeamExport, images: Map<string, HTMLImageElement>, top: number) {
   if (!model.defense.length) return;
-  const layout = teamAnalysisLayout(ctx, model, top);
+  const t = translate();
+  const marks = defenseMarks(t);
+  const layout = teamAnalysisLayout(ctx, model, top, t);
   ctx.fillStyle = colors.ink; setFont(ctx, 24, true);
-  ctx.fillText('Team defense', margin, layout.titleY);
+  ctx.fillText(t('teamAnalysis.defense'), margin, layout.titleY);
   ctx.fillStyle = colors.muted; setFont(ctx, 16);
-  ctx.fillText('Damage received · Color and symbols show each Pokémon’s defense', margin, layout.subtitleY);
-  defenseMarks.forEach((mark, index) => {
+  ctx.fillText(t('exportAnalysis.defenseSubtitle'), margin, layout.subtitleY);
+  marks.forEach((mark, index) => {
     const x = margin + index % 4 * 280;
     const rowY = layout.legendY + Math.floor(index / 4) * 30;
-    drawDefenseMark(ctx, mark.value, x + 22, rowY);
+    drawDefenseMark(ctx, mark.value, x + 22, rowY, marks);
     ctx.fillStyle = colors.ink; setFont(ctx, 16);
     ctx.fillText(mark.label, x + 54, rowY + 3);
   });
   ctx.fillStyle = colors.ink; setFont(ctx, 16, true);
-  ctx.fillText('Attack type', margin + 12, layout.headingY + 20);
+  ctx.fillText(t('exportAnalysis.attackType'), margin + 12, layout.headingY + 20);
   layout.heading.names.forEach((lines, index) => {
     const x = margin + labelWidth + columnWidth * (index + 0.5);
     ctx.textAlign = 'center'; setFont(ctx, 14); ctx.fillStyle = colors.muted;
-    ctx.fillText(`Slot ${index + 1}`, x, layout.headingY);
+    ctx.fillText(t('export.slot', { slot: index + 1 }), x, layout.headingY);
     setFont(ctx, 16, true); ctx.fillStyle = colors.ink;
     lines.forEach((line, i) => ctx.fillText(line, x, layout.headingY + 20 + i * 20));
   });
@@ -99,29 +104,29 @@ export function renderTeamAnalysis(ctx: CanvasRenderingContext2D, model: TeamExp
     if (index % 2 === 0) panel(ctx, margin, rowY, contentWidth, rowHeight);
     ctx.drawImage(exportImage(images, `/types/${row.type}.svg`), margin + 12, rowY + 4, 24, 24);
     setFont(ctx, 16, true); ctx.fillStyle = colors.ink;
-    ctx.fillText(row.type[0].toUpperCase() + row.type.slice(1), margin + 46, rowY + 6);
+    ctx.fillText(typeName(t, row.type), margin + 46, rowY + 6);
     row.multipliers.forEach((value, slot) => {
-      drawDefenseMark(ctx, value, margin + labelWidth + columnWidth * (slot + 0.5), rowY + 4);
+      drawDefenseMark(ctx, value, margin + labelWidth + columnWidth * (slot + 0.5), rowY + 4, marks);
     });
     ctx.textAlign = 'left';
   });
   ctx.fillStyle = colors.ink; setFont(ctx, 24, true);
-  ctx.fillText(`Attack coverage · ${model.coverage.length} / ${model.defense.length}`, margin, layout.coverageTitleY);
+  ctx.fillText(t('exportAnalysis.attackCoverage', { covered: model.coverage.length, total: model.defense.length }), margin, layout.coverageTitleY);
   ctx.fillStyle = colors.muted; setFont(ctx, 16);
-  ctx.fillText('From each Pokémon’s own types. Abilities, items, and moves are not included.', margin, layout.coverageSubtitleY);
+  ctx.fillText(t('exportAnalysis.coverageSubtitle'), margin, layout.coverageSubtitleY);
   layout.groups.forEach(group => {
     ctx.fillStyle = colors.ink; setFont(ctx, 18, true);
     ctx.fillText(group.title, margin, group.titleY);
     setFont(ctx, 16);
     if (!group.types.length) {
-      ctx.fillStyle = colors.muted; ctx.fillText('None', margin, group.typesY + 4);
+      ctx.fillStyle = colors.muted; ctx.fillText(t('common.none'), margin, group.typesY + 4);
     }
     group.types.forEach((type, index) => {
       const x = margin + index % coverageColumns * (contentWidth / coverageColumns);
       const rowY = group.typesY + Math.floor(index / coverageColumns) * coverageRowHeight;
       ctx.drawImage(exportImage(images, `/types/${type}.svg`), x, rowY, 28, 28);
       ctx.fillStyle = colors.ink;
-      ctx.fillText(type[0].toUpperCase() + type.slice(1), x + 38, rowY + 4);
+      ctx.fillText(typeName(t, type), x + 38, rowY + 4);
     });
   });
 }
