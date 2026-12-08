@@ -123,6 +123,22 @@ describe('Game-change undo', () => {
     expect(h.state()).toEqual(rubyState);
   });
 
+  it('drops a pending selection and the undo snapshot when a plan replaces the game', async () => {
+    const h = setup();
+    await h.select('ruby');
+    const pending = delayedLoad();
+    h.loadGame.mockReturnValueOnce(pending.promise);
+    const change = h.select('sapphire');
+    h.cancel();
+    pending.resolve(success(sapphire));
+    await change;
+    expect(h.game()).toBe(ruby);
+    expect(h.onChange).toHaveBeenCalledTimes(1);
+    expect(h.onLoading).toHaveBeenLastCalledWith(null);
+    expect(h.onUndoAvailable).toHaveBeenLastCalledWith(false);
+    expect(h.undo()).toBe(false);
+  });
+
   it('cancels a pending selection when undo restores the previous game', async () => {
     const h = setup();
     const before = h.state();

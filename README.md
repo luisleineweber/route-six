@@ -55,7 +55,7 @@ Planner after its encounter and progress data pass review.
 
 ## Before you start
 
-- **Reloading clears your plan.** Export a PNG if you want to keep a picture of your team. It is not an editable save.
+- **Your browser keeps your plan.** It opens again when you come back. Select **Copy link** to open the plan on another device or to share it. A PNG export is only a picture of your team.
 - **The first progress check can take a while.** You can keep using the page while it works.
 - **Route Six is a guide.** It does not read your game save or track your bag and completed events.
 - Progress checks exclude player trades, transfers and external events. Type analysis does not include moves, held items or abilities.

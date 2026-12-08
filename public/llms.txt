@@ -20,6 +20,6 @@ All game names in these lists refer to Pokémon editions. Emerald is the default
 
 - Type analysis does not include moves, items, or abilities.
 - Progress planning checks possible access within one game. Player trades, transfers, and external distribution events are outside its scope.
-- Plans reset when the page reloads. PNG export keeps an image, not an editable save.
+- The browser keeps the plan between visits. A copied plan link opens the same plan on another device.
 - The application uses local game data and images. No account is required.
 - Route Six is an unofficial fan project.

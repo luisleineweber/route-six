@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
-import { Undo2 } from 'lucide-react';
+import { CircleAlert, Undo2 } from 'lucide-react';
 import { pokemonIdentity } from './data/dataset';
 import { gameCatalogue } from './data/game-catalogue';
 import { gameLoadMessage, loadGame } from './data/game-loader';
@@ -11,6 +11,8 @@ import { PlannerSettings } from './features/planner/PlannerSettings';
 import { createInitialState, plannerReducer } from './features/planner/state';
 import { createGameSelection } from './features/planner/game-selection';
 import { useAvailability } from './features/planner/use-availability';
+import { useSavedPlan } from './features/planner/use-saved-plan';
+import { CopyPlanLinkButton } from './features/planner/CopyPlanLinkButton';
 import { TeamSlots } from './features/team/TeamSlots';
 import { TeamBar } from './features/team/TeamBar';
 import { TeamWarnings } from './features/team/TeamWarnings';
@@ -41,7 +43,7 @@ export default function App({ initialGame }: { initialGame: GameData }) {
   const teamSlots = useRef<HTMLDivElement>(null);
   const progressUnavailable = page === 'progress' && game.game.planner === null;
   const progressPage = page === 'progress' && !progressUnavailable;
-  const {snapshot,loading,error} = useAvailability(state, game, progressPage);
+  const {snapshot,loading,error,retry} = useAvailability(state, game, progressPage);
   const gameOption = gameCatalogue.find(option => option.id === state.gameId)!;
   useEffect(() => {
     const root = document.documentElement.style;
@@ -60,6 +62,8 @@ export default function App({ initialGame }: { initialGame: GameData }) {
       console.error('Game data failed:', message); setGameError(message);
     },
     onChange: (next, nextState) => {
+      // The switch or undo counted as an edit when the player chose it.
+      planNotice.noteApplied(nextState);
       currentGame.current = next; currentState.current = nextState;
       setGame(next);
       dispatch({type:'restore',state:nextState});
@@ -73,6 +77,21 @@ export default function App({ initialGame }: { initialGame: GameData }) {
     },
   }));
   useEffect(() => () => gameSelection.dispose(), [gameSelection]);
+  const planNotice = useSavedPlan(state, page, plan => {
+    // The plan replaces the game. Only a switch from before the restore can still load here, because
+    // a switch that starts during the restore counts as an edit and keeps the plan from applying.
+    gameSelection.cancel();
+    currentGame.current = plan.game; currentState.current = plan.state;
+    setGame(plan.game);
+    dispatch({type:'restore',state:plan.state});
+    setPage(plan.page);
+    // Open details and slots belong to the previous plan, as in a game change.
+    setActiveSlot(null); setDetails(null); setSwapping(null);
+  });
+  const selectGame = (gameId:string) => {
+    if (gameId !== currentState.current.gameId) planNotice.noteEdit();
+    void gameSelection.select(gameId);
+  };
   const choose = (slot:number) => {
     setActiveSlot(slot);
     document.getElementById('pokemon-search')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
@@ -108,20 +127,21 @@ export default function App({ initialGame }: { initialGame: GameData }) {
   };
   return <GameContext value={game}>
     <a className="skip-link" href="#main">Skip to planner</a>
-    <AppHeader gameId={state.gameId} loadingGameId={loadingGameId} onGameChange={gameSelection.select} page={page} onPageChange={setPage} />
+    <AppHeader gameId={state.gameId} loadingGameId={loadingGameId} onGameChange={selectGame} page={page} onPageChange={setPage} />
     {loadingGameId ? <GameLoadingNotice gameId={loadingGameId} /> : canUndoGame && <div className="game-change-notice" role="group" aria-label="Game change">
       <p>Switched to <strong>{game.game.name}</strong>.</p>
-      <button ref={undoButton} type="button" className="secondary-button" onClick={() => gameSelection.undo()}><Undo2 size={17} aria-hidden="true" />Undo</button>
+      <button ref={undoButton} type="button" className="secondary-button" onClick={() => { planNotice.noteEdit(); gameSelection.undo(); }}><Undo2 size={17} aria-hidden="true" />Undo</button>
     </div>}
     {!progressUnavailable && <TeamBar team={state.team} teamRef={teamSlots} activeSlot={activeSlot} onChoose={choose} onDetails={setDetails} onRemove={remove} />}
     <div className="app-shell" aria-busy={loadingGameId !== null}>
+      {planNotice.notice && <div className="plan-notice" role="status"><CircleAlert size={18} aria-hidden="true" /><p>{planNotice.notice}</p><button type="button" className="secondary-button" onClick={planNotice.dismissNotice}>Dismiss</button></div>}
       {gameError && <div className="error-message" role="alert"><strong>The selected game could not load.</strong><p>{gameError}</p><p>Select the game again to retry.</p></div>}
       <main ref={main} id="main" tabIndex={-1}>
-        <div className="section-heading planner-heading"><h1>{page === 'team' ? 'Team Planner' : 'Progress Planner'}</h1>{!progressUnavailable && <ExportTeamButton key={page} state={state} progressPage={progressPage} snapshot={snapshot} />}</div>
+        <div className="section-heading planner-heading"><h1>{page === 'team' ? 'Team Planner' : 'Progress Planner'}</h1><div className="planner-actions"><CopyPlanLinkButton state={state} page={page} />{!progressUnavailable && <ExportTeamButton key={page} state={state} progressPage={progressPage} snapshot={snapshot} />}</div></div>
         {progressPage && <PlannerSettings state={state} dispatch={dispatch} />}
         {progressUnavailable ? <section className="empty-results" aria-labelledby="progress-not-ready-title"><h2 id="progress-not-ready-title">Progress Planner is not available for {game.game.name} yet.</h2><p>You can still build a team and check its types.</p><button className="secondary-button" onClick={()=>{setPage('team');main.current?.focus();}}>Open Team Planner</button></section> : <>
         {game.game.planner === null && <p className="field-hint" role="status">You can still use the Team Planner for {game.game.name}. Progress planning is not available yet.</p>}
-        {progressPage && error && <div className="error-message" role="alert"><strong>The guide could not check access.</strong><p>{error}</p><button className="secondary-button" onClick={()=>window.location.reload()}>Reload guide</button></div>}
+        {progressPage && error && <div className="error-message" role="alert"><strong>The guide could not check access.</strong><p>{error}</p><button type="button" className="secondary-button" onClick={retry}>Check again</button></div>}
         <section className="team-section" aria-labelledby="team-title">
           <h2 id="team-title" className="sr-only">Your team</h2>
           <div ref={teamSlots}><TeamSlots team={state.team} snapshot={progressPage ? snapshot : null} progressPage={progressPage} activeSlot={activeSlot} onChoose={choose} onDetails={setDetails} onRemove={remove} /></div>

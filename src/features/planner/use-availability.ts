@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AvailabilityQuery, AvailabilitySnapshot, GameData } from '../../domain/types';
 import type { PlannerState } from './state';
 
@@ -10,9 +10,24 @@ export function useAvailability(state: PlannerState, game: GameData, enabled = t
   const workerGames = useRef(new Set<GameData>());
   const [snapshot, setSnapshot] = useState<AvailabilitySnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Each retry starts a new worker and sends the current query again.
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => {
+    worker.current?.terminate();
+    worker.current = null;
+    setAttempt(value => value + 1);
+  }, []);
   useEffect(() => {
     if (!enabled || worker.current) return;
-    const instance = new Worker(new URL('./availability.worker.ts', import.meta.url), { type: 'module' });
+    let instance: Worker;
+    try {
+      instance = new Worker(new URL('./availability.worker.ts', import.meta.url), { type: 'module' });
+    } catch (cause) {
+      // The browser can refuse a worker, for example under a strict security policy.
+      const message = cause instanceof Error ? cause.message : String(cause);
+      console.error('Availability worker did not start:', message); setError(message || 'The access check could not start.');
+      return;
+    }
     worker.current = instance;
     workerGames.current.clear();
     instance.onmessage = event => {
@@ -26,9 +41,9 @@ export function useAvailability(state: PlannerState, game: GameData, enabled = t
     instance.onerror = event => {
       if (worker.current !== instance) return;
       instance.terminate(); worker.current = null;
-      console.error('Availability worker failed:', event.message); setError(event.message || 'The access check failed. Reload the page.');
+      console.error('Availability worker failed:', event.message); setError(event.message || 'The access check failed.');
     };
-  }, [enabled, state.gameId, state.milestoneId, state.respectLevelLimit]);
+  }, [enabled, state.gameId, state.milestoneId, state.respectLevelLimit, attempt]);
   useEffect(() => () => {
     worker.current?.terminate();
     worker.current = null;
@@ -44,7 +59,7 @@ export function useAvailability(state: PlannerState, game: GameData, enabled = t
     if (!workerGames.current.has(game)) request.game = game;
     instance.postMessage(request);
     workerGames.current.add(game);
-  }, [enabled, game, state.gameId, state.milestoneId, state.respectLevelLimit]);
+  }, [enabled, game, state.gameId, state.milestoneId, state.respectLevelLimit, attempt]);
   const loading = enabled && (!snapshot || snapshot.query.gameId !== state.gameId || snapshot.query.milestoneId !== state.milestoneId || snapshot.query.respectLevelLimit !== state.respectLevelLimit);
-  return { snapshot: enabled && !loading ? snapshot : null, loading, error: enabled ? error : null };
+  return { snapshot: enabled && !loading ? snapshot : null, loading, error: enabled ? error : null, retry };
 }
