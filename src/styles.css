@@ -228,7 +228,9 @@ ul, ol { margin: 0; padding-inline-start: 1.25rem; }
 .header-inner, .app-shell { max-width: var(--page-width); margin-inline: auto; padding-inline: 1.25rem; }
 
 .app-shell { display: grid; gap: 2rem; align-items: start; padding-block: 1rem 3rem; }
-main { min-width: 0; outline: none; }
+main { min-width: 0; }
+/* main has tabIndex=-1 as the skip-link target, so a tap on plain content focuses it. Safari then matches :focus-visible and would outline the whole planner. */
+main:focus-visible { outline: none; }
 main > * + * { margin-top: var(--page-gap); }
 main > .section-heading:first-child { margin-bottom: 1.25rem; }
 main > .section-heading:first-child + * { margin-top: 0; }
