@@ -24,7 +24,6 @@
 .progress-option[data-state='checked'][data-highlighted] { background: var(--accent-tint); }
 .progress-option:focus-visible { outline-offset: -2px; }
 .progress-selected { display: flex; flex-shrink: 0; color: var(--accent-ink); }
-.progress-scroll { display: flex; align-items: center; justify-content: center; height: 1.5rem; flex-shrink: 0; color: var(--muted); }
 @media (min-width: 52rem) {
   .settings-fields { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); }
 }
