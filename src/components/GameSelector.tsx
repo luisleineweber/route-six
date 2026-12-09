@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { gameCatalogue, gameGroups, isGameReady } from '../data/game-catalogue';
+import { loadGame } from '../data/game-loader';
 import { GameLogo } from './GameLogo';
 import { LoadingMark } from './Loading';
 
@@ -8,6 +9,10 @@ function fitDropdown(details: HTMLDetailsElement | null) {
   if (!details?.open) return;
   const dropdown = details.querySelector<HTMLElement>('.game-dropdown');
   if (dropdown) dropdown.style.setProperty('--game-menu-height', `${Math.max(0, window.innerHeight - dropdown.getBoundingClientRect().top - 16)}px`);
+}
+
+function preloadGame(gameId: string) {
+  if (isGameReady(gameId)) void loadGame(gameId);
 }
 
 export function GameSelector({ gameId, loadingGameId, onChange }: { gameId: string; loadingGameId: string | null; onChange: (id: string) => void }) {
@@ -51,7 +56,10 @@ export function GameSelector({ gameId, loadingGameId, onChange }: { gameId: stri
           <h2 id={`generation-${group.generation}`}>Generation {group.generation}</h2>
           <div className="game-options">{group.games.map(game => <button key={game.id} type="button" className="game-option"
             disabled={!isGameReady(game.id)} title={game.name} aria-label={game.name} aria-describedby={!isGameReady(game.id) ? `${game.id}-planned` : undefined}
-            aria-pressed={game.id === gameId} onClick={() => { onChange(game.id); close(); }}>
+            aria-pressed={game.id === gameId} onClick={() => { onChange(game.id); close(); }}
+            // Start the download on intent. The loader keeps the result, so the click finds the data ready.
+            // A failed preload is dropped; the click loads again and shows the error.
+            onPointerEnter={() => preloadGame(game.id)} onFocus={() => preloadGame(game.id)}>
             <GameLogo gameId={game.id} lazy />
             {!isGameReady(game.id) && <span className="game-option-note" id={`${game.id}-planned`}>Planned</span>}
           </button>)}</div>

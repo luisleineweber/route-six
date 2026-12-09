@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
-import { loadStartGame, PlannerRoot } from './PlannerRoot';
+import { loadStartGame } from './data/game-loader';
+import { PlannerRoot } from './PlannerRoot';
 
 /**
  * Build-time entry for the static start page. It returns the element only:

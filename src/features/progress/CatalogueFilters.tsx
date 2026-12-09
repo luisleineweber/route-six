@@ -21,7 +21,8 @@ export function CatalogueFilters({ resetKey, statusFilters, children }: { resetK
     };
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
-    update();
+    // Measure in the next frame: a measurement during the commit forces a full layout.
+    schedule();
     return () => {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
@@ -33,8 +34,9 @@ export function CatalogueFilters({ resetKey, statusFilters, children }: { resetK
   useEffect(() => {
     const root = document.documentElement;
     const element = anchor.current!;
-    const observer = new ResizeObserver(() => {
-      root.style.setProperty('--catalogue-filter-height', `${element.getBoundingClientRect().height}px`);
+    // The observer entry has the size, so the callback does not force a layout.
+    const observer = new ResizeObserver(([entry]) => {
+      root.style.setProperty('--catalogue-filter-height', `${entry.borderBoxSize[0].blockSize}px`);
     });
     observer.observe(element);
     return () => {

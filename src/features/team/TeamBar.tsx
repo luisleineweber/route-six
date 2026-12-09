@@ -54,7 +54,8 @@ export function TeamBar({ team, teamRef, ...actions }: TeamBarActions & {
     observer.observe(teamElement);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
-    update();
+    // Measure in the next frame: a measurement during the commit forces a full layout.
+    schedule();
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', schedule);
@@ -65,8 +66,9 @@ export function TeamBar({ team, teamRef, ...actions }: TeamBarActions & {
   useEffect(() => {
     const root = document.documentElement;
     const barElement = bar.current!;
-    const observer = new ResizeObserver(() => {
-      root.style.setProperty('--team-bar-height', `${barElement.getBoundingClientRect().height}px`);
+    // The observer entry has the size, so the callback does not force a layout.
+    const observer = new ResizeObserver(([entry]) => {
+      root.style.setProperty('--team-bar-height', `${entry.borderBoxSize[0].blockSize}px`);
     });
     observer.observe(barElement);
     return () => {
