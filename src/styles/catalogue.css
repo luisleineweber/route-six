@@ -18,6 +18,14 @@
 
 .pokemon-card { container: pokemon-card / inline-size; position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; min-width: 0; padding: 2.5rem 0.625rem 1rem; border-radius: var(--radius-tile); background: var(--surface); box-shadow: var(--shadow-ring); text-align: center; transition: box-shadow 150ms ease-out; }
 .pokemon-card:not(.skeleton):hover { box-shadow: var(--shadow-raised); }
+/* The start page prerenders every card. Off-screen cards skip style, layout, and paint,
+   which halves the work of the first load. Paint containment clips at the card edge:
+   the clip margin keeps the corner add button visible, and an active card paints fully
+   for the sprite lift and the add animation. Without clip margins (Safari) cards stay visible. */
+@supports (overflow-clip-margin: 1px) {
+  .pokemon-grid > .pokemon-card { content-visibility: auto; contain-intrinsic-block-size: auto 8rem; overflow-clip-margin: 0.75rem; }
+  .pokemon-grid > .pokemon-card:is(:hover, :focus-within, .pokemon-added) { content-visibility: visible; }
+}
 /* Section headings name the Pokédex, so cards show only the number. */
 .dex-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .card-identity { width: 100%; }

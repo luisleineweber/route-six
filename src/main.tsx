@@ -1,4 +1,5 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
+import { loadStartGame } from './data/game-loader';
 import './styles.css';
 
 const container = document.getElementById('root')!;
@@ -6,8 +7,9 @@ const container = document.getElementById('root')!;
 // The development server serves the empty template, so it renders on the client.
 const devRoot = import.meta.env.DEV ? createRoot(container) : null;
 devRoot?.render(<main className="startup-error" role="status"><h1>Opening Route Six…</h1></main>);
-import('./PlannerRoot').then(async ({ loadStartGame, PlannerRoot }) => {
-  const page = <PlannerRoot game={await loadStartGame()} />;
+// Fetch the app code and the start game in parallel. Neither waits for the other.
+Promise.all([import('./PlannerRoot'), loadStartGame()]).then(([{ PlannerRoot }, game]) => {
+  const page = <PlannerRoot game={game} />;
   if (devRoot) devRoot.render(page);
   else hydrateRoot(container, page);
 }).catch(error => {

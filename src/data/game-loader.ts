@@ -1,5 +1,5 @@
 import type { GameData, Result, ValidationIssue } from '../domain/types';
-import { gameLoaders } from './game-registry';
+import { defaultGameId, gameLoaders } from './game-registry';
 
 export type GameLoadError =
   | { code: 'unknown-game'; gameId: string }
@@ -44,3 +44,10 @@ export function createGameLoader(loaders: Readonly<Record<string, () => Promise<
 }
 
 export const loadGame = createGameLoader(gameLoaders);
+
+/** Loads the game that the start page shows. The build and the browser use the same game. */
+export async function loadStartGame(): Promise<GameData> {
+  const result = await loadGame(defaultGameId);
+  if (!result.ok) throw new Error(gameLoadMessage(result.error));
+  return result.value;
+}
