@@ -1,3 +1,4 @@
+import { startTransition } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { loadStartGame } from './data/game-loader';
 import './styles.css';
@@ -11,7 +12,8 @@ devRoot?.render(<main className="startup-error" role="status"><h1>Opening Route 
 Promise.all([import('./PlannerRoot'), loadStartGame()]).then(([{ PlannerRoot }, game]) => {
   const page = <PlannerRoot game={game} />;
   if (devRoot) devRoot.render(page);
-  else hydrateRoot(container, page);
+  // A transition hydrates in short slices, so the prerendered page stays responsive.
+  else startTransition(() => { hydrateRoot(container, page); });
 }).catch(error => {
   console.error('Planner data failed:', error);
   devRoot?.unmount();

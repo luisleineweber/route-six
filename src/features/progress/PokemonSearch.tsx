@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { pokemonIdentity } from '../../data/dataset';
 import { selectionId } from '../../domain/pokemon-selection';
@@ -10,7 +10,7 @@ import { PokemonCatalogueCard } from './PokemonCatalogueCard';
 import { useProgressiveCount } from './use-progressive-count';
 import { statusIcons, statusNames } from '../../components/StatusLabel';
 import { LoadingNote, SkeletonLine } from '../../components/Loading';
-import type { AcquisitionPath, AvailabilityEntry, AvailabilitySnapshot, GameData, PlanningTarget } from '../../domain/types';
+import type { AcquisitionPath, AvailabilityEntry, AvailabilitySnapshot, GameData, PlanningTarget, PokemonProfile } from '../../domain/types';
 import { isExclusionBlocker } from '../../domain/availability/exclusions';
 import { regionalDexName } from '../planner/pokedex-order';
 import { firstAccessOptions, pathSource } from '../../components/acquisition-presentation';
@@ -73,6 +73,10 @@ export function PokemonSearch({ snapshot, target, progressPage, team, activeSlot
   const renderedCount = useProgressiveCount(showsSkeleton ? 0 : visible.length, JSON.stringify([game.game.id, progressPage, showsSkeleton, query, selectedTypes, status]));
   const nationalVisible = visible.filter(({ profile }) => profile.regionalDex === undefined);
   const canAdd = activeSlot !== null || team.includes(null);
+  // App creates a new add handler on each render. A stable handler lets unchanged cards skip rendering.
+  const latestAdd = useRef(onAdd);
+  useLayoutEffect(() => { latestAdd.current = onAdd; });
+  const stableAdd = useCallback((id: string) => latestAdd.current(id), []);
   const clearFilters = () => { setQuery('');setSelectedTypes([]);setStatusChoice(null); };
   const statusChips = catalogueStatuses.map(id => ({
     id, name: id === 'obtainable' ? 'Available now or later' : statusNames[id],
@@ -105,39 +109,55 @@ export function PokemonSearch({ snapshot, target, progressPage, team, activeSlot
       </>
       : !visible.length ? <div className="empty-results"><Search size={26} aria-hidden="true" /><h3>No Pokémon match these filters.</h3><p>{progressPage ? 'Change your search, type, or status filters.' : 'Change the name or type.'}</p><button className="secondary-button" onClick={clearFilters}>Clear filters</button></div>
       : <div className={`pokemon-grid${showCompactStatus ? ' mixed-access' : ''}`}>{visible.slice(0, renderedCount).map(({ id, profile }, index) => {
-        const entry = access?.entries[id];
-        const earliest = entry?.status === 'later' && snapshot ? firstAccessOptions(game, snapshot, entry) : [];
-        // Keep the source location and first-access point on the same future path.
-        const pathId = entry ? entry.currentPathIds[0]
-          ?? earliest[0]?.path.id
-          ?? entry.futurePathIds[0] : null;
-        const path = pathId && snapshot ? snapshot.paths[pathId] : null;
         const isNational = profile.regionalDex === undefined;
         const startsRegionalGroup = !isNational && (index === 0 || profile.regionalDexSectionId !== visible[index - 1].profile.regionalDexSectionId);
         const startsNationalGroup = isNational && (index === 0 || visible[index - 1].profile.regionalDex !== undefined);
-        const StatusIcon = entry ? statusIcons[entry.status] : null;
-        const accessLabel = entry ? { available: 'Now', later: 'Later', blocked: 'Blocked', unavailable: 'Unavailable' }[entry.status] : '';
-        const compactLabel = path
-          ? entry?.status === 'later' && snapshot?.levelLimit && path.minimumLevel > snapshot.levelLimit.level
-            ? `Lv. ${path.minimumLevel}`
-            : path.evolutionIds.length ? 'Evolution'
-              : path.breedingSteps.length ? 'Breeding'
-                : game.locations.find(location => location.id === pathSource(game, path).locationId)!.name
-          : accessLabel;
-        return <Fragment key={profile.pokemonId}>
-          {startsRegionalGroup && <div className="dex-grid-heading"><h3>{regionalDexName(game, profile.regionalDexSectionId)} Pokédex</h3><span className="dex-group-count">{regionalCounts.get(profile.regionalDexSectionId)} Pokémon</span></div>}
-          {startsNationalGroup && <>
-            <div className="dex-grid-heading national-dex-heading"><h3>National Pokédex</h3><span className="dex-group-count">{nationalVisible.length} Pokémon</span></div>
-            {game.game.id === 'emerald' && <p className="dex-grid-note">The National Pokédex unlocks after the Hall of Fame. Some species are available earlier.</p>}
-          </>}
-          <PokemonCatalogueCard key={id} selectionId={id} regionalDex={profile.regionalDex} regionalDexSectionId={profile.regionalDexSectionId} progressPage={progressPage} activeSlot={activeSlot} canAdd={canAdd} onAdd={onAdd} onSwap={onSwap} onDetails={onDetails}>
-          {progressPage && entry && <>
-            <p className={`source-summary access-summary access-full status-label status-${entry.status}`}>{StatusIcon && <StatusIcon size={15} aria-hidden="true" />}<span>{accessLabel}: <SourceParts parts={summarize(game, entry, path)} /></span></p>
-            {showCompactStatus && <p className={`access-compact status-label status-${entry.status}`} title={`${statusNames[entry.status]}: ${compactLabel}`}>{StatusIcon && <StatusIcon size={12} aria-hidden="true" />}<span>{compactLabel}</span></p>}
-            {entry.status === 'later' && earliest.length > 0 && <p className="source-summary access-full">Available from {earliest[0].label}</p>}
-          </>}
-          </PokemonCatalogueCard>
-        </Fragment>;
+        return <CatalogueEntry key={profile.pokemonId} id={id} profile={profile} entry={access?.entries[id]} snapshot={snapshot}
+          groupCount={startsRegionalGroup ? regionalCounts.get(profile.regionalDexSectionId)! : startsNationalGroup ? nationalVisible.length : null}
+          progressPage={progressPage} showCompactStatus={showCompactStatus} activeSlot={activeSlot} canAdd={canAdd}
+          onAdd={stableAdd} onSwap={onSwap} onDetails={onDetails} />;
       })}</div>}
   </section>;
 }
+
+type CatalogueEntryProps = {
+  id: string; profile: PokemonProfile; entry: AvailabilityEntry | undefined; snapshot: AvailabilitySnapshot | null;
+  /** The size of the Pokédex group that starts with this card, or null inside a group. */
+  groupCount: number | null; progressPage: boolean; showCompactStatus: boolean; activeSlot: number | null; canAdd: boolean;
+  onAdd: (id: string) => void; onSwap: (id: string) => void; onDetails: (id: string) => void;
+};
+
+/** One catalogue card with its group heading. Memoized: a later card batch renders only the new cards. */
+const CatalogueEntry = memo(function CatalogueEntry({ id, profile, entry, snapshot, groupCount, progressPage, showCompactStatus, activeSlot, canAdd, onAdd, onSwap, onDetails }: CatalogueEntryProps) {
+  const game = useGameData();
+  const earliest = entry?.status === 'later' && snapshot ? firstAccessOptions(game, snapshot, entry) : [];
+  // Keep the source location and first-access point on the same future path.
+  const pathId = entry ? entry.currentPathIds[0]
+    ?? earliest[0]?.path.id
+    ?? entry.futurePathIds[0] : null;
+  const path = pathId && snapshot ? snapshot.paths[pathId] : null;
+  const isNational = profile.regionalDex === undefined;
+  const StatusIcon = entry ? statusIcons[entry.status] : null;
+  const accessLabel = entry ? { available: 'Now', later: 'Later', blocked: 'Blocked', unavailable: 'Unavailable' }[entry.status] : '';
+  const compactLabel = path
+    ? entry?.status === 'later' && snapshot?.levelLimit && path.minimumLevel > snapshot.levelLimit.level
+      ? `Lv. ${path.minimumLevel}`
+      : path.evolutionIds.length ? 'Evolution'
+        : path.breedingSteps.length ? 'Breeding'
+          : game.locations.find(location => location.id === pathSource(game, path).locationId)!.name
+    : accessLabel;
+  return <>
+    {groupCount !== null && !isNational && <div className="dex-grid-heading"><h3>{regionalDexName(game, profile.regionalDexSectionId)} Pokédex</h3><span className="dex-group-count">{groupCount} Pokémon</span></div>}
+    {groupCount !== null && isNational && <>
+      <div className="dex-grid-heading national-dex-heading"><h3>National Pokédex</h3><span className="dex-group-count">{groupCount} Pokémon</span></div>
+      {game.game.id === 'emerald' && <p className="dex-grid-note">The National Pokédex unlocks after the Hall of Fame. Some species are available earlier.</p>}
+    </>}
+    <PokemonCatalogueCard selectionId={id} regionalDex={profile.regionalDex} regionalDexSectionId={profile.regionalDexSectionId} progressPage={progressPage} activeSlot={activeSlot} canAdd={canAdd} onAdd={onAdd} onSwap={onSwap} onDetails={onDetails}>
+    {progressPage && entry && <>
+      <p className={`source-summary access-summary access-full status-label status-${entry.status}`}>{StatusIcon && <StatusIcon size={15} aria-hidden="true" />}<span>{accessLabel}: <SourceParts parts={summarize(game, entry, path)} /></span></p>
+      {showCompactStatus && <p className={`access-compact status-label status-${entry.status}`} title={`${statusNames[entry.status]}: ${compactLabel}`}>{StatusIcon && <StatusIcon size={12} aria-hidden="true" />}<span>{compactLabel}</span></p>}
+      {entry.status === 'later' && earliest.length > 0 && <p className="source-summary access-full">Available from {earliest[0].label}</p>}
+    </>}
+    </PokemonCatalogueCard>
+  </>;
+});
