@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getAvailability } from '../src/domain/availability';
 import { validateDataset } from '../src/data/validate-dataset';
 import { checkTeam } from '../src/domain/team/check-team';
@@ -23,6 +23,24 @@ function honeyFixture() {
 }
 
 describe('Conditional encounter actions', () => {
+  it('does not use the host clock to gate a time-of-day encounter', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      for (const hour of [8, 13, 23]) {
+        vi.setSystemTime(new Date(2026, 0, 1, hour));
+        const { data, game } = encounterFixture();
+        source(game, 'night-wurmple', 'wurmple', 5, none, {
+          details: { kind: 'wild', method: 'grass', ratePercent: 20 },
+          encounterConditions: [{ kind: 'time', periods: ['night'] }],
+        });
+        const result = getAvailability(data, { gameId: game.game.id, milestoneId: 'start', respectLevelLimit: false });
+        expect(result.ok && result.value.entries.wurmple.status).toBe('available');
+      }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it.each([['water', 'sea-skim'], ['air', 'high-flight']] as const)(
     'gates %s spawns by the correct action and shows their method without an invented rate', (habitat, action) => {
       const { data, game } = encounterFixture();

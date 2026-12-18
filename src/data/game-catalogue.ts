@@ -1,4 +1,4 @@
-import { gameLoaders, progressGameLoaders } from './game-registry';
+export { isGameReady, isGameReady as isProgressReady } from './game-ids.ts';
 
 export interface GameOption {
   id: string;
@@ -45,12 +45,4 @@ const partners = new Map<string, string>(partnerPairs.flatMap(([a, b]) => [[a, b
 
 export function partnerGameId(id: string): string | null {
   return partners.get(id) ?? null;
-}
-
-export function isGameReady(id: string) {
-  return Object.hasOwn(gameLoaders, id);
-}
-
-export function isProgressReady(id: string) {
-  return Object.hasOwn(progressGameLoaders, id);
 }

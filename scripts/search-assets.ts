@@ -1,5 +1,6 @@
 import type { HtmlTagDescriptor } from 'vite';
-import { siteDescription, siteTitle } from '../src/content/site-copy.ts';
+import { siteDescription, siteTitle, supportedGames } from '../src/content/site-copy.ts';
+import { defaultGameId } from '../src/data/game-ids.ts';
 
 export function publicSiteUrl(value: string | undefined):
   { ok: true; url: string | null } | { ok: false; error: string } {
@@ -58,7 +59,7 @@ export function searchTags(siteUrl: string | null, verification: string | null =
             operatingSystem: 'Any', isAccessibleForFree: true,
             browserRequirements: 'Requires JavaScript for the interactive planner.',
             featureList: ['Six Pokémon team slots', 'Game-specific type analysis', 'PNG team export',
-              'Encounter locations and evolution requirements in 24 supported games'],
+              `Encounter locations and evolution requirements in ${supportedGames.length} supported games`],
           },
         ],
       }).replaceAll('<', '\\u003c') },
@@ -73,4 +74,37 @@ export function crawlFiles(siteUrl: string | null) {
     robots: `User-agent: *\nAllow: /\n${siteUrl ? `\nSitemap: ${siteUrl}sitemap.xml\n` : ''}`,
     sitemap: siteUrl ? `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${xmlUrl}</loc></url></urlset>\n` : null,
   };
+}
+
+export function agentSummary() {
+  const names = supportedGames.map(game => game.name.replace(/^Pokémon /, ''));
+  const defaultGame = supportedGames.find(game => game.id === defaultGameId);
+  if (!defaultGame) throw new Error(`The default game ${defaultGameId} is missing from the supported catalogue.`);
+  const generations = supportedGames.map(game => game.generation);
+  return `# Route Six
+
+> A free Pokémon team planner and playthrough guide. Both planners support ${names.length} games from generations ${Math.min(...generations)} to ${Math.max(...generations)}.
+
+## Interface
+
+- [Open the planner](./): Browser application. JavaScript is required for the interactive controls.
+- Team Planner: Choose up to six Pokémon. Check type weaknesses, resistances, immunities, and attack coverage with the selected game's type chart.
+- Progress Planner: Select a story checkpoint, such as a Gym or an island trial. Check encounter locations, access requirements, evolutions, breeding, and optional level limits.
+- Search: Find Pokémon by name, type, or Pokédex number. Regional Pokédex order comes first.
+- Export: Save the team as a PNG image.
+
+## Supported games
+
+- Both planners: ${names.join(', ')}
+
+All game names in these lists refer to Pokémon editions. ${defaultGame.name.replace(/^Pokémon /, '')} is the default game.
+
+## Limits
+
+- Type analysis does not include moves, items, or abilities.
+- Progress planning checks possible access within one game. Player trades, transfers, and external distribution events are outside its scope.
+- The browser keeps the plan between visits. A copied plan link opens the same plan on another device.
+- The application uses local game data and images. No account is required.
+- Route Six is an unofficial fan project.
+`;
 }
