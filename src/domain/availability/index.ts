@@ -6,6 +6,7 @@ import { pathSignature, type ProofPath } from '../proofs';
 import { leaves } from '../requirements';
 import { pokemonSelections, selectionId } from '../pokemon-selection';
 import { isExclusionBlocker } from './exclusions';
+import { expansionView } from './expansions';
 
 const contexts = new WeakMap<GameData, Map<string, AccessContext>>();
 const relevantIds = new WeakMap<GameData, Set<string>>();
@@ -16,6 +17,7 @@ function context(game: GameData, milestoneId: string, limit: boolean, history: S
   if (!relevant) {
     relevant = new Set([...game.locations, ...game.capabilities, ...game.sources, ...game.evolutions, ...(game.formChanges ?? []),
       ...game.items.flatMap(i => i.sources)].flatMap(r => leaves(r.requirements)).filter(r => r.kind === 'milestone').map(r => r.id));
+    for (const ceiling of game.game.catchLevelCeilings ?? []) if (ceiling.milestoneId) relevant.add(ceiling.milestoneId);
     for (const evolution of game.evolutions) for (const condition of evolution.conditions) {
       if (condition.kind !== 'known-move') continue;
       for (const route of condition.learning) if (route.kind === 'teach') {
@@ -57,8 +59,10 @@ function firstPoints(game: GameData, ids: string[]): string[] {
 }
 
 export function getAvailability(data: Dataset, query: AvailabilityQuery): Result<AvailabilitySnapshot, QueryError> {
-  const game = data.games.find(g => g.game.id === query.gameId);
-  if (!game) return { ok: false, error: { code: 'unknown-game', gameId: query.gameId } };
+  const found = data.games.find(g => g.game.id === query.gameId);
+  if (!found) return { ok: false, error: { code: 'unknown-game', gameId: query.gameId } };
+  const game = expansionView(found, query.ownsExpansions !== false);
+  const expansionIds = new Set(query.ownsExpansions === false ? (game.game.expansions ?? []).map(expansion => expansion.id) : []);
   if (game.game.planner === null) return { ok: false, error: { code: 'progress-not-ready', gameId: query.gameId } };
   const milestone = game.milestones.find(m => m.id === query.milestoneId);
   if (!milestone) return { ok: false, error: { code: 'unknown-milestone', milestoneId: query.milestoneId } };
@@ -87,7 +91,9 @@ export function getAvailability(data: Dataset, query: AvailabilityQuery): Result
     const now = currentPaths.get(id) ?? [];
     const later = futurePaths.get(id) ?? [];
     const blockers = now.length ? [] : pokemonBlockers(game, current, id);
-    const exclusionIndex = later.length ? -1 : blockers.findIndex(isExclusionBlocker);
+    // A route behind an expansion the player does not own keeps the entry blocked, not excluded.
+    const closedExpansion = blockers.some(blocker => blocker.code === 'condition' && blocker.relatedId !== null && expansionIds.has(blocker.relatedId));
+    const exclusionIndex = later.length || closedExpansion ? -1 : blockers.findIndex(isExclusionBlocker);
     const unavailable = exclusionIndex >= 0;
     if (exclusionIndex > 0) blockers.unshift(...blockers.splice(exclusionIndex, 1));
     const firstMilestoneIds = firstPoints(game, [...new Set((now.length ? now : later).flatMap(p => p.firstMilestoneIds))]);

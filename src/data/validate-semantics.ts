@@ -108,6 +108,20 @@ export function validateSemantics(data: Dataset): ValidationIssue[] {
       if (m.locationId && !locations.has(m.locationId)) issue(m.id, base+'progression.json', 'Unknown location.');
       if (m.nextBossId && !bosses.has(m.nextBossId)) issue(m.id, base+'progression.json', 'Unknown next boss.');
     }
+    const expansions = new Set((g.game.expansions ?? []).map(expansion => expansion.id));
+    unique(g.game.expansions ?? [], expansion => expansion.id, base+'game.json/expansions');
+    for (const id of expansions) {
+      if (!g.capabilities.some(capability => capability.id === id)) issue(id, base+'capabilities.json', 'Expansion has no ownership capability.');
+    }
+    for (const m of g.milestones) {
+      if (m.expansionId && !expansions.has(m.expansionId)) issue(m.id, base+'progression.json', `Unknown expansion: ${m.expansionId}`);
+    }
+    const ceilings = g.game.catchLevelCeilings ?? [];
+    ceilings.forEach((ceiling, index) => {
+      if (ceiling.milestoneId !== null && !milestones.has(ceiling.milestoneId)) issue(ceiling.milestoneId, base+'game.json/catchLevelCeilings', 'Unknown catch ceiling milestone.');
+      if (index > 0 && ceiling.level <= ceilings[index - 1]!.level) issue(g.game.id, base+'game.json/catchLevelCeilings', 'Catch ceilings must rise in order.');
+    });
+    if (ceilings.length && ceilings[0]!.milestoneId !== null) issue(g.game.id, base+'game.json/catchLevelCeilings', 'The first catch ceiling must apply from game start.');
     for (const location of g.locations.filter(l => /^route-\d+$/.test(l.id))) {
       if (!g.milestones.some(m => m.locationId === location.id && m.kind === 'route')) issue(location.id, base+'progression.json', 'Route has no initial-access milestone.');
     }

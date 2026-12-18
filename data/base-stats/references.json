@@ -26,5 +26,26 @@
     "locator": "personal_sm, personal_uu and personal_gg; PersonalInfo7 and PersonalInfo7GG describe the record layout.",
     "url": "https://github.com/kwsch/PKHeX/tree/a5311f9f55a84376fd2e2499b25d9fb9640d9f2d/PKHeX.Core/Resources/byte/personal",
     "revision": "a5311f9f55a84376fd2e2499b25d9fb9640d9f2d"
+  },
+  {
+    "id": "bdsp-personal",
+    "title": "Brilliant Diamond and Shining Pearl personal table",
+    "url": "https://github.com/kwsch/PKHeX/blob/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/byte/personal/personal_bdsp",
+    "revision": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
+    "locator": "personal_bdsp, 0x44-byte records; stats at 0x00–0x05, types at 0x06–0x07, form index at 0x1E (PersonalInfo8BDSP.cs). All 493 species and 6 form records equal the USUM values."
+  },
+  {
+    "id": "swsh-personal",
+    "title": "Sword and Shield personal table",
+    "url": "https://github.com/kwsch/PKHeX/blob/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/byte/personal/personal_swsh",
+    "revision": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
+    "locator": "personal_swsh, 0xB0-byte records; stats at 0x00–0x05, types at 0x06–0x07, form index at 0x1E, form count at 0x20, present flag bit 6 of 0x21 (PersonalInfo8SWSH.cs). Only Aegislash differs from the USUM values among older species."
+  },
+  {
+    "id": "la-personal",
+    "title": "Legends: Arceus personal table",
+    "url": "https://github.com/kwsch/PKHeX/blob/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/byte/personal/personal_la",
+    "revision": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
+    "locator": "personal_la, 0xB0-byte records; stats 0x00–0x05, types 0x06–0x07, gender 0x12, form index 0x1E, form count 0x20, present flag bit 6 of 0x21, Hisui dex at 0x60 (PersonalInfo8LA.cs)."
   }
 ]

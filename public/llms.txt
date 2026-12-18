@@ -1,6 +1,6 @@
 # Route Six
 
-> A free Pokémon team planner and playthrough guide. Both planners support 30 games from Generations I to VII.
+> A free Pokémon team planner and playthrough guide. Both planners support 35 games from Generations I to VIII.
 
 ## Interface
 
@@ -12,7 +12,7 @@
 
 ## Supported games
 
-- Both planners: Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, SoulSilver, Black, White, Black 2, White 2, X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun, Ultra Moon, Let’s Go, Pikachu!, Let’s Go, Eevee!
+- Both planners: Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, SoulSilver, Black, White, Black 2, White 2, X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun, Ultra Moon, Let’s Go, Pikachu!, Let’s Go, Eevee!, Sword, Shield, Brilliant Diamond, Shining Pearl, Legends: Arceus
 
 All game names in these lists refer to Pokémon editions. Emerald is the default game.
 

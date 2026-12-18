@@ -40,6 +40,7 @@ const partnerPairs = [
   ['heartgold', 'soulsilver'], ['diamond', 'pearl'], ['black', 'white'], ['black-2', 'white-2'],
   ['x', 'y'], ['omega-ruby', 'alpha-sapphire'], ['sun', 'moon'], ['ultra-sun', 'ultra-moon'],
   ['lets-go-pikachu', 'lets-go-eevee'],
+  ['brilliant-diamond', 'shining-pearl'], ['sword', 'shield'],
 ] as const;
 const partners = new Map<string, string>(partnerPairs.flatMap(([a, b]) => [[a, b], [b, a]]));
 

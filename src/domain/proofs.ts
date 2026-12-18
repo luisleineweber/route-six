@@ -71,8 +71,25 @@ export function claimsFor(path: Pick<ProofPath, 'individuals' | 'itemUses'>): Re
   return claims;
 }
 
+// Accepted proofs do not change the fields of their signature.
+const signatures = new WeakMap<ProofPath, string>();
+
 export function pathSignature(path: ProofPath): string {
-  return JSON.stringify([path.pokemonId, path.minimumLevel, path.genders, path.sourceIds,
+  const cached = signatures.get(path);
+  if (cached !== undefined) return cached;
+  const signature = JSON.stringify([path.pokemonId, path.minimumLevel, path.genders, path.sourceIds,
     path.evolutionIds, path.choices, path.individuals, path.itemUses, path.conditions, path.knownMoveIds ?? [],
     path.formId ?? null, path.formChangeIds ?? []]);
+  signatures.set(path, signature);
+  return signature;
+}
+
+/**
+ * Copy a proof for a later context with a new ID and first milestones.
+ * Compaction is not idempotent for every item use, so the copy is compacted again.
+ */
+export function reusePath(path: ProofPath, changes: Pick<ProofPath, 'id' | 'firstMilestoneIds'>): ProofPath {
+  const copy = { ...path, ...changes, itemUses: compactItemUses(path.itemUses) };
+  if (JSON.stringify(copy.itemUses) === JSON.stringify(path.itemUses)) signatures.set(copy, pathSignature(path));
+  return copy;
 }

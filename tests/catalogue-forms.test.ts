@@ -69,6 +69,15 @@ describe('Catalogue forms', () => {
     expect(html.indexOf('#015')).toBeLessThan(html.indexOf('#025'));
   });
 
+  it('shows the regional form first when the game excludes the base form', () => {
+    const hisui: GameData = { ...fixture('legends-arceus', 'Hisui'), exclusions: [{ pokemonId: 'rattata', formId: null,
+      reason: 'external-connection', explanation: 'Only the regional form lives here.', review }] };
+    const html = render(hisui, null);
+    expect(html).toContain('/pokemon/rattata-alola.png');
+    expect(html).not.toContain('/pokemon/19.png');
+    expect(matchingCataloguePokemon(hisui, 'rattata', []).map(row => row.ids)).toEqual([['rattata-alola', 'rattata']]);
+  });
+
   it('keeps the Kanto default in Let’s Go and searches the alternate name and types', () => {
     expect(render(kanto, null)).toContain('/pokemon/19.png');
     expect(render(kanto, null)).not.toContain('/pokemon/rattata-alola.png');

@@ -1,0 +1,674 @@
+[
+  {
+    "id": "black-augurite",
+    "name": "Black Augurite",
+    "sources": [
+      {
+        "id": "la-black-augurite-1",
+        "locationId": "crimson-mirelands",
+        "requirements": {
+          "kind": "milestone",
+          "id": "crimson-mirelands"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "dawn-stone",
+    "name": "Dawn Stone",
+    "sources": [
+      {
+        "id": "la-dawn-stone-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "dubious-disc",
+    "name": "Dubious Disc",
+    "sources": [
+      {
+        "id": "la-dubious-disc-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "dusk-stone",
+    "name": "Dusk Stone",
+    "sources": [
+      {
+        "id": "la-dusk-stone-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "electirizer",
+    "name": "Electirizer",
+    "sources": [
+      {
+        "id": "la-electirizer-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "fire-stone",
+    "name": "Fire Stone",
+    "sources": [
+      {
+        "id": "la-fire-stone-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "griseous-core",
+    "name": "Griseous Core",
+    "sources": [
+      {
+        "id": "la-griseous-core-1",
+        "locationId": "coronet-highlands",
+        "requirements": {
+          "kind": "milestone",
+          "id": "remaining-plates"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "ice-stone",
+    "name": "Ice Stone",
+    "sources": [
+      {
+        "id": "la-ice-stone-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "leaf-stone",
+    "name": "Leaf Stone",
+    "sources": [
+      {
+        "id": "la-leaf-stone-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "linking-cord",
+    "name": "Linking Cord",
+    "sources": [
+      {
+        "id": "la-linking-cord-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "magmarizer",
+    "name": "Magmarizer",
+    "sources": [
+      {
+        "id": "la-magmarizer-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "metal-coat",
+    "name": "Metal Coat",
+    "sources": [
+      {
+        "id": "la-metal-coat-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "moon-stone",
+    "name": "Moon Stone",
+    "sources": [
+      {
+        "id": "la-moon-stone-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "oval-stone",
+    "name": "Oval Stone",
+    "sources": [
+      {
+        "id": "la-oval-stone-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "peat-block",
+    "name": "Peat Block",
+    "sources": [
+      {
+        "id": "la-peat-block-1",
+        "locationId": "crimson-mirelands",
+        "requirements": {
+          "kind": "milestone",
+          "id": "crimson-mirelands"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "protector",
+    "name": "Protector",
+    "sources": [
+      {
+        "id": "la-protector-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "razor-claw",
+    "name": "Razor Claw",
+    "sources": [
+      {
+        "id": "la-razor-claw-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "razor-fang",
+    "name": "Razor Fang",
+    "sources": [
+      {
+        "id": "la-razor-fang-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "reaper-cloth",
+    "name": "Reaper Cloth",
+    "sources": [
+      {
+        "id": "la-reaper-cloth-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "shiny-stone",
+    "name": "Shiny Stone",
+    "sources": [
+      {
+        "id": "la-shiny-stone-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "sun-stone",
+    "name": "Sun Stone",
+    "sources": [
+      {
+        "id": "la-sun-stone-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "thunder-stone",
+    "name": "Thunder Stone",
+    "sources": [
+      {
+        "id": "la-thunder-stone-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "up-grade",
+    "name": "Upgrade",
+    "sources": [
+      {
+        "id": "la-up-grade-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "water-stone",
+    "name": "Water Stone",
+    "sources": [
+      {
+        "id": "la-water-stone-trading-post",
+        "locationId": "jubilife-village",
+        "requirements": {
+          "kind": "capability",
+          "id": "trading-post"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "la-items"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  }
+]
