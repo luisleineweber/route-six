@@ -98,6 +98,20 @@ describe('partner version hints', () => {
     expect(partnerOnlySelectionIds(game('white-2'), game('black-2'))).not.toContain('kyurem');
   });
 
+  it('counts evolution co-products only when the partner can obtain them natively', () => {
+    const ruby = game('ruby');
+    const sapphire = game('sapphire');
+    const partner: GameData = {
+      ...sapphire,
+      exclusions: sapphire.exclusions.filter(row => row.pokemonId !== 'bulbasaur'),
+      evolutions: sapphire.evolutions.map(rule => rule.fromPokemonId === 'lotad'
+        ? { ...rule, coProductIds: ['bulbasaur'] }
+        : rule),
+    };
+    expect(partnerOnlySelectionIds(ruby, partner)).toContain('bulbasaur');
+    expect(partnerOnlySelectionIds(ruby, { ...partner, exclusions: sapphire.exclusions })).not.toContain('bulbasaur');
+  });
+
   it('names the partner version for a blocked evolution and an external-connection exclusive', () => {
     const lombre: AvailabilitySnapshot = { ...unavailable(game('ruby'), []), entries: { lombre: {
       pokemonId: 'lombre', status: 'blocked', currentPathIds: [], futurePathIds: [], firstMilestoneIds: [],

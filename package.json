@@ -10,11 +10,11 @@
     "pretest": "npm run validators:compile",
     "prebuild": "npm run validators:compile && npm run partner-versions:compile",
     "dev": "vite --host 0.0.0.0",
-    "build": "npm run data:check && tsc -b && vite build && vite build --ssr src/entry-server.tsx && tsx scripts/prerender.ts",
+    "build": "npm run data:check && npm run typecheck && vite build && vite build --ssr src/entry-server.tsx && tsx scripts/prerender.ts",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc -b",
+    "typecheck": "tsc -b tsconfig.domain.json tsconfig.json",
     "data:check": "tsx scripts/check-data.ts",
     "release:check": "tsx scripts/check-release.ts"
   },
