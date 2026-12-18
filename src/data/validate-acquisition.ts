@@ -67,6 +67,12 @@ export function validateAcquisition(game: GameData, base: string): ValidationIss
       }
       if (source.maxUses !== null) issue(source.id, 'sources', 'Honey Tree encounters must be repeatable.');
     }
+    if (source.details.kind === 'hideaway') {
+      if (!requiresCapability(source.requirements, 'grand-underground')) {
+        issue(source.id, 'sources', 'Hideaway encounters require the grand-underground action in every alternative.');
+      }
+      if (source.maxUses !== null) issue(source.id, 'sources', 'Hideaway encounters must be repeatable.');
+    }
     if (source.details.kind === 'berry-tree') {
       if (!requiresCapability(source.requirements, 'berry-tree')) {
         issue(source.id, 'sources', 'Berry tree encounters require the berry-tree action in every alternative.');
@@ -150,7 +156,9 @@ export function validateAcquisition(game: GameData, base: string): ValidationIss
     if (evolution.itemId && !items.has(evolution.itemId)) issue(evolution.id, 'evolutions', 'Unknown evolution item.');
     if (evolution.trigger === 'use-item' && !has(evolution.requirements, 'item', evolution.itemId!, true)) issue(evolution.id, 'evolutions', 'Item evolution must consume the evolution item.');
     for (const condition of evolution.conditions) {
-      if (condition.kind === 'location' || condition.kind === 'held-item'
+      if (condition.kind === 'spin' && !items.has(condition.itemId)) issue(evolution.id, 'evolutions', 'Unknown spin item.');
+      if (condition.kind === 'location' || condition.kind === 'held-item' || condition.kind === 'spin'
+        || condition.kind === 'damage-taken' || condition.kind === 'tower-scroll' || condition.kind === 'critical-hits' || condition.kind === 'nature' || condition.kind === 'recoil-damage'
         || condition.kind === 'party-pokemon' || condition.kind === 'party-type' || condition.kind === 'known-move') {
         if (evolution.trigger !== 'level-up') issue(evolution.id, 'evolutions', 'This evolution action requires a level gain.');
         if (condition.kind === 'party-pokemon' && condition.pokemonId === evolution.fromPokemonId) {
@@ -177,7 +185,8 @@ export function validateAcquisition(game: GameData, base: string): ValidationIss
         continue;
       }
       if (condition.kind === 'personality' && (condition.minimum > condition.maximum || condition.maximum >= condition.modulus)) issue(evolution.id, 'evolutions', 'Invalid personality interval.');
-      const capability = { friendship: 'friendship', beauty: 'beauty', stats: 'stat-training', time: condition.kind === 'time' ? condition.period : '', personality: 'personality', 'party-space': 'party-space' }[condition.kind];
+      const capability = { friendship: 'friendship', beauty: 'beauty', stats: 'stat-training', time: condition.kind === 'time' ? condition.period : '', personality: 'personality', 'party-space': 'party-space',
+        'move-style': 'move-styles', 'full-moon': 'full-moon' }[condition.kind];
       if (!has(evolution.requirements, 'capability', capability)) issue(evolution.id, 'evolutions', `Evolution must prove its ${condition.kind} action.`);
     }
     for (const transition of evolution.genderTransitions ?? []) if (!from.genders.includes(transition.from) || !to.genders.includes(transition.to)) issue(evolution.id, 'evolutions', 'Invalid gender transition.');

@@ -1,4 +1,4 @@
-import type { GameData, Milestone, PokemonProfile, Requirement } from '../types';
+import type { GameData, Milestone, PokemonProfile, PokemonSource, Requirement } from '../types';
 import type { ProofPath } from '../proofs';
 import { mergeChoices, unique } from '../proofs';
 import { itemSourceWitnesses, usefulItemWitnesses } from './item-sources';
@@ -38,11 +38,36 @@ export interface AccessContext {
   milestone: Milestone;
   reached: Set<string>;
   limit: number;
+  /** Highest wild level the player can catch here; 100 when the game has no catch limit. */
+  catchCeiling: number;
   paths: Map<string, ProofPath[]>;
   resourceLimits: Record<string, number | null>;
   requirementCache?: Map<string, Witness[]>;
   partnerCache?: Map<string, ProofPath[]>;
   breedingProfiles?: Map<string, PokemonProfile>;
+  /** Parent pairs a breeding source with static requirements has already expanded. */
+  breedingPairs?: Set<string>;
+  eggGroupKeys?: Map<string, string>;
+  /** Path count when the partner cache was built. Proof lists only grow. */
+  partnerVersion?: number;
+  /** Compatible partner pairs for the current partner snapshot, by Egg Groups and genders. */
+  partnerPairs?: Map<string, import('./breeding').SharedPartners>;
+  /** Input version of each breeding source at its last expansion. */
+  breedingVersions?: Map<string, string>;
+}
+
+/** The catch ceiling of the last reached ceiling milestone. */
+export function catchCeilingFor(game: GameData, reached: ReadonlySet<string>): number {
+  let level = 100;
+  for (const ceiling of game.game.catchLevelCeilings ?? []) {
+    if (ceiling.milestoneId === null || reached.has(ceiling.milestoneId)) level = ceiling.level;
+  }
+  return level;
+}
+
+/** Wild captures follow the badge catch ceiling. Gifts, trades, eggs and raids do not. */
+export function followsCatchCeiling(source: PokemonSource): boolean {
+  return ['wild', 'overworld', 'static', 'roaming', 'hideaway', 'honey-tree'].includes(source.details.kind);
 }
 
 export function limitsFor(game: GameData): Record<string, number | null> {
@@ -112,14 +137,21 @@ function evaluateRequirement(ctx: AccessContext, req: Requirement, seen: Set<str
   }));
 }
 
+// A proof belongs to one context, and its game fixes the resource limits.
+const usefulKeys = new WeakMap<ProofPath, string>();
+
 /** Keep every finite/choice alternative. Equivalent repeatable parents need one lowest-level witness. */
 export function usefulPaths(ctx: AccessContext, paths: ProofPath[]): ProofPath[] {
   const useful = new Map<string, ProofPath>();
   for (const path of paths) {
-    const key = JSON.stringify([path.pokemonId, path.formId ?? null, path.genders, path.choices, path.knownMoveIds ?? [],
-      path.individuals.filter(i => ctx.resourceLimits[i.origin] !== null),
-      path.itemUses.filter(i => ctx.resourceLimits[i.resourceId] !== null),
-    ]);
+    let key = usefulKeys.get(path);
+    if (key === undefined) {
+      key = JSON.stringify([path.pokemonId, path.formId ?? null, path.genders, path.choices, path.knownMoveIds ?? [],
+        path.individuals.filter(i => ctx.resourceLimits[i.origin] !== null),
+        path.itemUses.filter(i => ctx.resourceLimits[i.resourceId] !== null),
+      ]);
+      usefulKeys.set(path, key);
+    }
     const existing = useful.get(key);
     if (!existing || path.minimumLevel < existing.minimumLevel) useful.set(key, path);
   }

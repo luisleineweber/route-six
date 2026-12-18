@@ -1,0 +1,816 @@
+[
+  {
+    "pokemonId": "farfetchd",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "pinsir",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "omanyte",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "omastar",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "mew",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "ho-oh",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "celebi",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "seedot",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "nuzleaf",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "shiftry",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "mawile",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "solrock",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "bagon",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "shelgon",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "salamence",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "latios",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "groudon",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "jirachi",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "dialga",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "victini",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "darumaka",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "darmanitan",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "scraggy",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "scrafty",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "gothita",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "gothorita",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "gothitelle",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "rufflet",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "braviary",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "deino",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "zweilous",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "hydreigon",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "tornadus",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "reshiram",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "kyurem",
+    "formId": "kyurem-white",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "genesect",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "swirlix",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "slurpuff",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "clauncher",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "clawitzer",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "xerneas",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "diancie",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "volcanion",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "turtonator",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "jangmo-o",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "hakamo-o",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "kommo-o",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "solgaleo",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "necrozma",
+    "formId": "necrozma-dusk",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "magearna",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "marshadow",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "zeraora",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "meltan",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "melmetal",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "sirfetchd",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "stonjourner",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "zacian",
+    "reason": "other-version",
+    "explanation": "Only the paired version has a native source. Trade it over or breed it from a traded parent.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "zarude",
+    "reason": "external-connection",
+    "explanation": "No Sword or Shield encounter, raid, Dynamax Adventure, gift, trade or fossil gives this. It needs Pokémon HOME, another game or a distribution.",
+    "review": {
+      "referenceIds": [
+        "swsh-locations",
+        "swsh-raids",
+        "swsh-max-lair",
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

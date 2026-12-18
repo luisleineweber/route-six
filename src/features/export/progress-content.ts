@@ -81,7 +81,7 @@ function otherRouteOptions(game: GameData, snapshot: AvailabilitySnapshot, id: s
   for (const pathId of [...ids].sort((a, b) => compareProgressPaths(game, snapshot.paths[a], snapshot.paths[b]))) {
     const path = snapshot.paths[pathId];
     const source = pathSource(game, path);
-    if (source.details.kind !== 'wild' && source.details.kind !== 'overworld') continue;
+    if (source.details.kind !== 'wild' && source.details.kind !== 'overworld' && source.details.kind !== 'hideaway') continue;
     const conditions = encounterLabels(source);
     if (source.locationId === selectedSource.locationId || options.has(source.locationId)) continue;
     const method = sourceMethod(source.details);

@@ -1,0 +1,380 @@
+[
+  {
+    "id": "isle-of-armor",
+    "name": "Own The Isle of Armor and travel there from Wedgehurst Station",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "crown-tundra",
+    "name": "Own The Crown Tundra and travel there from Wedgehurst Station",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "friendship",
+    "name": "Raise friendship",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "day",
+    "name": "Play during the day",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "night",
+    "name": "Play at night",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rain",
+    "name": "Level up in rain in the overworld",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "upside-down",
+    "name": "Hold the Nintendo Switch upside down",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "stat-training",
+    "name": "Train Attack and Defense",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "party-space",
+    "name": "Keep a free party slot",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "move-reminder",
+    "name": "Use the Move Reminder in a Pokémon Center",
+    "requirements": {
+      "kind": "milestone",
+      "id": "motostoke"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "day-care",
+    "name": "Leave two Pokémon at the Route 5 Nursery",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-5"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "fishing",
+    "name": "Fish with the Fishing Rod",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-2"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rotom-bike-water",
+    "name": "Ride on water with the upgraded Rotom Bike",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-9"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "symbol",
+    "name": "Touch a Pokémon seen in the overworld",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "wanderer",
+    "name": "Touch a strong Pokémon that wanders the area",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "hidden-grass",
+    "name": "Walk into rustling tall grass",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "shaking-tree",
+    "name": "Shake a Berry tree until a Pokémon falls out",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "water-symbol",
+    "name": "Ride the Rotom Bike to a Pokémon on the water",
+    "requirements": {
+      "kind": "capability",
+      "id": "rotom-bike-water"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "max-raid",
+    "name": "Join Max Raid Battles with the Dynamax Band",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ioa-trials",
+    "name": "Complete Mustard’s three trials at the Master Dojo",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "location",
+          "id": "master-dojo"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ct-calyrex",
+    "name": "Finish the Calyrex story at the Crown Shrine",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "location",
+          "id": "crown-shrine"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ct-legendary-clue",
+    "name": "Follow Legendary Clue 1 (the Galarian birds) after the Calyrex story",
+    "requirements": {
+      "kind": "capability",
+      "id": "ct-calyrex"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ct-regis",
+    "name": "Follow Legendary Clue 2 (the Regi temples) after the Calyrex story",
+    "requirements": {
+      "kind": "capability",
+      "id": "ct-calyrex"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dynamax-adventure",
+    "name": "Start Dynamax Adventures in the Max Lair",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "location",
+          "id": "max-lair"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ct-ultra-beasts",
+    "name": "Show Legendary Clue? to Peony to add Ultra Beasts to Dynamax Adventures",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "ct-legendary-clue"
+        },
+        {
+          "kind": "capability",
+          "id": "ct-regis"
+        },
+        {
+          "kind": "capability",
+          "id": "dynamax-adventure"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

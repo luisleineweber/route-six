@@ -1,0 +1,148 @@
+{
+  "id": "shield",
+  "name": "Pokémon Shield",
+  "generation": 8,
+  "region": "Galar",
+  "regionalDexSections": [
+    {
+      "id": "galar",
+      "name": "Galar"
+    },
+    {
+      "id": "isle-of-armor",
+      "name": "Isle of Armor",
+      "sharedWithEarlier": true
+    },
+    {
+      "id": "crown-tundra",
+      "name": "Crown Tundra",
+      "sharedWithEarlier": true
+    }
+  ],
+  "firstMilestoneId": "postwick",
+  "planner": {
+    "defaultMilestoneId": "wyndon",
+    "checkpoints": [
+      {
+        "milestoneId": "turffield-gym",
+        "label": "Gym 1: Milo: Grass",
+        "title": "Gym 1",
+        "detail": "Milo: Grass",
+        "typeId": "grass"
+      },
+      {
+        "milestoneId": "hulbury-gym",
+        "label": "Gym 2: Nessa: Water",
+        "title": "Gym 2",
+        "detail": "Nessa: Water",
+        "typeId": "water"
+      },
+      {
+        "milestoneId": "motostoke-gym",
+        "label": "Gym 3: Kabu: Fire",
+        "title": "Gym 3",
+        "detail": "Kabu: Fire",
+        "typeId": "fire"
+      },
+      {
+        "milestoneId": "stow-on-side-gym",
+        "label": "Gym 4: Allister: Ghost",
+        "title": "Gym 4",
+        "detail": "Allister: Ghost",
+        "typeId": "ghost"
+      },
+      {
+        "milestoneId": "ballonlea-gym",
+        "label": "Gym 5: Opal: Fairy",
+        "title": "Gym 5",
+        "detail": "Opal: Fairy",
+        "typeId": "fairy"
+      },
+      {
+        "milestoneId": "circhester-gym",
+        "label": "Gym 6: Melony: Ice",
+        "title": "Gym 6",
+        "detail": "Melony: Ice",
+        "typeId": "ice"
+      },
+      {
+        "milestoneId": "spikemuth-gym",
+        "label": "Gym 7: Piers: Dark",
+        "title": "Gym 7",
+        "detail": "Piers: Dark",
+        "typeId": "dark"
+      },
+      {
+        "milestoneId": "hammerlocke-gym",
+        "label": "Gym 8: Raihan: Dragon",
+        "title": "Gym 8",
+        "detail": "Raihan: Dragon",
+        "typeId": "dragon"
+      },
+      {
+        "milestoneId": "wyndon",
+        "label": "Wyndon: Before the Champion Cup",
+        "title": "Wyndon",
+        "detail": "Before the Champion Cup",
+        "typeId": null
+      }
+    ]
+  },
+  "breeding": {
+    "hatchLevel": 1
+  },
+  "expansions": [
+    {
+      "id": "isle-of-armor",
+      "name": "The Isle of Armor"
+    },
+    {
+      "id": "crown-tundra",
+      "name": "The Crown Tundra"
+    }
+  ],
+  "catchLevelCeilings": [
+    {
+      "milestoneId": null,
+      "level": 20
+    },
+    {
+      "milestoneId": "turffield-gym",
+      "level": 25
+    },
+    {
+      "milestoneId": "hulbury-gym",
+      "level": 30
+    },
+    {
+      "milestoneId": "motostoke-gym",
+      "level": 35
+    },
+    {
+      "milestoneId": "stow-on-side-gym",
+      "level": 40
+    },
+    {
+      "milestoneId": "ballonlea-gym",
+      "level": 45
+    },
+    {
+      "milestoneId": "circhester-gym",
+      "level": 50
+    },
+    {
+      "milestoneId": "spikemuth-gym",
+      "level": 55
+    },
+    {
+      "milestoneId": "hammerlocke-gym",
+      "level": 100
+    }
+  ],
+  "review": {
+    "referenceIds": [
+      "swsh-walkthrough"
+    ],
+    "checkedOn": "2026-12-08"
+  }
+}

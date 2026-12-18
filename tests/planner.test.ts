@@ -36,14 +36,15 @@ describe('Progress checkpoints', () => {
     const leagueCheckpoints: Record<string, string> = {
       heartgold: 'before-league', soulsilver: 'before-league',
       'lets-go-pikachu': 'indigo-plateau', 'lets-go-eevee': 'indigo-plateau',
+      sword: 'wyndon', shield: 'wyndon',
     };
     for (const game of withGyms) {
       const options = progressCheckpointOptions(game);
       const isGym = (option: typeof options[number]) => /^Gym [1-8]$/.test(option.title)
         || /Badge$/.test(option.title) || /-gym$/.test(option.id);
       const gymOptions = options.filter(isGym);
-      const hasVictoryRoad = game.milestones.some(milestone => milestone.id === 'victory-road');
       const leagueCheckpoint = leagueCheckpoints[game.game.id] ?? 'victory-road';
+      const hasVictoryRoad = game.milestones.some(milestone => milestone.id === leagueCheckpoint);
       expect(gymOptions, game.game.id).toHaveLength(8);
       expect(options.filter(option => !isGym(option)).map(option => option.id), game.game.id)
         .toEqual(hasVictoryRoad ? [leagueCheckpoint] : []);

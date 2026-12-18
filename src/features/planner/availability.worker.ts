@@ -8,7 +8,7 @@ const games = new Map<string, GameData>();
 const snapshots = new Map<string, AvailabilitySnapshot>();
 
 function queryKey(query: AvailabilityQuery): string {
-  return JSON.stringify([query.gameId, query.milestoneId, query.respectLevelLimit]);
+  return JSON.stringify([query.gameId, query.milestoneId, query.respectLevelLimit, query.ownsExpansions !== false]);
 }
 
 function rememberSnapshot(key: string, snapshot: AvailabilitySnapshot): void {

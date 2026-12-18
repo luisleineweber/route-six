@@ -1,0 +1,666 @@
+[
+  {
+    "id": "postwick",
+    "name": "Begin in Postwick",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 0,
+    "previousIds": [],
+    "locationId": "postwick",
+    "nextBossId": "milo",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-1",
+    "name": "Walk Route 1",
+    "kind": "route",
+    "phase": "main-story",
+    "displayOrder": 1,
+    "previousIds": [
+      "postwick"
+    ],
+    "locationId": "route-1",
+    "nextBossId": "milo",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "wedgehurst",
+    "name": "Reach Wedgehurst",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 2,
+    "previousIds": [
+      "route-1"
+    ],
+    "locationId": "wedgehurst",
+    "nextBossId": "milo",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-2",
+    "name": "Visit Professor Magnolia on Route 2",
+    "kind": "route",
+    "phase": "main-story",
+    "displayOrder": 3,
+    "previousIds": [
+      "wedgehurst"
+    ],
+    "locationId": "route-2",
+    "nextBossId": "milo",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "wild-area",
+    "name": "Enter the Wild Area",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 4,
+    "previousIds": [
+      "route-2"
+    ],
+    "locationId": "meetup-spot",
+    "nextBossId": "milo",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "motostoke",
+    "name": "Register for the Gym Challenge in Motostoke",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 5,
+    "previousIds": [
+      "wild-area"
+    ],
+    "locationId": "motostoke",
+    "nextBossId": "milo",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-3",
+    "name": "Walk Route 3",
+    "kind": "route",
+    "phase": "main-story",
+    "displayOrder": 6,
+    "previousIds": [
+      "motostoke"
+    ],
+    "locationId": "route-3",
+    "nextBossId": "milo",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "galar-mine",
+    "name": "Cross the Galar Mine",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 7,
+    "previousIds": [
+      "route-3"
+    ],
+    "locationId": "galar-mine",
+    "nextBossId": "milo",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-4",
+    "name": "Walk Route 4",
+    "kind": "route",
+    "phase": "main-story",
+    "displayOrder": 8,
+    "previousIds": [
+      "galar-mine"
+    ],
+    "locationId": "route-4",
+    "nextBossId": "milo",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "turffield-gym",
+    "name": "Defeat Milo",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 9,
+    "previousIds": [
+      "route-4"
+    ],
+    "locationId": "turffield",
+    "nextBossId": "milo",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-5",
+    "name": "Walk Route 5",
+    "kind": "route",
+    "phase": "main-story",
+    "displayOrder": 10,
+    "previousIds": [
+      "turffield-gym"
+    ],
+    "locationId": "route-5",
+    "nextBossId": "nessa",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "hulbury",
+    "name": "Reach Hulbury",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 11,
+    "previousIds": [
+      "route-5"
+    ],
+    "locationId": "hulbury",
+    "nextBossId": "nessa",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "galar-mine-2",
+    "name": "Cross Galar Mine No. 2",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 12,
+    "previousIds": [
+      "hulbury"
+    ],
+    "locationId": "galar-mine-no-2",
+    "nextBossId": "nessa",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "hulbury-gym",
+    "name": "Defeat Nessa",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 13,
+    "previousIds": [
+      "galar-mine-2"
+    ],
+    "locationId": "hulbury",
+    "nextBossId": "nessa",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "motostoke-gym",
+    "name": "Defeat Kabu",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 14,
+    "previousIds": [
+      "hulbury-gym"
+    ],
+    "locationId": "motostoke",
+    "nextBossId": "kabu",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "hammerlocke",
+    "name": "Reach Hammerlocke through the northern Wild Area",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 15,
+    "previousIds": [
+      "motostoke-gym"
+    ],
+    "locationId": "hammerlocke",
+    "nextBossId": "stow-on-side-leader",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-6",
+    "name": "Walk Route 6",
+    "kind": "route",
+    "phase": "main-story",
+    "displayOrder": 16,
+    "previousIds": [
+      "hammerlocke"
+    ],
+    "locationId": "route-6",
+    "nextBossId": "stow-on-side-leader",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "stow-on-side",
+    "name": "Reach Stow-on-Side",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 17,
+    "previousIds": [
+      "route-6"
+    ],
+    "locationId": "stow-on-side",
+    "nextBossId": "stow-on-side-leader",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "stow-on-side-gym",
+    "name": "Defeat the Stow-on-Side Gym Leader",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 18,
+    "previousIds": [
+      "stow-on-side"
+    ],
+    "locationId": "stow-on-side",
+    "nextBossId": "stow-on-side-leader",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "glimwood-tangle",
+    "name": "Cross Glimwood Tangle",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 19,
+    "previousIds": [
+      "stow-on-side-gym"
+    ],
+    "locationId": "glimwood-tangle",
+    "nextBossId": "opal",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ballonlea-gym",
+    "name": "Defeat Opal",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 20,
+    "previousIds": [
+      "glimwood-tangle"
+    ],
+    "locationId": "ballonlea",
+    "nextBossId": "opal",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-7",
+    "name": "Walk Route 7",
+    "kind": "route",
+    "phase": "main-story",
+    "displayOrder": 21,
+    "previousIds": [
+      "ballonlea-gym"
+    ],
+    "locationId": "route-7",
+    "nextBossId": "circhester-leader",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-8",
+    "name": "Walk Route 8",
+    "kind": "route",
+    "phase": "main-story",
+    "displayOrder": 22,
+    "previousIds": [
+      "route-7"
+    ],
+    "locationId": "route-8",
+    "nextBossId": "circhester-leader",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "circhester",
+    "name": "Reach Circhester",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 23,
+    "previousIds": [
+      "route-8"
+    ],
+    "locationId": "circhester",
+    "nextBossId": "circhester-leader",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "circhester-gym",
+    "name": "Defeat the Circhester Gym Leader",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 24,
+    "previousIds": [
+      "circhester"
+    ],
+    "locationId": "circhester",
+    "nextBossId": "circhester-leader",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-9",
+    "name": "Get the Rotom Bike water mode on Route 9",
+    "kind": "route",
+    "phase": "main-story",
+    "displayOrder": 25,
+    "previousIds": [
+      "circhester-gym"
+    ],
+    "locationId": "route-9",
+    "nextBossId": "piers",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "spikemuth",
+    "name": "Reach Spikemuth",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 26,
+    "previousIds": [
+      "route-9"
+    ],
+    "locationId": "spikemuth",
+    "nextBossId": "piers",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "spikemuth-gym",
+    "name": "Defeat Piers",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 27,
+    "previousIds": [
+      "spikemuth"
+    ],
+    "locationId": "spikemuth",
+    "nextBossId": "piers",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "hammerlocke-gym",
+    "name": "Defeat Raihan",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 28,
+    "previousIds": [
+      "spikemuth-gym"
+    ],
+    "locationId": "hammerlocke",
+    "nextBossId": "raihan",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-10",
+    "name": "Walk Route 10",
+    "kind": "route",
+    "phase": "main-story",
+    "displayOrder": 29,
+    "previousIds": [
+      "hammerlocke-gym"
+    ],
+    "locationId": "route-10",
+    "nextBossId": "champion-cup-semifinal",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "wyndon",
+    "name": "Reach Wyndon",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 30,
+    "previousIds": [
+      "route-10"
+    ],
+    "locationId": "wyndon",
+    "nextBossId": "champion-cup-semifinal",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "champion-cup",
+    "name": "Win the Champion Cup semifinal",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 31,
+    "previousIds": [
+      "wyndon"
+    ],
+    "locationId": "wyndon",
+    "nextBossId": "champion-cup-semifinal",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rose-tower",
+    "name": "Defeat Oleana in Rose Tower",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 32,
+    "previousIds": [
+      "champion-cup"
+    ],
+    "locationId": "wyndon",
+    "nextBossId": "oleana",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "champion-cup-final",
+    "name": "Win the Champion Cup final tournament",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 33,
+    "previousIds": [
+      "rose-tower"
+    ],
+    "locationId": "wyndon",
+    "nextBossId": "champion-cup-final",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "darkest-day",
+    "name": "Stop the Darkest Day at the Energy Plant",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 34,
+    "previousIds": [
+      "champion-cup-final"
+    ],
+    "locationId": "energy-plant",
+    "nextBossId": "darkest-day",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "champion",
+    "name": "Defeat Leon",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 35,
+    "previousIds": [
+      "darkest-day"
+    ],
+    "locationId": "wyndon",
+    "nextBossId": "leon",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "post-game",
+    "name": "Finish the Sordward and Shielbert story",
+    "kind": "story",
+    "phase": "post-game",
+    "displayOrder": 36,
+    "previousIds": [
+      "champion"
+    ],
+    "locationId": "tower-summit",
+    "nextBossId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

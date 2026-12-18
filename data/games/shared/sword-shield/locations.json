@@ -1,0 +1,1266 @@
+[
+  {
+    "id": "axews-eye",
+    "name": "Axew's Eye",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "route-9"
+        },
+        {
+          "kind": "capability",
+          "id": "rotom-bike-water"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ballimere-lake",
+    "name": "Ballimere Lake",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "brawlers-cave",
+    "name": "Brawlers' Cave",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "bridge-field",
+    "name": "Bridge Field",
+    "requirements": {
+      "kind": "milestone",
+      "id": "motostoke-gym"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "challenge-beach",
+    "name": "Challenge Beach",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "challenge-road",
+    "name": "Challenge Road",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "courageous-cavern",
+    "name": "Courageous Cavern",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dappled-grove",
+    "name": "Dappled Grove",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dusty-bowl",
+    "name": "Dusty Bowl",
+    "requirements": {
+      "kind": "milestone",
+      "id": "motostoke-gym"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "east-lake-axewell",
+    "name": "East Lake Axewell",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "fields-of-honor",
+    "name": "Fields of Honor",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "forest-of-focus",
+    "name": "Forest of Focus",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "frigid-sea",
+    "name": "Frigid Sea",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "frostpoint-field",
+    "name": "Frostpoint Field",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "galar-mine",
+    "name": "Galar Mine",
+    "requirements": {
+      "kind": "milestone",
+      "id": "galar-mine"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "galar-mine-no-2",
+    "name": "Galar Mine No. 2",
+    "requirements": {
+      "kind": "milestone",
+      "id": "galar-mine-2"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-1",
+    "name": "Route 1",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-1"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-10",
+    "name": "Route 10",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-10"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-2",
+    "name": "Route 2",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-2"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-3",
+    "name": "Route 3",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-3"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-4",
+    "name": "Route 4",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-4"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-5",
+    "name": "Route 5",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-5"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-6",
+    "name": "Route 6",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-6"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-7",
+    "name": "Route 7",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-7"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-8",
+    "name": "Route 8",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-8"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "route-9",
+    "name": "Route 9",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-9"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "giants-bed",
+    "name": "Giant's Bed",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "giants-cap",
+    "name": "Giant's Cap",
+    "requirements": {
+      "kind": "milestone",
+      "id": "motostoke-gym"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "giants-foot",
+    "name": "Giant's Foot",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "giants-mirror",
+    "name": "Giant's Mirror",
+    "requirements": {
+      "kind": "milestone",
+      "id": "motostoke-gym"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "giants-seat",
+    "name": "Giant's Seat",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "glimwood-tangle",
+    "name": "Glimwood Tangle",
+    "requirements": {
+      "kind": "milestone",
+      "id": "glimwood-tangle"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "hammerlocke-hills",
+    "name": "Hammerlocke Hills",
+    "requirements": {
+      "kind": "milestone",
+      "id": "motostoke-gym"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "honeycalm-island",
+    "name": "Honeycalm Island",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "honeycalm-sea",
+    "name": "Honeycalm Sea",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "insular-sea",
+    "name": "Insular Sea",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "lakeside-cave",
+    "name": "Lakeside Cave",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "lake-of-outrage",
+    "name": "Lake of Outrage",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "route-9"
+        },
+        {
+          "kind": "capability",
+          "id": "rotom-bike-water"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "loop-lagoon",
+    "name": "Loop Lagoon",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "motostoke-riverbank",
+    "name": "Motostoke Riverbank",
+    "requirements": {
+      "kind": "milestone",
+      "id": "motostoke-gym"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "north-lake-miloch",
+    "name": "North Lake Miloch",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "old-cemetery",
+    "name": "Old Cemetery",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "path-to-the-peak",
+    "name": "Path to the Peak",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "potbottom-desert",
+    "name": "Potbottom Desert",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "roaring-sea-caves",
+    "name": "Roaring-Sea Caves",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rolling-fields",
+    "name": "Rolling Fields",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "slippery-slope",
+    "name": "Slippery Slope",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "slumbering-weald",
+    "name": "Slumbering Weald",
+    "requirements": {
+      "kind": "milestone",
+      "id": "postwick"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "snowslide-slope",
+    "name": "Snowslide Slope",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "soothing-wetlands",
+    "name": "Soothing Wetlands",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "south-lake-miloch",
+    "name": "South Lake Miloch",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "stepping-stone-sea",
+    "name": "Stepping-Stone Sea",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "stony-wilderness",
+    "name": "Stony Wilderness",
+    "requirements": {
+      "kind": "milestone",
+      "id": "motostoke-gym"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "three-point-pass",
+    "name": "Three-Point Pass",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "training-lowlands",
+    "name": "Training Lowlands",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "tunnel-to-the-top",
+    "name": "Tunnel to the Top",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "warm-up-tunnel",
+    "name": "Warm-Up Tunnel",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "watchtower-ruins",
+    "name": "Watchtower Ruins",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "west-lake-axewell",
+    "name": "West Lake Axewell",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "workout-sea",
+    "name": "Workout Sea",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "crown-shrine",
+    "name": "Crown Shrine",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dyna-tree-hill",
+    "name": "Dyna Tree Hill",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "freezington",
+    "name": "Freezington",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "master-dojo",
+    "name": "Master Dojo",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "max-lair",
+    "name": "Max Lair",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "meetup-spot",
+    "name": "Meetup Spot",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "postwick",
+    "name": "Postwick",
+    "requirements": {
+      "kind": "milestone",
+      "id": "postwick"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "wedgehurst",
+    "name": "Wedgehurst",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wedgehurst"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "motostoke",
+    "name": "Motostoke",
+    "requirements": {
+      "kind": "milestone",
+      "id": "motostoke"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "turffield",
+    "name": "Turffield",
+    "requirements": {
+      "kind": "milestone",
+      "id": "route-4"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "hulbury",
+    "name": "Hulbury",
+    "requirements": {
+      "kind": "milestone",
+      "id": "hulbury"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "stow-on-side",
+    "name": "Stow-on-Side",
+    "requirements": {
+      "kind": "milestone",
+      "id": "stow-on-side"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ballonlea",
+    "name": "Ballonlea",
+    "requirements": {
+      "kind": "milestone",
+      "id": "glimwood-tangle"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "circhester",
+    "name": "Circhester",
+    "requirements": {
+      "kind": "milestone",
+      "id": "circhester"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "spikemuth",
+    "name": "Spikemuth",
+    "requirements": {
+      "kind": "milestone",
+      "id": "spikemuth"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "hammerlocke",
+    "name": "Hammerlocke",
+    "requirements": {
+      "kind": "milestone",
+      "id": "hammerlocke"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "wyndon",
+    "name": "Wyndon",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wyndon"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-access"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "energy-plant",
+    "name": "Energy Plant",
+    "requirements": {
+      "kind": "milestone",
+      "id": "darkest-day"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "battle-tower",
+    "name": "Battle Tower",
+    "requirements": {
+      "kind": "milestone",
+      "id": "champion"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "tower-summit",
+    "name": "Tower Summit",
+    "requirements": {
+      "kind": "milestone",
+      "id": "post-game"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "wild-area-roaming",
+    "name": "Wild Area (moving encounter)",
+    "requirements": {
+      "kind": "milestone",
+      "id": "wild-area"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "isle-of-armor-areas",
+    "name": "Isle of Armor (several areas)",
+    "requirements": {
+      "kind": "capability",
+      "id": "isle-of-armor"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "crown-tundra-areas",
+    "name": "Crown Tundra (several areas)",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "tower-of-darkness",
+    "name": "Tower of Darkness",
+    "requirements": {
+      "kind": "capability",
+      "id": "ioa-trials"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "tower-of-waters",
+    "name": "Tower of Waters",
+    "requirements": {
+      "kind": "capability",
+      "id": "ioa-trials"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rock-peak-ruins",
+    "name": "Rock Peak Ruins",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "iceberg-ruins",
+    "name": "Iceberg Ruins",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "iron-ruins",
+    "name": "Iron Ruins",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "split-decision-ruins",
+    "name": "Split-Decision Ruins",
+    "requirements": {
+      "kind": "capability",
+      "id": "crown-tundra"
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

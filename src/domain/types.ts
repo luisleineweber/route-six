@@ -51,13 +51,18 @@ export interface Game {
   name: string;
   generation: number;
   region: string;
-  regionalDexSections?: { id: Id; name: string }[];
+  /** sharedWithEarlier: species listed in an earlier section keep that number, so this section has gaps. */
+  regionalDexSections?: { id: Id; name: string; sharedWithEarlier?: true }[];
   firstMilestoneId: Id | null;
   planner: {
     defaultMilestoneId: Id;
     checkpoints: ProgressCheckpoint[];
   } | null;
   breeding: { hatchLevel: Level } | null;
+  /** Paid expansions. Each one has a capability with the same ID that the player may switch off. */
+  expansions?: { id: Id; name: string }[];
+  /** Highest wild level the player can catch from each point on. A null milestone covers the start. */
+  catchLevelCeilings?: { milestoneId: Id | null; level: Level }[];
   review: Review;
 }
 
@@ -127,6 +132,8 @@ export interface Milestone {
   previousIds: Id[];
   locationId: Id | null;
   nextBossId: Id | null;
+  /** Set for progress that needs a paid expansion. */
+  expansionId?: Id;
   review: Review;
 }
 
@@ -199,12 +206,17 @@ export type SourceDetails =
         | "dark-grass" | "grass-spots" | "cave-spots" | "bridge-spots" | "surf-spots" | "super-rod-spots"
         | "horde" | "rough-terrain" | "yellow-flowers" | "red-flowers" | "purple-flowers"
         | "ceiling-ambush" | "ground-ambush" | "rustling-bush-ambush" | "sky-ambush" | "trash-can-ambush"
-        | "long-grass" | "dive" | "sos" | "island-scan" | "fishing" | "fishing-spots" | "berry-piles" | "ambush" | "poke-pelago";
+        | "long-grass" | "dive" | "sos" | "island-scan" | "fishing" | "fishing-spots" | "berry-piles" | "ambush" | "poke-pelago"
+        | "symbol" | "water-symbol" | "hidden-grass" | "wanderer" | "shaking-tree"
+        | "landmark" | "space-time-distortion" | "massive-mass-outbreak";
       ratePercent: number | null;
     }
   | { kind: "starter" | "gift" | "static" | "roaming" | "egg" }
   | { kind: "overworld"; habitat: "land" | "air" | "water"; rare: boolean }
   | { kind: "honey-tree"; rareTreeOnly: boolean }
+  | { kind: "hideaway"; pool: "normal" | "rare" }
+  | { kind: "max-raid"; denId: Id; stars: (1 | 2 | 3 | 4 | 5)[]; rare: boolean; gigantamax: boolean }
+  | { kind: "dynamax-adventure"; legendary: boolean }
   | { kind: "berry-tree"; color: "red" | "blue" | "purple" | "green" | "yellow" | "pink" }
   | { kind: "dexnav"; habitat: "grass" | "long-grass" | "cave" | "surf" }
   | { kind: "hidden-grotto"; mode: "regeneration"; ratePercent: number }
@@ -220,13 +232,17 @@ export type EncounterCondition =
   | { kind: "time"; periods: ("morning" | "day" | "night")[] }
   | { kind: "season"; seasons: ("spring" | "summer" | "autumn" | "winter")[] }
   | { kind: "weekday"; day: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday" }
-  | { kind: "swarm" }
+  | { kind: "swarm"; notice?: "sandgem-sister" }
   | { kind: "funfest"; mission: "mushrooms" }
   | { kind: "daily"; system: "great-marsh" | "trophy-garden" | "mirage-spot" }
   | { kind: "radio"; sound: "hoenn" | "sinnoh" }
   | { kind: "headbutt-tree"; category: "common" | "rare" | "secret" }
   | { kind: "safari-blocks"; blocks: { type: "plains" | "forest" | "peak" | "water"; points: number }[] }
-  | { kind: "feebas-tiles"; tileCount: number; replacementPercent: number };
+  | { kind: "feebas-tiles"; tileCount: number; replacementPercent: number }
+  | { kind: "weather"; weathers: WeatherId[] };
+
+export type WeatherId = "normal" | "overcast" | "raining" | "thunderstorm" | "snowing" | "snowstorm"
+  | "harsh-sunlight" | "sandstorm" | "heavy-fog";
 
 export interface PokemonSource {
   id: Id;
@@ -258,7 +274,15 @@ export type EvolutionCondition =
   | { kind: "affection"; minimum: 50 }
   | { kind: "weather"; weather: "rain" }
   | { kind: "device-orientation"; orientation: "upside-down" }
-  | { kind: "known-move"; moveId: Id; moveName: string; learning: MoveLearning[] };
+  | { kind: "known-move"; moveId: Id; moveName: string; learning: MoveLearning[] }
+  | { kind: "critical-hits"; count: number }
+  | { kind: "damage-taken"; minimum: number; locationId: Id }
+  | { kind: "spin"; itemId: Id }
+  | { kind: "nature"; group: "amped" | "low-key" }
+  | { kind: "tower-scroll"; locationId: Id }
+  | { kind: "recoil-damage"; minimum: number }
+  | { kind: "move-style"; moveId: Id; moveName: string; style: "agile" | "strong"; count: number }
+  | { kind: "full-moon" };
 
 export type MoveLearning =
   | { kind: "level-up"; level: Level }
@@ -330,6 +354,8 @@ export interface AvailabilityQuery {
   gameId: Id;
   milestoneId: Id;
   respectLevelLimit: boolean;
+  /** False when the player does not own the game's expansions. Omitted counts as owned. */
+  ownsExpansions?: boolean;
 }
 
 export type QueryError =

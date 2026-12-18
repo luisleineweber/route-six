@@ -17,13 +17,31 @@
             "type": "object", "additionalProperties": false, "required": ["id", "name"],
             "properties": {
               "id": { "$ref": "common.schema.json#/$defs/id" },
-              "name": { "$ref": "common.schema.json#/$defs/text" }
+              "name": { "$ref": "common.schema.json#/$defs/text" },
+              "sharedWithEarlier": { "const": true }
             }
           }
         },
         "firstMilestoneId": { "oneOf": [{"type":"null"}, {"$ref":"common.schema.json#/$defs/id"}] },
         "planner": { "oneOf": [{"type":"null"}, {"$ref":"#/$defs/planner"}] },
         "breeding": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["hatchLevel"], "properties": {"hatchLevel": {"$ref": "common.schema.json#/$defs/level"}}}]},
+        "expansions": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "name"],
+            "properties": { "id": { "$ref": "common.schema.json#/$defs/id" }, "name": { "$ref": "common.schema.json#/$defs/text" } }
+          }
+        },
+        "catchLevelCeilings": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["milestoneId", "level"],
+            "properties": {
+              "milestoneId": { "oneOf": [{ "type": "null" }, { "$ref": "common.schema.json#/$defs/id" }] },
+              "level": { "$ref": "common.schema.json#/$defs/level" }
+            }
+          }
+        },
         "review": { "$ref": "common.schema.json#/$defs/review" }
       }
     },
@@ -106,6 +124,7 @@
         "previousIds": { "$ref": "common.schema.json#/$defs/ids" },
         "locationId": { "oneOf": [{ "type": "null" }, { "$ref": "common.schema.json#/$defs/id" }] },
         "nextBossId": { "oneOf": [{ "type": "null" }, { "$ref": "common.schema.json#/$defs/id" }] },
+        "expansionId": { "$ref": "common.schema.json#/$defs/id" },
         "review": { "$ref": "common.schema.json#/$defs/review" }
       }
     },

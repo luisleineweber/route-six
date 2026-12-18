@@ -6,7 +6,8 @@ import { emptyWitness, mergeWitness, requirementWitnesses, type AccessContext, t
 export function conditionRequirement(condition: EvolutionCondition, game: GameData, parentSpeciesId: string): Requirement | null {
   switch (condition.kind) {
     case 'location': return { kind: 'location', id: condition.locationId };
-    case 'held-item': return { kind: 'item', id: condition.itemId, quantity: 1, consumed: true };
+    case 'held-item': case 'spin': return { kind: 'item', id: condition.itemId, quantity: 1, consumed: true };
+    case 'damage-taken': case 'tower-scroll': return { kind: 'location', id: condition.locationId };
     case 'party-pokemon': return { kind: 'pokemon', id: condition.pokemonId, quantity: 1, consumed: false };
     case 'party-type': return { kind: 'any', requirements: pokemonSelections(game)
       .filter(profile => profile.pokemonId !== parentSpeciesId && profile.types.includes(condition.typeId))

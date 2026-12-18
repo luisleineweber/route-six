@@ -15,7 +15,7 @@ import type { PlannerState } from '../src/features/planner/state';
 type LoadResult = Result<GameData, GameLoadError>;
 const letsGo = dataset.games.find(game => game.game.id === 'lets-go-pikachu')!;
 const letsGoPlan: Plan = { page: 'team', state: { gameId: 'lets-go-pikachu', milestoneId: letsGo.game.planner!.defaultMilestoneId,
-  respectLevelLimit: true, target: 'current-progress', team: ['pikachu-partner', null, null, null, null, null] } };
+  respectLevelLimit: true, ownsExpansions: true, target: 'current-progress', team: ['pikachu-partner', null, null, null, null, null] } };
 const torchicPlan: Plan = { page: 'team', state: { ...initialState, team: ['torchic', null, null, null, null, null] } };
 const edited: PlannerState = { ...initialState, team: ['mudkip', null, null, null, null, null] };
 

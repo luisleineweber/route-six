@@ -23,6 +23,10 @@ export function evolutionFamily(game: GameData, pokemonId: string) {
   return { roots, evolutions };
 }
 
+function locationName(game: GameData, id: string): string {
+  return game.locations.find(location => location.id === id)!.name;
+}
+
 function conditionLabel(game: GameData, condition: EvolutionCondition): string {
   switch (condition.kind) {
     case 'friendship': return `Friendship ${condition.minimum}+`;
@@ -37,8 +41,16 @@ function conditionLabel(game: GameData, condition: EvolutionCondition): string {
     case 'party-type': return `Another ${condition.typeId}-type Pokémon in the party`;
     case 'affection': return game.game.generation === 7 ? 'At least two hearts in Pokémon Refresh' : 'At least two hearts in Pokémon-Amie';
     case 'weather': return 'Natural rain';
-    case 'device-orientation': return 'Nintendo 3DS upside-down';
+    case 'device-orientation': return `Nintendo ${game.game.generation >= 8 ? 'Switch' : '3DS'} upside-down`;
     case 'known-move': return `Know ${condition.moveName}`;
+    case 'critical-hits': return `${condition.count} critical hits in one battle`;
+    case 'damage-taken': return `Take ${condition.minimum}+ damage, then visit ${locationName(game, condition.locationId)}`;
+    case 'spin': return `Hold ${game.items.find(item => item.id === condition.itemId)!.name} and spin`;
+    case 'nature': return condition.group === 'amped' ? 'Amped nature' : 'Low Key nature';
+    case 'tower-scroll': return `Scroll at ${locationName(game, condition.locationId)}`;
+    case 'recoil-damage': return `Take ${condition.minimum}+ recoil damage`;
+    case 'move-style': return `${condition.moveName} in ${condition.style === 'agile' ? 'Agile' : 'Strong'} Style ×${condition.count}`;
+    case 'full-moon': return 'Full moon';
   }
 }
 
@@ -48,7 +60,10 @@ export function evolutionConditionText(game: GameData, condition: EvolutionCondi
     case 'held-item': return `${conditionLabel(game, condition)}, then gain a level. The evolution uses the item.`;
     case 'party-pokemon': return `Keep ${conditionLabel(game, condition)}, then gain a level.`;
     case 'known-move': return `${conditionLabel(game, condition)}, then gain a level.`;
-    default: return conditionText(condition, game.game.generation);
+    case 'damage-taken': return `Take at least ${condition.minimum} damage without fainting, then walk under the rock arch at ${locationName(game, condition.locationId)}.`;
+    case 'spin': return `Hold ${game.items.find(item => item.id === condition.itemId)!.name}, then spin the player around.`;
+    case 'tower-scroll': return `Read the scroll at the top of ${locationName(game, condition.locationId)}.`;
+    default: return conditionText(condition, game.game);
   }
 }
 

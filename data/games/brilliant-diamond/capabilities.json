@@ -1,0 +1,704 @@
+[
+  {
+    "id": "cut",
+    "name": "Cut",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "eterna-gym"
+        },
+        {
+          "kind": "item",
+          "id": "tm93",
+          "quantity": 1,
+          "consumed": false
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "fly",
+    "name": "Fly",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "veilstone-gym"
+        },
+        {
+          "kind": "item",
+          "id": "tm94",
+          "quantity": 1,
+          "consumed": false
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "surf",
+    "name": "Surf",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "hearthome-gym"
+        },
+        {
+          "kind": "item",
+          "id": "tm95",
+          "quantity": 1,
+          "consumed": false
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "strength",
+    "name": "Strength",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "canalave-gym"
+        },
+        {
+          "kind": "item",
+          "id": "tm96",
+          "quantity": 1,
+          "consumed": false
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "defog",
+    "name": "Defog",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "pastoria-gym"
+        },
+        {
+          "kind": "item",
+          "id": "tm97",
+          "quantity": 1,
+          "consumed": false
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rock-smash",
+    "name": "Rock Smash",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "oreburgh-gym"
+        },
+        {
+          "kind": "item",
+          "id": "tm98",
+          "quantity": 1,
+          "consumed": false
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "waterfall",
+    "name": "Waterfall",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "sunyshore-gym"
+        },
+        {
+          "kind": "item",
+          "id": "tm99",
+          "quantity": 1,
+          "consumed": false
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rock-climb",
+    "name": "Rock Climb",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "snowpoint-gym"
+        },
+        {
+          "kind": "item",
+          "id": "tm100",
+          "quantity": 1,
+          "consumed": false
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "old-rod",
+    "name": "Old Rod",
+    "requirements": {
+      "kind": "milestone",
+      "id": "jubilife"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "good-rod",
+    "name": "Good Rod",
+    "requirements": {
+      "kind": "milestone",
+      "id": "hearthome-contest"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "day-care",
+    "name": "Day Care",
+    "requirements": {
+      "kind": "milestone",
+      "id": "solaceon"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "grand-underground",
+    "name": "Explore the Grand Underground with the Explorer Kit",
+    "requirements": {
+      "kind": "milestone",
+      "id": "eterna-city"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "bicycle",
+    "name": "Bicycle",
+    "requirements": {
+      "kind": "milestone",
+      "id": "eterna-galactic-clear"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "honey-tree",
+    "name": "Honey Tree",
+    "requirements": {
+      "kind": "milestone",
+      "id": "windworks-key"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "national-dex",
+    "name": "National Pokedex",
+    "requirements": {
+      "kind": "any",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "national-dex-before-hall"
+        },
+        {
+          "kind": "milestone",
+          "id": "national-dex"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "super-rod",
+    "name": "Super Rod",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "fight-area"
+        },
+        {
+          "kind": "capability",
+          "id": "national-dex"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "pastoria-access",
+    "name": "Visit Pastoria City",
+    "requirements": {
+      "kind": "any",
+      "requirements": [
+        {
+          "kind": "milestone",
+          "id": "early-pastoria"
+        },
+        {
+          "kind": "milestone",
+          "id": "pastoria"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "poke-radar",
+    "name": "Use the Poke Radar",
+    "requirements": {
+      "kind": "capability",
+      "id": "national-dex"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swarm",
+    "name": "Ask the sister in Sandgem for the daily swarm",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "national-dex"
+        },
+        {
+          "kind": "milestone",
+          "id": "hall-of-fame"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "great-marsh-daily",
+    "name": "Enter the Great Marsh Safari Game",
+    "requirements": {
+      "kind": "capability",
+      "id": "pastoria-access"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "trophy-garden-daily",
+    "name": "Speak to Mr. Backlot about a daily garden visitor",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "national-dex"
+        },
+        {
+          "kind": "location",
+          "id": "trophy-garden"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "move-reminder",
+    "name": "Visit the Move Reminder",
+    "requirements": {
+      "kind": "location",
+      "id": "pastoria"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "friendship",
+    "name": "Friendship",
+    "requirements": {
+      "kind": "milestone",
+      "id": "starter"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "day",
+    "name": "Day",
+    "requirements": {
+      "kind": "milestone",
+      "id": "starter"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "night",
+    "name": "Night",
+    "requirements": {
+      "kind": "milestone",
+      "id": "starter"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "party-space",
+    "name": "Party Space",
+    "requirements": {
+      "kind": "milestone",
+      "id": "starter"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "personality",
+    "name": "Personality",
+    "requirements": {
+      "kind": "milestone",
+      "id": "starter"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "stat-training",
+    "name": "Stat Training",
+    "requirements": {
+      "kind": "milestone",
+      "id": "starter"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "burmy-plant-battle",
+    "name": "Burmy Plant Battle",
+    "requirements": {
+      "kind": "milestone",
+      "id": "starter"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "burmy-sandy-battle",
+    "name": "Burmy Sandy Battle",
+    "requirements": {
+      "kind": "milestone",
+      "id": "oreburgh-gate"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "burmy-trash-battle",
+    "name": "Burmy Trash Battle",
+    "requirements": {
+      "kind": "milestone",
+      "id": "jubilife"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "see-10-unown-forms",
+    "name": "Catch 10 different Unown forms",
+    "requirements": {
+      "kind": "location",
+      "id": "solaceon-ruins-b1f-main-room"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "see-26-unown-forms",
+    "name": "Catch 26 different Unown forms",
+    "requirements": {
+      "kind": "location",
+      "id": "solaceon-ruins-b1f-main-room"
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "beauty",
+    "name": "Cook and feed eight Pamtre Poffins with at least 25 dryness",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "location",
+          "id": "hearthome"
+        },
+        {
+          "kind": "item",
+          "id": "poffin-case",
+          "quantity": 1,
+          "consumed": false
+        },
+        {
+          "kind": "item",
+          "id": "pamtre-berry",
+          "quantity": 8,
+          "consumed": true
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ramanas-park",
+    "name": "Use a Slate in Ramanas Park",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "location",
+          "id": "ramanas-park"
+        },
+        {
+          "kind": "capability",
+          "id": "national-dex"
+        },
+        {
+          "kind": "capability",
+          "id": "grand-underground"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rotom-appliances",
+    "name": "Use the appliances in Rotom’s Room with the Secret Key from catching Rotom",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "location",
+          "id": "eterna-galactic-building"
+        },
+        {
+          "kind": "pokemon",
+          "id": "rotom",
+          "quantity": 1,
+          "consumed": false
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "hallowed-tower",
+    "name": "Place the Odd Keystone, talk to 32 different named NPCs in the Grand Underground, then visit the Hallowed Tower",
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        {
+          "kind": "location",
+          "id": "route-209"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]
