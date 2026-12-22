@@ -147,7 +147,7 @@ describe('plan link copy', () => {
     localStorage.setItem(planStorageKey, writePlan(savedPlan));
     mount();
     await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Treecko'));
-    await act(async () => { document.querySelector<HTMLButtonElement>('button[aria-label="Copy plan link"]')!.click(); });
+    await act(async () => { document.querySelector<HTMLButtonElement>('.copy-link-button')!.click(); });
     expect(writeText).toHaveBeenCalledExactlyOnceWith(`${location.origin}/#${writePlan(savedPlan)}`);
     expect(document.body.textContent).toContain('Plan link copied.');
   }, 30_000);
@@ -155,7 +155,7 @@ describe('plan link copy', () => {
   it('says so when the browser does not allow copying', async () => {
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: async () => { throw new Error('Denied.'); } } });
     mount();
-    await act(async () => { document.querySelector<HTMLButtonElement>('button[aria-label="Copy plan link"]')!.click(); });
+    await act(async () => { document.querySelector<HTMLButtonElement>('.copy-link-button')!.click(); });
     expect(document.querySelector('[role="alert"]')?.textContent).toContain('Could not copy the link.');
   }, 30_000);
 });

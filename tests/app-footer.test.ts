@@ -37,6 +37,10 @@ it('links the GitHub repository in a new tab with a hidden mark and a label that
   expect(link).toContain('opens in a new tab');
 });
 
+it('links the privacy page', () => {
+  expect(renderFooter()).toContain(`href="${assetUrl('/privacy.html')}"`);
+});
+
 it('credits asset sources with licence and new-tab notices', () => {
   const credits = renderFooter().match(/<p class="footer-credits">.*?<\/p>/)![0];
   expect(credits).toContain('href="https://github.com/PokeAPI/sprites"');

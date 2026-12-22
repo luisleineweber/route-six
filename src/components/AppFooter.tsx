@@ -24,6 +24,7 @@ export function AppFooter() {
           {' '}(<a href={assetUrl('/types/LICENSE.txt')} target="_blank" rel="noopener noreferrer">MIT licence{newTab}</a>)
         </p>
         <p>Unofficial fan project, not affiliated with Nintendo, Game Freak, or The Pokémon Company.</p>
+        <p><a href={assetUrl('/privacy.html')}>Privacy and contact</a></p>
       </div>
     </div>
   </footer>;

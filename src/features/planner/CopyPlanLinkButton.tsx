@@ -27,7 +27,7 @@ export function CopyPlanLinkButton({ state, page }: { state: PlannerState; page:
     }
   }
   return <div className="team-export">
-    <button type="button" className={`secondary-button export-button copy-link-button${copied ? ' export-saved' : ''}`} aria-label="Copy plan link" onClick={copy}>
+    <button type="button" className={`secondary-button export-button copy-link-button${copied ? ' export-saved' : ''}`} onClick={copy}>
       <span className="export-icons" aria-hidden="true"><Link size={18} className="export-icon" /><Check size={18} className="export-done-icon" /></span>
       <span className="export-label">Copy link</span>
     </button>
