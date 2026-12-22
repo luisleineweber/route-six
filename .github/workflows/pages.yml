@@ -26,6 +26,11 @@ jobs:
       - run: npm ci
       - run: npm audit --omit=dev
       - run: npm test
+      - uses: actions/cache@v4
+        with:
+          path: public/availability/*.json
+          key: checkpoints-${{ hashFiles('src/domain/**/*.ts', 'src/data/**/*.ts', 'scripts/*availability.ts', 'data/**/*.json') }}
+          restore-keys: checkpoints-
       - run: npm run build
       - run: npm run release:check
       - uses: actions/configure-pages@v5

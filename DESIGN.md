@@ -56,18 +56,18 @@ numbers for counts and Dex numbers. Inputs use 16 pixels on narrow screens.
   the game colour and it lifts a little; it does not lift under reduced motion.
   On phones it shows only the GitHub logo, next to the Route Six name. The
   footer does not link the site to itself.
-- The header has two rows. Put the name and mark on the leading side and the
-  selected game's official logo on the other side (`public/games/`). Give the
-  game control a darker surface and a Change game hint. Put both planner
-  controls below in one shared selection area, with equal widths and a short
-  description of each view. On phones, put the game below the name and show
-  only the planner names, without icons or descriptions. Group the game menu
-  by generation. Mark games without reviewed local data as planned.
-- The theme button is one square, icon-only toggle at the end of the planner
-  row, in the same darker surface as the game control. It shows the theme a
-  press selects: a moon in the light theme, a sun in the dark theme. Its name
-  and state stay available to assistive technology. On phones it sits next to
-  the name and mark.
+- The header is one compact row on wide screens: name and mark, planner
+  controls, game control, theme button. Below 60rem, the planner controls move
+  to a second row with equal widths. Show the description of each view only as
+  a tooltip. Show the selected game's official logo (`public/games/`) on a
+  darker surface with a Change game hint. On phones, the game control shows
+  only the logo, its name stays available to assistive technology, and the
+  planner controls have no icons. Group the game menu by generation. Mark games
+  without reviewed local data as planned.
+- The theme button is one square, icon-only toggle at the end of the first
+  header row, in the same darker surface as the game control. It shows the
+  theme a press selects: a moon in the light theme, a sun in the dark theme.
+  Its name and state stay available to assistive technology.
 - Each of Emerald's 17 types has a round logo (`public/types/`, MIT licence).
   Slots and catalogue cards show the logo alone. The name stays available as a
   tooltip and to assistive technology. The details dialog and the type
@@ -76,16 +76,30 @@ numbers for counts and Dex numbers. Inputs use 16 pixels on narrow screens.
 
 ## Layout
 
+Keep the catalogue in the first view. At 1366 by 844 pixels, both planners show
+catalogue cards without scrolling. At 390 by 844 pixels, they show at least two
+full rows of three cards. This applies to an empty team.
+
+Put the Filters button next to the search field. Its controls open below the
+search and type controls, and the button shows how many are active. On phones,
+the Add button on a card shows a small circle but keeps its full touch area.
+
+Show the saved teams and the copy form above the settings. On phones, one button
+shows the name of the current team and opens them. A shared link shows a tinted
+preview note with Save as my team. The note stays visible at every width.
+
 The Team Planner shows team slots, type analysis, and a simple catalogue.
 Keep progress settings, access status, sources, and level limits in the
 Progress Planner. Start the Progress Planner at Victory Road with the Current
 progress target. Keep the team and progress settings when the view changes.
 The browser keeps the plan between visits. Put Copy link before the PNG export
-in the page heading; on phones it shows only its icon. When a saved plan or a
+in the page heading; on phones it shows only its icon. Hide the PNG export while
+the team is empty. In the Team Planner, also hide Copy link then. When a saved plan or a
 plan link cannot open, show one short notice above the planner.
 
 Show Progress Planner settings in a top bar below the page heading and before
-the team slots and catalogue. Wrap controls into rows on narrow screens. Both modes use the full
+the team slots and catalogue. On phones, one button shows the current settings
+in short and opens the controls below it. Both modes use the full
 content width. Use only the eight Gym checkpoints, then Victory Road, in one
 flat list for every game. If a game has no Victory Road milestone, show only
 its eight Gyms. Start at Victory Road when it exists; otherwise start at Gym 8.
@@ -94,8 +108,9 @@ custom progress dropdown with type icons, a clear Gym number, and a second line
 for the leader and type. Mark the selected row with a check. One selected point
 sets current or goal progress.
 
-Show six slots in one row on wide screens, three per row on medium screens,
-and two compact cards per row on phones. Keep empty slots visible and mark each
+Show six slots in one row on wide screens and three per row on medium screens.
+Each slot is a compact card: sprite on the left, name and types on the right,
+and the access status below. Keep empty slots visible and mark each
 slot with its number. A tile has one main control that opens the details.
 Filled slots have one Remove control. Empty slots have one Add control.
 Give each filled slot and the details dialog header a soft sprite area in the
@@ -103,16 +118,26 @@ Pokémon's type colours. Blend two colours for two types. Show Remove on hover
 and keyboard focus, and keep it visible on touch screens. Empty slots keep the
 height of a filled Team Planner slot. In slot status lines, Available now uses
 muted text with a green icon; later and blocked states keep their colour.
+Give each slot that a team warning affects an amber surface and ring. Slots in a
+shared conflict also show Team conflict with a warning icon. Available later is a
+normal state and gets no ring.
+
+On phones, show the six slots as circles in one sticky row with a button that
+opens the full editor below them. A filled circle opens the editor at its slot. An
+empty circle starts the choice for that slot. Affected circles show the amber ring
+and a small icon. The editor lists one slot per row with Remove, types, and access
+status, then the team warnings. Escape, a tap outside, or a slot choice closes it.
+Dialogs that open from the editor keep it open.
 
 When the full team row scrolls above the viewport, show a full-width team bar
-at the top. Center six small 4:3 cards in one row. Keep the row narrower than
-the page on wide screens. Use two rows of three on
-narrow screens. Split the upper area 60/40: sprite on the left, type logos on
+at the top, except on phones, where the sticky circles stay. Center six small 4:3
+cards in one row. Keep the row narrower than the page on wide screens. Split the upper area 60/40: sprite on the left, type logos on
 the right. Show the name below. Keep empty cards with a question mark and Add
 control. Show Remove on hover and keyboard focus, and keep it visible on touch
-screens. On phones the bar has no Remove control; players remove members in the
-team slots. Keep search and keyboard focus below the bar.
+screens. Keep search and keyboard focus below the bar.
 
+Keep the type analysis closed at first. Its one-row summary shows the icons of
+shared weaknesses and the coverage count. Do not show it for an empty team.
 Combine weaknesses, resistances, and immunities in one compact defense chart.
 Show six marks per attack type, one per team member. Use distinct symbols and
 colours with a short legend. Print the damage multiplier in each mark (4, 2, ½,
@@ -201,3 +226,15 @@ site address below the credit when `VITE_SITE_URL` is set.
 Keep transitions short and limited to state changes. Respect reduced motion.
 Keep visible focus. Support narrow screens down to 320 pixels without
 horizontal page scrolling.
+
+The Progress Planner shows a Team timeline below the team access status once the
+team has a member. It is one route with a point for each progress checkpoint.
+Gym routes run across wide screens and down narrow screens; longer Alola routes
+use two columns. Show the team size at each point as filled marks and a count.
+Place each member at its earliest proven milestone and name that milestone. If a
+member joins before its evolution, show the joining Pokémon first and the chosen
+Pokémon at its own point with the evolution requirement. Pair Joins late and Detour with an icon. Late means
+that half of the checkpoints or more pass first. A detour is a stop that the
+main route does not require. List members without a compatible route below the
+timeline with a short reason. The panel starts closed on phones, with the
+summary visible. The route line is a data mark, not a divider.

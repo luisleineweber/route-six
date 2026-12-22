@@ -1,9 +1,14 @@
+import { useLayoutEffect } from 'react';
 import { Compass, Users } from 'lucide-react';
 import { GameSelector } from './GameSelector';
 import { RouteSixMark } from './RouteSixMark';
 import { ThemeToggle } from './ThemeToggle';
 
 export type PlannerPage = 'team' | 'progress';
+
+declare global {
+  interface Window { takePlannerPage?: () => PlannerPage | undefined }
+}
 
 const pages = [
   { id: 'team', name: 'Team Planner', description: 'Your six Pokémon and their types', Icon: Users },
@@ -17,6 +22,11 @@ export function AppHeader({ gameId, loadingGameId, onGameChange, page, onPageCha
   page: PlannerPage;
   onPageChange: (page: PlannerPage) => void;
 }) {
+  useLayoutEffect(() => {
+    const pending = window.takePlannerPage?.();
+    if (pending) onPageChange(pending);
+  }, [onPageChange]);
+
   return <header className="app-header">
     <div className="header-inner">
       <p className="brand">
@@ -25,12 +35,12 @@ export function AppHeader({ gameId, loadingGameId, onGameChange, page, onPageCha
       </p>
       <GameSelector gameId={gameId} loadingGameId={loadingGameId} onChange={onGameChange} />
       <nav className="planner-nav" aria-label="Planner pages">
-        {pages.map(({ id, name, description, Icon }) => <button type="button" key={id}
+        {pages.map(({ id, name, description, Icon }) => <button type="button" key={id} data-planner-page={id}
           className={page === id ? 'selected' : ''}
           aria-current={page === id ? 'page' : undefined}
+          title={description}
           onClick={() => onPageChange(id)}>
-          <Icon size={21} aria-hidden="true" />
-          <span className="planner-nav-copy"><span>{name}</span><span>{description}</span></span>
+          <Icon size={18} aria-hidden="true" />{name}
         </button>)}
       </nav>
       <ThemeToggle />

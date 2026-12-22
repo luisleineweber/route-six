@@ -2,7 +2,7 @@ import type { ProofPath } from '../proofs';
 import type { FormChange, Requirement } from '../types';
 import { claimsFor, mergeChoices, unique } from '../proofs';
 import { selectionId, selectionProfile } from '../pokemon-selection';
-import { requirementWitnesses, type AccessContext } from './context';
+import { requirementWitnesses, witnessKey, type AccessContext } from './context';
 
 export function formChangeRequirements(change: FormChange): Requirement {
   return { kind: 'all', requirements: [change.requirements,
@@ -12,7 +12,7 @@ export function formChangeRequirements(change: FormChange): Requirement {
   ] };
 }
 
-export function formChangePaths(ctx: AccessContext, skip: (changeId: string, parent: ProofPath) => boolean = () => false): ProofPath[] {
+export function formChangePaths(ctx: AccessContext): ProofPath[] {
   const paths: ProofPath[] = [];
   for (const change of ctx.game.formChanges ?? []) {
     const from = selectionId(change.pokemonId, change.fromFormId);
@@ -20,12 +20,20 @@ export function formChangePaths(ctx: AccessContext, skip: (changeId: string, par
     const heldSources = new Set(change.heldItemId ? ctx.game.items.find(item => item.id === change.heldItemId)!
       .sources.map(source => `item-source:${source.id}`) : []);
     const requirements = formChangeRequirements(change);
-    for (const parent of ctx.paths.get(from) ?? []) {
-      if (parent.ancestors.includes(to) || parent.formChangeIds?.includes(change.id)) continue;
-      if (skip(change.id, parent)) continue;
-      const genders = parent.genders.filter(gender => selectionProfile(ctx.game, to).genders.includes(gender));
-      if (!genders.length) continue;
-      for (const witness of requirementWitnesses(ctx, requirements)) {
+    const targetGenders = selectionProfile(ctx.game, to).genders;
+    const changes = (parent: ProofPath) => !parent.ancestors.includes(to) && !parent.formChangeIds?.includes(change.id)
+      && parent.genders.some(gender => targetGenders.includes(gender));
+    const parents = ctx.paths.get(from) ?? [];
+    if (!parents.some(changes)) continue;
+    const witnesses = requirementWitnesses(ctx, requirements);
+    const rule = `form:${change.id}`;
+    const key = witnessKey(witnesses);
+    const start = ctx.attempts.done(rule, key, ctx.limit);
+    ctx.attempts.finish(rule, parents.length, key, ctx.limit);
+    for (const parent of parents.slice(start)) {
+      if (!changes(parent)) continue;
+      const genders = parent.genders.filter(gender => targetGenders.includes(gender));
+      for (const witness of witnesses) {
         const itemUses = parent.itemUses.map(use => {
           if (use.heldByOrigin !== parent.outputOrigin) return use;
           const { heldByOrigin: _holder, ...released } = use;

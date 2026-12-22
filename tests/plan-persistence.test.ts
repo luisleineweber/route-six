@@ -5,6 +5,8 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dataset, emerald, initialState } from './local-data';
 import App from '../src/App';
+import { activeTeam, readLibrary, teamsKey } from '../src/features/planner/local-teams';
+const activeText = () => activeTeam(readLibrary()!)?.text ?? null;
 import { planStorageKey, writePlan, type Plan } from '../src/features/planner/saved-plan';
 import { useAvailability } from '../src/features/planner/use-availability';
 
@@ -39,27 +41,33 @@ describe('plan persistence', () => {
     await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Treecko'));
     expect(slotLabel(6)).toBe('Team slot 6: Absol');
     act(() => { document.querySelector<HTMLButtonElement>('button[aria-label="Add Mudkip to team"]')!.click(); });
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ ...savedPlan,
+    expect(activeText()).toBe(writePlan({ ...savedPlan,
       state: { ...savedPlan.state, team: ['treecko', 'mudkip', null, null, null, 'absol'] } }));
   }, 30_000);
 
-  it('opens a plan link before the saved plan and removes the link from the address', async () => {
+  it('previews a link and keeps the original team when saving a copy', async () => {
     localStorage.setItem(planStorageKey, writePlan(savedPlan));
     const linked = writePlan({ ...savedPlan, state: { ...savedPlan.state, team: ['torchic', null, null, null, null, null] } });
     history.replaceState(null, '', `/#${linked}`);
     mount();
     await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Torchic'));
-    // The link leaves the address once its plan is saved.
+    expect(activeText()).toBe(writePlan(savedPlan));
+    expect(location.hash).toBe('#' + linked);
+    expect(localStorage.getItem(teamsKey)).toBeNull();
+    document.querySelector<HTMLInputElement>('.team-library input')!.value = 'Second team';
+    act(() => document.querySelector<HTMLButtonElement>('.save-team-copy')!.click());
+    expect(readLibrary()!.teams.map(team => team.text)).toEqual([linked, writePlan(savedPlan)]);
+    expect(readLibrary()!.teams[0].name).toBe('Second team');
     await vi.waitFor(() => expect(location.hash).toBe(''));
     // A reload without the link keeps the opened plan.
-    await vi.waitFor(() => expect(localStorage.getItem(planStorageKey)).toBe(linked));
+    await vi.waitFor(() => expect(activeText()).toBe(linked));
   }, 30_000);
 
-  it('shows a notice when it discards a saved plan', async () => {
+  it('preserves unreadable legacy data with a notice', async () => {
     localStorage.setItem(planStorageKey, writePlan(savedPlan).replace('v=1', 'v=0'));
     mount();
     await vi.waitFor(() => expect(document.body.textContent).toContain('Your saved plan could not be restored.'));
-    expect(localStorage.getItem(planStorageKey)).toBeNull();
+    expect(localStorage.getItem(planStorageKey)).toContain('v=0');
   }, 30_000);
 
   it('closes details from the start game when the saved plan of another game opens', async () => {
@@ -77,13 +85,13 @@ describe('plan persistence', () => {
     act(() => { document.querySelector<HTMLButtonElement>('button[aria-label="Add Mudkip to team"]')!.click(); });
     await vi.waitFor(() => expect(document.body.textContent).toContain('The planner kept your changes.'));
     expect(slotLabel(1)).toBe('Team slot 1: Mudkip');
-    await vi.waitFor(() => expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ page: 'team',
+    await vi.waitFor(() => expect(activeText()).toBe(writePlan({ page: 'team',
       state: { ...initialState, team: ['mudkip', null, null, null, null, null] } })));
   }, 30_000);
 
   it('opens a plan link that the player pastes into an open page', async () => {
     mount();
-    await vi.waitFor(() => expect(localStorage.getItem(planStorageKey)).toBeNull());
+    await vi.waitFor(() => expect(activeText()).toBeNull());
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
     history.replaceState(null, '', '/#main');
     window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -92,7 +100,8 @@ describe('plan persistence', () => {
     history.replaceState(null, '', `/#${writePlan(savedPlan)}`);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
     await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Treecko'));
-    await vi.waitFor(() => expect(location.hash).toBe(''));
+    expect(location.hash).toBe('#' + writePlan(savedPlan));
+    expect(activeText()).toBeNull();
   }, 30_000);
 
   it('keeps restoring the saved plan when the skip link changes the hash during start', async () => {
@@ -102,7 +111,7 @@ describe('plan persistence', () => {
     window.dispatchEvent(new HashChangeEvent('hashchange'));
     await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Pikachu (Partner)'));
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan(letsGoPlan));
+    expect(activeText()).toBe(writePlan(letsGoPlan));
   }, 30_000);
 
   it('falls back to the saved plan when an invalid plan link arrives during start', async () => {
@@ -112,13 +121,13 @@ describe('plan persistence', () => {
     window.dispatchEvent(new HashChangeEvent('hashchange'));
     await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Pikachu (Partner)'));
     expect(document.body.textContent).toContain('This plan link is not valid. The planner opened your saved plan.');
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan(letsGoPlan));
+    expect(activeText()).toBe(writePlan(letsGoPlan));
   }, 30_000);
 
   it('saves changes that the player made during start when there is no saved plan', async () => {
     mount();
     act(() => { document.querySelector<HTMLButtonElement>('button[aria-label="Add Mudkip to team"]')!.click(); });
-    await vi.waitFor(() => expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ page: 'team',
+    await vi.waitFor(() => expect(activeText()).toBe(writePlan({ page: 'team',
       state: { ...initialState, team: ['mudkip', null, null, null, null, null] } })));
   }, 30_000);
 
@@ -154,7 +163,9 @@ describe('plan link copy', () => {
 
   it('says so when the browser does not allow copying', async () => {
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: async () => { throw new Error('Denied.'); } } });
+    localStorage.setItem(planStorageKey, writePlan(savedPlan));
     mount();
+    await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Treecko'));
     await act(async () => { document.querySelector<HTMLButtonElement>('button[aria-label="Copy plan link"]')!.click(); });
     expect(document.querySelector('[role="alert"]')?.textContent).toContain('Could not copy the link.');
   }, 30_000);

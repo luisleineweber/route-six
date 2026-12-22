@@ -1,6 +1,14 @@
 .catalogue { container: catalogue / inline-size; scroll-margin-top: 1.5rem; }
 .filters { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
-.filter-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+.filter-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+.options-button { padding-inline: 0.875rem; }
+.options-button[aria-expanded='true'] { background: var(--tile); }
+.options-button.has-filters { color: var(--accent-ink); }
+.options-count { display: grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding-inline: 0.25rem; border-radius: 999px; background: var(--selected-fill); color: var(--on-selected); font-size: 0.8125rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.catalogue-options { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.catalogue-options[hidden] { display: none; }
+.generation-filter { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.generation-filter > select { width: auto; min-height: 2.5rem; }
 .full-team-hint { margin: -0.5rem 0 1rem; color: var(--muted); font-size: 0.875rem; }
 .slot-prompt { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; padding: 0.25rem 0.5rem 0.25rem 1rem; border-radius: var(--radius-control); background: var(--accent-tint); color: var(--accent-ink); font-weight: 600; }
 
@@ -93,6 +101,7 @@
   .filters .catalogue-search { order: 0; }
   /* Same order as on wide screens: search, types, then status. */
   .filters .type-filter-controls { order: 1; }
+  .filters .catalogue-options { order: 1; }
   .filters > .chip-row { order: 2; }
 }
 
@@ -142,6 +151,7 @@
   .catalogue :not(.catalogue-filter-anchor, .catalogue-filter-anchor *) { scroll-margin-top: var(--catalogue-filter-height, 0px); }
   .filters .catalogue-search, .filters .type-filter-controls { min-width: 0; }
   .filters .catalogue-search { grid-column: 1; grid-row: 1; }
+  .filters .catalogue-options { grid-column: 1 / -1; }
   .filters .type-filter-controls { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: flex-end; }
   .filters .type-filter-summary { display: contents; }
   .filters .type-filter-summary .text-button { flex-shrink: 0; }
@@ -159,6 +169,12 @@
 }
 @media (pointer: coarse) {
   .team-catalogue .add-button, .progress-catalogue .add-button { inset-block-start: 0.25rem; inset-inline-end: 0.25rem; }
+}
+/* Small cards keep the full touch area. Only the visible circle shrinks, so it stays off the sprite. */
+@media (max-width: 40rem) and (pointer: coarse) {
+  .catalogue .add-button, .catalogue .add-button:hover:not(:disabled) { inset-block-start: 0; inset-inline-end: 0; width: 2.75rem; height: 2.75rem; padding: 0.3125rem; place-items: start end; background: transparent; box-shadow: none; color: var(--accent-ink); }
+  .catalogue .add-button::before { content: ''; position: absolute; inset-block-start: 0.3125rem; inset-inline-end: 0.3125rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-ring); }
+  .catalogue .add-button > svg { position: relative; width: 1rem; height: 1rem; margin: 0.375rem; }
 }
 @media (max-width: 40rem) {
   .filters { gap: 0.75rem; }
@@ -182,3 +198,6 @@
     .progress-catalogue .access-summary, .progress-catalogue .source-summary { align-self: stretch; justify-content: flex-start; text-align: start; }
   }
 }
+
+.catalogue-more { display: block; margin: 1rem auto; }
+.pokemon-grid > article { content-visibility: auto; contain-intrinsic-block-size: auto 12rem; }

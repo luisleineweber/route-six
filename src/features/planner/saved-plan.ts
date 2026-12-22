@@ -36,7 +36,7 @@ export function writePlan({ state, page }: Plan): string {
 }
 
 /** Checks the format only. `checkPlan` then checks the plan against the game data. */
-function readPlan(text: string): Plan | null {
+export function readPlan(text: string): Plan | null {
   const params = new URLSearchParams(text);
   const gameId = params.get('game');
   const team = params.get('team')?.split(',').map(id => id || null);
@@ -51,7 +51,7 @@ function readPlan(text: string): Plan | null {
     ownsExpansions: expansions === null, target } };
 }
 
-function checkPlan(plan: Plan, game: GameData): boolean {
+export function checkPlan(plan: Plan, game: GameData): boolean {
   const selections = new Set(pokemonSelections(game).map(selection => selectionId(selection.pokemonId, selection.formId)));
   const milestones = progressCheckpoints(game, plan.state.ownsExpansions).map(milestone => milestone.id);
   return plan.state.team.every(id => id === null || selections.has(id))

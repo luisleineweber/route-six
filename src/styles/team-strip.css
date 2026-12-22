@@ -1,0 +1,48 @@
+/* Phones: six circles stay at the top of the page. The full editor opens below them. */
+.team-strip { display: none; }
+.phone-disclosure-button { display: none; }
+@media (max-width: 40rem) {
+  :root { --team-strip-height: 4rem; }
+  html { scroll-padding-top: calc(var(--team-strip-height) + 0.5rem); }
+  .team-section { position: sticky; inset-block-start: 0; z-index: 12; margin-inline: -1.25rem; padding-inline: 1.25rem; background: var(--bg); container-type: scroll-state; }
+  /* The strip casts a shadow only while it covers the page content. */
+  @container scroll-state(stuck: top) { .team-strip::after { content: ''; position: absolute; inset: 0; z-index: -1; box-shadow: var(--shadow-sticky); pointer-events: none; } }
+  .team-strip { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; height: var(--team-strip-height); }
+  .team-strip-slots { display: flex; flex: 1; justify-content: space-between; gap: 0.25rem; min-width: 0; padding: 0; list-style: none; }
+  .team-strip-slots > li { flex: 0 1 2.875rem; min-width: 0; }
+  .strip-slot { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-ring); color: var(--accent-ink); }
+  .strip-slot.filled { background: linear-gradient(135deg, var(--well-a), var(--well-b)); }
+  .strip-slot .pokemon-sprite { width: 100%; }
+  .strip-slot.active-slot { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-line); }
+  .strip-slot:is(.issue-conflict, .issue-unavailable) { box-shadow: 0 0 0 2px var(--issue-line); }
+  .strip-issue { position: absolute; inset-block-end: -0.1875rem; inset-inline-end: -0.1875rem; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--warning-bg); color: var(--warning-ink); box-shadow: 0 0 0 1.5px var(--issue-line); }
+  .issue-later > .strip-issue { background: var(--surface); color: var(--later); box-shadow: var(--shadow-ring); }
+  .strip-toggle { display: grid; place-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; margin-inline-end: -0.625rem; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--ink); }
+  .strip-toggle > svg { transition: rotate 150ms ease-out; }
+  .strip-toggle[aria-expanded='true'] > svg { rotate: 180deg; }
+
+  .team-editor { display: none; }
+  .editor-open > .team-editor { position: absolute; inset-block-start: 100%; inset-inline: 0; display: block; max-height: var(--team-panel-height, 70dvh); overflow-y: auto; overscroll-behavior: contain; padding: 0.25rem 1.25rem 1.25rem; border-radius: 0 0 var(--radius-tile) var(--radius-tile); background: var(--bg); box-shadow: var(--shadow-popover); clip-path: inset(0 0 -4rem); }
+  .team-slots { grid-template-columns: minmax(0, 1fr); gap: 0.375rem; }
+  .team-slot, .with-status .team-slot { grid-template-columns: 3.25rem minmax(0, 1fr) auto 2.5rem; grid-template-areas: 'well name types .' 'well status types .'; grid-template-rows: auto auto; align-content: center; gap: 0 0.625rem; min-height: 4rem; }
+  .team-slot:not(:has(.slot-status)) { grid-template-areas: 'well name types .'; grid-template-rows: auto; }
+  .team-slot .sprite-well { height: 3.25rem; }
+  .team-slot .pokemon-sprite { width: 3.25rem; }
+  .team-slot.filled h3 { align-self: center; padding: 0; }
+  .team-slot .type-list { align-self: center; }
+  .slot-status { min-height: 0; padding: 0; }
+  .remove-button.icon-button { inset-block-start: calc(50% - 1.375rem); }
+
+  /* The strip shows a full team, and the swap dialog explains the next step. Assistive technology keeps the hint. */
+  .full-team-hint { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .phone-disclosure-button { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 2.75rem; padding: 0.25rem 0.875rem; border: 0; border-radius: var(--radius-control); background: var(--surface); box-shadow: var(--shadow-ring); color: var(--ink); font-size: 0.875rem; font-weight: 600; text-align: start; }
+  .phone-disclosure-summary { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .phone-disclosure-button > svg { flex-shrink: 0; color: var(--muted); transition: rotate 150ms ease-out; }
+  .phone-disclosure-button[aria-expanded='true'] > svg { rotate: 180deg; }
+  .phone-disclosure:not(.open) > .phone-disclosure-content { display: none; }
+  .phone-disclosure-content { margin-block-start: 0.5rem; }
+}
+@media (forced-colors: active) {
+  .team-slot:is(.issue-conflict, .issue-unavailable), .strip-slot { border: 1px solid ButtonText; }
+}

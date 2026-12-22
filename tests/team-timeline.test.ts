@@ -1,0 +1,140 @@
+// @vitest-environment happy-dom
+import axe from 'axe-core';
+import { act, createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { getAvailability } from '../src/domain/availability';
+import type { AvailabilitySnapshot, Dataset, GameData } from '../src/domain/types';
+import { GameContext } from '../src/features/planner/GameContext';
+import { TeamTimeline } from '../src/features/team/TeamTimeline';
+import { buildTeamTimeline, type TeamTimelineModel } from '../src/features/team/team-timeline';
+import { breed, evolution, fixture, milestone, none, review, source } from './fixtures';
+import { dataset, emerald } from './local-data';
+
+function snapshotAt(data: Dataset, game: GameData, milestoneId: string): AvailabilitySnapshot {
+  const result = getAvailability({ ...data, games: [game] }, { gameId: game.game.id, milestoneId, respectLevelLimit: true });
+  if (!result.ok) throw new Error(JSON.stringify(result.error));
+  return result.value;
+}
+
+/** Three checkpoints in order, and a detour that opens at the first one. */
+function route(ids: string[]) {
+  const { data, game } = fixture(ids);
+  game.game.planner!.checkpoints = [['start', 'Gym 1'], ['gate', 'Gym 2'], ['future', 'Gym 3']].map(([milestoneId, title]) =>
+    ({ milestoneId, label: `${title} · Test`, title, detail: 'Test', typeId: null }));
+  game.milestones.push({ id: 'detour', name: 'Hidden Garden', kind: 'area', phase: 'main-story', displayOrder: 1,
+    previousIds: ['start'], locationId: null, nextBossId: 'first', review });
+  return { game, at: (milestoneId: string) => snapshotAt(data, game, milestoneId) };
+}
+
+const events = (model: TeamTimelineModel) => model.steps.flatMap(step => step.events.map(event =>
+  `${step.title}: ${event.kind} ${event.shownId} at ${event.milestone.id}${event.optional ? ' (detour)' : ''}${event.late ? ' (late)' : ''}`));
+const sizes = (model: TeamTimelineModel) => model.steps.map(step => step.teamSize);
+
+describe('team timeline model', () => {
+  it('shows the first stage when it joins and the chosen Pokémon when its level fits', () => {
+    const { game, at } = route(['treecko', 'grovyle', 'sceptile']);
+    source(game, 'gift', 'treecko'); evolution(game, 'treecko', 'grovyle', 16); evolution(game, 'grovyle', 'sceptile', 36);
+    const expected = ['Gym 1: joins treecko at start', 'Gym 3: becomes sceptile at future'];
+    for (const point of ['start', 'gate', 'future']) {
+      const model = buildTeamTimeline(game, at(point), [null, 'sceptile', null, null, null, null]);
+      expect(events(model)).toEqual(expected);
+      expect(sizes(model)).toEqual([1, 1, 1]);
+      expect(model.steps.filter(step => step.selected)).toHaveLength(1);
+    }
+  });
+
+  it('uses the earliest of several routes and marks late members', () => {
+    const { game, at } = route(['pikachu', 'treecko']);
+    source(game, 'late-catch', 'pikachu', 5, milestone('future')); source(game, 'early-catch', 'pikachu', 5, milestone('gate'));
+    source(game, 'only-catch', 'treecko', 5, milestone('future'));
+    const model = buildTeamTimeline(game, at('future'), ['pikachu', 'treecko']);
+    expect(events(model)).toEqual(['Gym 2: joins pikachu at gate', 'Gym 3: joins treecko at future (late)']);
+    expect(sizes(model)).toEqual([0, 1, 2]);
+  });
+
+  it('changes the route of an earlier slot when another slot can then join sooner', () => {
+    const { game, at } = route(['treecko', 'swablu']);
+    // Only a female starter can have an egg here, but the male one comes first.
+    source(game, 'starter', 'treecko', 5, none, { maxUses: 1, genders: ['male', 'female'] });
+    source(game, 'partner', 'swablu', 5, milestone('gate'), { genders: ['male'] });
+    source(game, 'late-catch', 'treecko', 5, milestone('end'));
+    breed(game, 'treecko-egg', ['treecko'], 'treecko');
+    expect(events(buildTeamTimeline(game, at('future'), ['treecko', 'treecko']))).toEqual([
+      'Gym 1: joins treecko at start', 'Gym 2: joins treecko at gate']);
+  });
+
+  it('keeps a detour behind the later story progress that its catch needs', () => {
+    const { game, at } = route(['pikachu', 'treecko']);
+    source(game, 'garden', 'treecko', 5, milestone('detour'));
+    source(game, 'garden-rod', 'pikachu', 5, { kind: 'all', requirements: [milestone('detour'), { kind: 'capability', id: 'old-rod' }] });
+    expect(events(buildTeamTimeline(game, at('future'), ['treecko', 'pikachu']))).toEqual([
+      'Gym 1: joins treecko at detour (detour)', 'Gym 2: joins pikachu at detour (detour)']);
+  });
+
+  it('adds a step after the last checkpoint only for members that need it', () => {
+    const { game, at } = route(['pikachu', 'treecko']);
+    source(game, 'now', 'treecko'); source(game, 'post', 'pikachu', 5, milestone('end'));
+    expect(buildTeamTimeline(game, at('gate'), ['treecko']).steps).toHaveLength(3);
+    const model = buildTeamTimeline(game, at('gate'), ['treecko', 'pikachu']);
+    expect(events(model).at(-1)).toBe('After Gym 3: joins pikachu at end (late)');
+    expect(sizes(model)).toEqual([1, 1, 1, 2]);
+  });
+
+  it('does not count members that share an exclusive choice or have no route', () => {
+    const { game, at } = route(['treecko', 'torchic', 'pikachu']);
+    game.choices.push({ id: 'starter', name: 'Starter', options: ['treecko', 'torchic'], maximumSelections: 1, review });
+    for (const id of ['treecko', 'torchic']) source(game, id, id, 5, none, { maxUses: 1, choice: { groupId: 'starter', optionId: id } });
+    const model = buildTeamTimeline(game, at('future'), ['treecko', 'torchic', 'pikachu']);
+    expect(sizes(model)).toEqual([1, 1, 1]);
+    expect(model.missing.map(({ slot, memberId, reason }) => [slot, memberId, reason])).toEqual([
+      [1, 'torchic', 'Conflicting team choices'], [2, 'pikachu', 'Requirement not met']]);
+  });
+
+  it('places real Emerald members at their reviewed milestones', () => {
+    const model = buildTeamTimeline(emerald, snapshotAt(dataset, emerald, 'victory-road'), ['swampert', 'gardevoir', 'rayquaza', null, null, null]);
+    expect(events(model)[0]).toBe('Gym 1: joins mudkip at starter');
+    expect(events(model)).toContain('Gym 1: joins ralts at pokedex');
+    // Rayquaza is above the level limit until the League is complete.
+    expect(events(model).at(-1)).toBe('After Victory Road: joins rayquaza at wallace-defeated (late)');
+    expect(sizes(model)).toEqual([2, 2, 2, 2, 2, 2, 2, 2, 2, 3]);
+  }, 60_000);
+});
+
+describe('team timeline panel', () => {
+  let root: Root | undefined;
+  afterEach(() => { act(() => root?.unmount()); root = undefined; document.body.replaceChildren(); vi.restoreAllMocks(); });
+  function show(game: GameData, snapshot: AvailabilitySnapshot | null, team: (string | null)[], onDetails = () => {}) {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const container = document.createElement('main');
+    document.body.append(container);
+    root = createRoot(container);
+    act(() => root!.render(createElement(GameContext, { value: game }, createElement(TeamTimeline, { snapshot, team, onDetails }))));
+    return container;
+  }
+
+  it('gives each point its size, names the limits, and opens the chosen member', async () => {
+    const { game, at } = route(['treecko', 'grovyle', 'pikachu']);
+    game.milestones.find(point => point.id === 'detour')!.nextBossId = 'second';
+    source(game, 'garden', 'treecko', 5, milestone('detour')); evolution(game, 'treecko', 'grovyle', 16);
+    const onDetails = vi.fn();
+    const panel = show(game, at('gate'), ['grovyle', 'pikachu'], onDetails);
+    expect(panel.querySelector('summary')!.textContent).toContain('1 of 2 join, the last by Gym 1');
+    const steps = [...panel.querySelectorAll('.timeline-step')];
+    expect(steps.map(step => step.querySelector('.timeline-size .sr-only')!.textContent)).toEqual(['Team size: 1 of 2', 'Team size: 1 of 2', 'Team size: 1 of 2']);
+    expect(steps.map(step => step.getAttribute('aria-current'))).toEqual([null, 'step', null]);
+    const join = steps[0].querySelector('button')!;
+    expect(join.textContent).toBe('GrovyleHidden GardenDetour');
+    act(() => join.click());
+    expect(onDetails).toHaveBeenCalledWith('grovyle');
+    expect(panel.querySelector('.timeline-missing')!.textContent).toContain('PikachuRequirement not met');
+    const result = await axe.run(panel, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } });
+    expect(result.violations.map(violation => violation.id)).toEqual([]);
+  });
+
+  it('shows nothing without a team and a status while access loads', () => {
+    const { game } = route(['treecko']);
+    expect(show(game, null, [null, null]).innerHTML).toBe('');
+    expect(show(game, null, ['treecko']).querySelector('[role="status"]')!.textContent).toContain('Building the team timeline');
+  });
+});

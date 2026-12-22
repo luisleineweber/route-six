@@ -2,6 +2,9 @@ import type { GameData, Milestone, PokemonProfile, PokemonSource, Requirement } 
 import type { ProofPath } from '../proofs';
 import { mergeChoices, unique } from '../proofs';
 import { itemSourceWitnesses, usefulItemWitnesses } from './item-sources';
+import { usefulKey } from './path-info';
+import type { Attempts } from './attempts';
+import type { PartnerPool } from './breeding';
 
 export interface Witness {
   choices: ProofPath['choices'];
@@ -43,17 +46,11 @@ export interface AccessContext {
   paths: Map<string, ProofPath[]>;
   resourceLimits: Record<string, number | null>;
   requirementCache?: Map<string, Witness[]>;
-  partnerCache?: Map<string, ProofPath[]>;
+  partnerCache?: PartnerPool;
+  /** The pool of the previous round. It stays valid when that round found no new proof. */
+  previousPartners?: PartnerPool;
+  attempts: Attempts;
   breedingProfiles?: Map<string, PokemonProfile>;
-  /** Parent pairs a breeding source with static requirements has already expanded. */
-  breedingPairs?: Set<string>;
-  eggGroupKeys?: Map<string, string>;
-  /** Path count when the partner cache was built. Proof lists only grow. */
-  partnerVersion?: number;
-  /** Compatible partner pairs for the current partner snapshot, by Egg Groups and genders. */
-  partnerPairs?: Map<string, import('./breeding').SharedPartners>;
-  /** Input version of each breeding source at its last expansion. */
-  breedingVersions?: Map<string, string>;
 }
 
 /** The catch ceiling of the last reached ceiling milestone. */
@@ -70,7 +67,14 @@ export function followsCatchCeiling(source: PokemonSource): boolean {
   return ['wild', 'overworld', 'static', 'roaming', 'hideaway', 'honey-tree'].includes(source.details.kind);
 }
 
+const limitCache = new WeakMap<GameData, Record<string, number | null>>();
 export function limitsFor(game: GameData): Record<string, number | null> {
+  let limits = limitCache.get(game);
+  if (!limits) { limits = readLimits(game); limitCache.set(game, limits); }
+  return limits;
+}
+
+function readLimits(game: GameData): Record<string, number | null> {
   return Object.fromEntries([
     ...game.sources.map(s => [`source:${s.id}`, s.maxUses]),
     ...game.items.flatMap(item => item.sources.map(s => [`item-source:${s.id}`, s.maxUses])),
@@ -81,8 +85,34 @@ export function limitsFor(game: GameData): Record<string, number | null> {
   ]);
 }
 
+const requirementKeys = new WeakMap<Requirement, string>();
+function requirementKey(req: Requirement): string {
+  let key = requirementKeys.get(req);
+  if (key === undefined) { key = JSON.stringify(req); requirementKeys.set(req, key); }
+  return key;
+}
+
+const accessRequirements = new WeakMap<object, Requirement>();
+/** The place and the record itself must be open. One object per record keeps its cache key. */
+export function accessRequirement(location: { requirements: Requirement }, record: { requirements: Requirement }): Requirement {
+  let requirement = accessRequirements.get(record);
+  if (!requirement) {
+    requirement = { kind: 'all', requirements: [location.requirements, record.requirements] };
+    accessRequirements.set(record, requirement);
+  }
+  return requirement;
+}
+
+const witnessKeys = new WeakMap<Witness[], string>();
+/** Describe the full content of a witness list, so equal lists from different contexts match. */
+export function witnessKey(witnesses: Witness[]): string {
+  let key = witnessKeys.get(witnesses);
+  if (key === undefined) { key = JSON.stringify(witnesses); witnessKeys.set(witnesses, key); }
+  return key;
+}
+
 export function requirementWitnesses(ctx: AccessContext, req: Requirement, seen = new Set<string>()): Witness[] {
-  const key = JSON.stringify([req, [...seen].sort()]);
+  const key = seen.size ? `${requirementKey(req)}|${[...seen].sort().join('|')}` : requirementKey(req);
   const cached = ctx.requirementCache?.get(key);
   if (cached) return cached;
   const value = evaluateRequirement(ctx, req, seen);
@@ -121,7 +151,7 @@ function evaluateRequirement(ctx: AccessContext, req: Requirement, seen: Set<str
   if (!item) throw new Error(`Missing item: ${req.id}`);
   return usefulItemWitnesses(ctx, item.sources.flatMap(source => {
     const location = ctx.game.locations.find(l => l.id === source.locationId)!;
-    const access = requirementWitnesses(ctx, { kind: 'all', requirements: [location.requirements, source.requirements] }, nextSeen);
+    const access = requirementWitnesses(ctx, accessRequirement(location, source), nextSeen);
     const holders = source.details ? itemSourceWitnesses(ctx, source) : [];
     const witnesses = source.details ? access.flatMap(a => holders.map(b => mergeWitness(a, b))) : access;
     return witnesses.map(witness => ({ ...witness,
@@ -137,21 +167,11 @@ function evaluateRequirement(ctx: AccessContext, req: Requirement, seen: Set<str
   }));
 }
 
-// A proof belongs to one context, and its game fixes the resource limits.
-const usefulKeys = new WeakMap<ProofPath, string>();
-
 /** Keep every finite/choice alternative. Equivalent repeatable parents need one lowest-level witness. */
 export function usefulPaths(ctx: AccessContext, paths: ProofPath[]): ProofPath[] {
   const useful = new Map<string, ProofPath>();
   for (const path of paths) {
-    let key = usefulKeys.get(path);
-    if (key === undefined) {
-      key = JSON.stringify([path.pokemonId, path.formId ?? null, path.genders, path.choices, path.knownMoveIds ?? [],
-        path.individuals.filter(i => ctx.resourceLimits[i.origin] !== null),
-        path.itemUses.filter(i => ctx.resourceLimits[i.resourceId] !== null),
-      ]);
-      usefulKeys.set(path, key);
-    }
+    const key = usefulKey(path, ctx.resourceLimits);
     const existing = useful.get(key);
     if (!existing || path.minimumLevel < existing.minimumLevel) useful.set(key, path);
   }
