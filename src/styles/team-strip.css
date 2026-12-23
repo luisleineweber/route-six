@@ -24,7 +24,11 @@
   .team-editor { display: none; }
   .editor-open > .team-editor { position: absolute; inset-block-start: 100%; inset-inline: 0; display: block; max-height: var(--team-panel-height, 70dvh); overflow-y: auto; overscroll-behavior: contain; padding: 0.25rem 1.25rem 1.25rem; border-radius: 0 0 var(--radius-tile) var(--radius-tile); background: var(--bg); box-shadow: var(--shadow-popover); clip-path: inset(0 0 -4rem); }
   .team-slots { grid-template-columns: minmax(0, 1fr); gap: 0.375rem; }
-  .team-slot, .with-status .team-slot { grid-template-columns: 3.25rem minmax(0, 1fr) auto 2.5rem; grid-template-areas: 'well name types .' 'well status types .'; grid-template-rows: auto auto; align-content: center; gap: 0 0.625rem; min-height: 4rem; }
+  .team-slot, .with-status .team-slot { grid-template-columns: 3.25rem minmax(0, 1fr) auto 2.5rem; grid-template-areas: 'well name types .' 'well status types .'; grid-template-rows: auto auto; align-content: center; gap: 0 0.625rem; min-height: 4rem; padding: 0.375rem; }
+  .team-slot.empty, .with-status .team-slot.empty { padding: 0; }
+  .slot-number { inset-block-start: 0.5rem; inset-inline-start: 0.5rem; min-width: 1.25rem; height: 1.25rem; padding-inline: 0.25rem; }
+  .empty-slot-button { flex-direction: row; }
+  .empty-plus { width: 2.25rem; height: 2.25rem; }
   .team-slot:not(:has(.slot-status)) { grid-template-areas: 'well name types .'; grid-template-rows: auto; }
   .team-slot .sprite-well { height: 3.25rem; }
   .team-slot .pokemon-sprite { width: 3.25rem; }

@@ -84,9 +84,15 @@ Put the Filters button next to the search field. Its controls open below the
 search and type controls, and the button shows how many are active. On phones,
 the Add button on a card shows a small circle but keeps its full touch area.
 
-Show the saved teams and the copy form above the settings. On phones, one button
-shows the name of the current team and opens them. A shared link shows a tinted
-preview note with Save as my team. The note stays visible at every width.
+Cards share one action style: a round button over the top right corner. Add and
+Swap on catalogue cards and Remove on team slots use the same size and position.
+Do not clip or contain a card, because its action, the Added label, and the sprite
+animation reach past its edge.
+
+Show the name of the current team in a menu button beside Copy link and Export. On
+phones, the button has its own row below the title. The menu lists the saved teams
+and saves the current team under a new name. Use "Copy" only for the link. A shared
+link shows a tinted preview note with Save as my team at every width.
 
 The Team Planner shows team slots, type analysis, and a simple catalogue.
 Keep progress settings, access status, sources, and level limits in the
@@ -109,8 +115,8 @@ for the leader and type. Mark the selected row with a check. One selected point
 sets current or goal progress.
 
 Show six slots in one row on wide screens and three per row on medium screens.
-Each slot is a compact card: sprite on the left, name and types on the right,
-and the access status below. Keep empty slots visible and mark each
+Each slot has the anatomy of a catalogue card: a sprite area, the name and types on
+one row, and the access status below. Keep empty slots visible and mark each
 slot with its number. A tile has one main control that opens the details.
 Filled slots have one Remove control. Empty slots have one Add control.
 Give each filled slot and the details dialog header a soft sprite area in the
@@ -164,7 +170,7 @@ Planner on wide screens. Use fewer columns on small screens. Show all matching
 species in one grid without page controls. On small screens, let players choose two, three, or four columns.
 Show Add on hover and keyboard focus in both catalogues, and keep it visible on
 touch screens. Hide Add when the team is full. Team cards open details when selected. Use a small sprite movement on hover
-and focus. Place the types at the bottom right. Show Add above the top right
+and focus. Place the types at the bottom right. Show Add over the top right
 corner on hover and keyboard focus. Keep Add visible on touch screens.
 Progress cards combine access status and source in one statement on wide screens.
 Write the source as short facts joined by a middle dot (Evolve Treecko · Lv. 16), so it fits one

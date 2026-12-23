@@ -54,13 +54,25 @@ describe('plan persistence', () => {
     expect(activeText()).toBe(writePlan(savedPlan));
     expect(location.hash).toBe('#' + linked);
     expect(localStorage.getItem(teamsKey)).toBeNull();
-    document.querySelector<HTMLInputElement>('.team-library input')!.value = 'Second team';
-    act(() => document.querySelector<HTMLButtonElement>('.save-team-copy')!.click());
+    document.querySelector<HTMLInputElement>('.team-preview input')!.value = 'Second team';
+    act(() => document.querySelector<HTMLButtonElement>('.team-preview button')!.click());
     expect(readLibrary()!.teams.map(team => team.text)).toEqual([linked, writePlan(savedPlan)]);
     expect(readLibrary()!.teams[0].name).toBe('Second team');
     await vi.waitFor(() => expect(location.hash).toBe(''));
     // A reload without the link keeps the opened plan.
     await vi.waitFor(() => expect(activeText()).toBe(linked));
+
+    // The team menu names the current team and opens the original one again.
+    const menu = () => document.querySelector<HTMLDetailsElement>('.team-menu')!;
+    expect(menu().querySelector('summary')!.textContent).toContain('Second team');
+    menu().open = true;
+    const options = [...menu().querySelectorAll<HTMLButtonElement>('.team-menu-option')];
+    expect(options.map(option => [option.textContent, option.getAttribute('aria-pressed')])).toEqual([['Second team', 'true'], ['My team', 'false']]);
+    act(() => options[1].click());
+    await vi.waitFor(() => expect(slotLabel(1)).toBe('Team slot 1: Treecko'));
+    expect(menu().open).toBe(false);
+    expect(menu().querySelector('summary')!.textContent).toContain('My team');
+    expect(readLibrary()!.teams.map(team => team.name).sort()).toEqual(['My team', 'Second team']);
   }, 30_000);
 
   it('preserves unreadable legacy data with a notice', async () => {

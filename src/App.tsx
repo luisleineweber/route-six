@@ -13,6 +13,7 @@ import { createGameSelection } from './features/planner/game-selection';
 import { useProgressAccess } from './features/planner/use-progress-access';
 import { useSavedPlan } from './features/planner/use-saved-plan';
 import { CopyPlanLinkButton } from './features/planner/CopyPlanLinkButton';
+import { SaveTeamForm, TeamMenu } from './features/planner/TeamMenu';
 import { TeamEditor } from './features/team/TeamEditor';
 import { focusTeamSlot } from './features/team/focus-team-slot';
 import { slotIssues } from './features/team/slot-issues';
@@ -156,24 +157,6 @@ export default function App({ initialGame }: { initialGame: GameData }) {
   };
   const settingsSummary = [progressCheckpointOptions(game).find(point => point.id === state.milestoneId)?.title,
     state.target === 'whole-game' ? 'Whole game' : 'At this point', state.respectLevelLimit ? 'Level limits' : 'No level limits'].filter(Boolean).join(' · ');
-  const library = <form className={`team-library${planNotice.preview ? ' preview' : ''}`} key={state.gameId + String(planNotice.preview)} onSubmit={event => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const name = String(new FormData(form).get('name') ?? '').trim();
-    if (planNotice.saveCopy(name || (planNotice.preview ? 'Shared team' : 'My team'))) form.reset();
-  }}>
-    {planNotice.preview && <p className="preview-note"><Eye size={18} aria-hidden="true" /><span><strong>Shared team preview.</strong> Your own teams stay unchanged until you save this one.</span></p>}
-    {planNotice.teams.length > 0 && <label className="library-choice"><span>Saved teams</span><select value={planNotice.selectedName}
-      onChange={event => {
-        const team = planNotice.teams.find(item => item.name === event.target.value);
-        if (team) planNotice.openTeam(team, game);
-      }}>
-      {!planNotice.selectedName && <option value="" disabled>Choose a team</option>}
-      {planNotice.teams.map(item => <option key={item.name}>{item.name}</option>)}
-    </select></label>}
-    <div className="library-save"><input name="name" aria-label="Team name" placeholder={planNotice.preview ? 'Shared team' : 'Name for the copy'} maxLength={60} autoComplete="off" />
-      <button type="submit" className={`${planNotice.preview ? 'primary-button' : 'secondary-button'} save-team-copy`}>{planNotice.preview ? 'Save as my team' : 'Save a copy'}</button></div>
-  </form>;
   return <GameContext value={game}>
     <a className="skip-link" href="#main">Skip to planner</a>
     <AppHeader gameId={state.gameId} loadingGameId={loadingGameId} onGameChange={selectGame} page={page} onPageChange={setPage} />
@@ -187,10 +170,14 @@ export default function App({ initialGame }: { initialGame: GameData }) {
       {gameError && <div className="error-message" role="alert"><strong>The selected game could not load.</strong><p>{gameError}</p><p>Select the game again to retry.</p></div>}
       <main ref={main} id="main" tabIndex={-1}>
         <div className="section-heading planner-heading"><h1>{page === 'team' ? 'Team Planner' : 'Progress Planner'}</h1>
+          {(planNotice.preview ? planNotice.teams.length > 0 : team.length > 0 || planNotice.teams.length > 1)
+            && <TeamMenu teams={planNotice.teams} selectedName={planNotice.selectedName} onOpen={item => planNotice.openTeam(item, game)} onSave={planNotice.preview ? undefined : planNotice.saveCopy} />}
           {/* An empty team has nothing to export. Its link still carries the Progress settings. */}
           {(team.length > 0 || page === 'progress') && <div className="planner-actions"><CopyPlanLinkButton state={state} page={page} />{!progressUnavailable && team.length > 0 && <ExportTeamButton key={page} state={state} progressPage={progressPage} snapshot={snapshot} />}</div>}</div>
-        {planNotice.preview ? library : (team.length > 0 || planNotice.teams.length > 1)
-          && <PhoneDisclosure label="Saved teams" summary={`Saved as: ${planNotice.selectedName || 'not saved yet'}`}>{library}</PhoneDisclosure>}
+        {planNotice.preview && <div className="team-preview">
+          <p className="preview-note"><Eye size={18} aria-hidden="true" /><span><strong>Shared team preview.</strong> Your own teams stay unchanged until you save this one.</span></p>
+          <SaveTeamForm label="Save as my team" fallbackName="Shared team" placeholder="Shared team" primary onSave={planNotice.saveCopy} />
+        </div>}
         {progressPage && <PhoneDisclosure label="Planner settings" summary={settingsSummary}><PlannerSettings state={state} dispatch={dispatch} /></PhoneDisclosure>}
         {progressUnavailable ? <section className="empty-results" aria-labelledby="progress-not-ready-title"><h2 id="progress-not-ready-title">Progress Planner is not available for {game.game.name} yet.</h2><p>You can still build a team and check its types.</p><button className="secondary-button" onClick={()=>{setPage('team');main.current?.focus();}}>Open Team Planner</button></section> : <>
         {game.game.planner === null && <p className="field-hint" role="status">You can still use the Team Planner for {game.game.name}. Progress planning is not available yet.</p>}

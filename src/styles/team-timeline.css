@@ -14,11 +14,9 @@
 .timeline-step:not(:last-child)::before { content: ''; position: absolute; inset-block: calc(var(--node) / 2) calc(var(--node) / -2); inset-inline-start: calc(var(--node) / 2 - 1.5px); width: 3px; background: var(--tile-hover); }
 .timeline-node { position: relative; display: grid; place-items: center; width: var(--node); height: var(--node); border-radius: 50%; background: var(--surface); color: var(--muted); }
 .timeline-node > svg { box-sizing: content-box; padding: 0.375rem; border-radius: 50%; background: var(--tile); }
-.timeline-quiet .timeline-node .type-icon { width: 1.25rem; height: 1.25rem; }
 .timeline-selected .timeline-node { box-shadow: 0 0 0 2px var(--accent-line); }
 .timeline-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.625rem; min-width: 0; min-height: var(--node); }
 .timeline-head h3 { min-width: 0; font-size: 0.9375rem; overflow-wrap: anywhere; }
-.timeline-quiet h3 { color: var(--muted); font-weight: 400; }
 .timeline-here { color: var(--accent-ink); font-size: 0.8125rem; font-weight: 600; }
 .timeline-size { display: inline-flex; align-items: center; gap: 0.5rem; margin-inline-start: auto; color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .timeline-pips { display: inline-flex; gap: 3px; }

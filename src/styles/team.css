@@ -1,21 +1,21 @@
-/* Each slot is a compact row: sprite area, then the name and types. The access status sits below. */
+/* Each slot has the anatomy of a catalogue card: sprite area, name and types on one row, access status below. */
 .team-editor { container-type: inline-size; }
 .team-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.625rem; }
-.team-slot { position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); grid-template-areas: 'well name' 'well types' 'status status'; grid-template-rows: auto auto auto; align-content: start; gap: 0.25rem 0.625rem; min-width: 0; min-height: 5.25rem; padding: 0.375rem; border-radius: var(--radius-tile); background: var(--surface); box-shadow: var(--shadow-ring); transition: background-color 150ms ease-out, box-shadow 150ms ease-out; }
+.team-slot { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'well well' 'name types' 'status status'; align-content: start; gap: 0.25rem 0.5rem; min-width: 0; min-height: 10.25rem; padding: 0.375rem 0.375rem 0.625rem; border-radius: var(--radius-tile); background: var(--surface); box-shadow: var(--shadow-ring); transition: background-color 150ms ease-out, box-shadow 150ms ease-out; }
 /* Progress slots reserve the status line, so the row keeps its height when the first member joins. */
-.with-status .team-slot { min-height: 6.875rem; }
+.with-status .team-slot { min-height: 11.625rem; }
 .team-slot.empty { display: flex; padding: 0; }
 .team-slot.active-slot { background: var(--accent-tint); box-shadow: 0 0 0 2px var(--accent-line); }
 .team-slot:is(.issue-conflict, .issue-unavailable) { background: var(--warning-bg); box-shadow: 0 0 0 2px var(--issue-line); }
-.slot-number { position: absolute; inset-block-start: 0.5rem; inset-inline-start: 0.5rem; z-index: 1; display: grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding-inline: 0.25rem; border-radius: 999px; background: var(--glass); color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.slot-number { position: absolute; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; z-index: 1; display: grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding-inline: 0.375rem; border-radius: 999px; background: var(--glass); color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .team-slot.empty .slot-number { background: var(--tile); color: var(--muted); }
 .team-slot .sprite-well { grid-area: well; }
-.sprite-well { display: grid; place-items: center; width: 100%; height: 4.5rem; border-radius: calc(var(--radius-tile) - 0.25rem); background:
+.sprite-well { display: grid; place-items: center; width: 100%; height: 7rem; border-radius: calc(var(--radius-tile) - 0.25rem); background:
   radial-gradient(closest-side, var(--well-glow), transparent),
   linear-gradient(135deg, var(--well-a), var(--well-b)); }
-.team-slot .pokemon-sprite { width: 4.5rem; height: auto; }
-.team-slot h3 { grid-area: name; align-self: end; min-width: 0; padding-inline-end: 0.25rem; font-size: 0.9375rem; line-height: 1.25; overflow-wrap: anywhere; }
-.team-slot .type-list { grid-area: types; align-self: start; justify-content: flex-start; gap: 0.25rem; }
+.team-slot .pokemon-sprite { width: 6rem; height: auto; }
+.team-slot h3 { grid-area: name; align-self: center; min-width: 0; padding-inline-start: 0.25rem; font-size: 0.9375rem; line-height: 1.25; overflow-wrap: anywhere; }
+.team-slot .type-list { grid-area: types; align-self: center; flex-wrap: nowrap; gap: 0.25rem; min-height: 1.75rem; align-items: center; }
 .slot-status { grid-area: status; display: flex; flex-wrap: wrap; gap: 0 0.625rem; min-height: 1.375rem; padding-inline: 0.25rem; }
 .status-label.status-conflict { color: var(--warning-ink); }
 /* Most members are available now; the icon keeps the colour so later members stand out. */
@@ -31,7 +31,6 @@
   .remove-button.icon-button { inset-block-start: 0; inset-inline-end: 0; width: 2.75rem; height: 2.75rem; background: transparent; box-shadow: none; color: var(--muted); }
   .remove-button.icon-button::before { content: ''; position: absolute; inset: 0.5rem; border-radius: 50%; background: var(--tile); }
   .remove-button.icon-button > svg { position: relative; }
-  .team-slot.filled h3 { padding-inline-end: 2.25rem; }
 }
 
 .pokemon-sprite { display: block; max-width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; }
@@ -41,11 +40,11 @@
 .card-link:focus-visible { outline: none; }
 .card-link:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-.empty-slot-button { display: flex; flex: 1; align-items: center; justify-content: center; gap: 0.625rem; width: 100%; padding: 0; border: 0; border-radius: var(--radius-tile); background: none; color: var(--muted); font-weight: 600; }
+.empty-slot-button { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 0.625rem; width: 100%; padding: 0; border: 0; border-radius: var(--radius-tile); background: none; color: var(--muted); font-weight: 600; }
 .empty-slot-button::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-tile); }
 .empty-slot-button:focus-visible { outline: none; }
 .empty-slot-button:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
-.empty-plus { display: grid; place-items: center; flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--accent-tint); color: var(--accent-ink); transition: background-color 150ms ease-out, color 150ms ease-out; }
+.empty-plus { display: grid; place-items: center; flex-shrink: 0; width: 3rem; height: 3rem; border-radius: 50%; background: var(--accent-tint); color: var(--accent-ink); transition: background-color 150ms ease-out, color 150ms ease-out; }
 .team-slot.empty:hover { box-shadow: var(--shadow-raised); }
 .team-slot.empty:hover .empty-slot-button { color: var(--ink); }
 .empty-slot-button:hover .empty-plus { background: var(--accent); color: var(--on-accent); }
@@ -58,7 +57,7 @@
   .team-slot.filled:not(.active-slot, .issue-conflict, .issue-unavailable):hover { box-shadow: var(--shadow-raised); }
 }
 @container (min-width: 52rem) { .team-slots { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.section-heading.planner-heading { align-items: center; flex-wrap: nowrap; }
+.section-heading.planner-heading { align-items: center; flex-wrap: nowrap; gap: 0.5rem; }
 .planner-heading h1 { min-width: 0; }
 .planner-heading .team-export { flex-shrink: 0; }
 .planner-actions { display: flex; flex-shrink: 0; align-items: flex-start; gap: 0.5rem; }
@@ -133,18 +132,31 @@
   .export-label-short { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
-
-.team-library { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-block-end: 0.75rem; }
-.team-library.preview { padding: 0.75rem 0.75rem 0.75rem 1rem; border-radius: var(--radius-tile); background: var(--accent-tint); color: var(--accent-ink); }
-.preview-note { display: flex; flex: 1 1 18rem; align-items: center; gap: 0.625rem; font-size: 0.9375rem; }
+/* The current team's name opens a menu with the saved teams, beside Copy link and Export. */
+.planner-heading > h1 { margin-inline-end: auto; }
+.team-menu { position: relative; min-width: 0; }
+.team-menu > summary { cursor: pointer; list-style: none; user-select: none; }
+.team-menu > summary::-webkit-details-marker { display: none; }
+.team-menu-name { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; }
+.team-menu-panel { position: absolute; inset-block-start: calc(100% + 0.5rem); inset-inline-end: 0; z-index: 14; display: grid; gap: 0.75rem; width: max(100%, 24rem); padding: 0.75rem; border-radius: var(--radius-tile); background: var(--surface); box-shadow: var(--shadow-popover); }
+.team-menu-panel > ul { display: grid; gap: 0.25rem; max-height: min(20rem, 50dvh); overflow-y: auto; padding: 0; list-style: none; }
+.team-menu-option { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--ink); font-size: 0.9375rem; text-align: start; overflow-wrap: anywhere; transition: background-color 150ms ease-out; }
+.team-menu-option:hover { background: var(--tile); }
+.team-menu-option[aria-pressed='true'] { background: var(--accent-tint); color: var(--accent-ink); font-weight: 600; }
+.team-menu-option > svg { flex-shrink: 0; }
+.save-team { display: flex; gap: 0.5rem; min-width: 0; }
+.save-team > input { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); font-size: 0.9375rem; }
+.save-team > input:hover { border-color: var(--ink); }
+.save-team > button { flex-shrink: 0; white-space: nowrap; }
+.team-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding: 0.75rem 0.75rem 0.75rem 1rem; border-radius: var(--radius-tile); background: var(--accent-tint); color: var(--accent-ink); }
+.preview-note { display: flex; flex: 1 1 18rem; max-width: none; align-items: center; gap: 0.625rem; font-size: 0.9375rem; }
 .preview-note > svg { flex-shrink: 0; }
-.library-choice, .library-save { display: flex; align-items: center; gap: 0.5rem; min-width: 0; margin: 0; }
-.library-choice { font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
-.library-choice > select { width: auto; min-width: 10rem; max-width: 16rem; text-overflow: ellipsis; }
-.library-save > input { width: 12rem; min-width: 0; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); font-size: 0.9375rem; }
-.library-save > input:hover { border-color: var(--ink); }
-.library-save > button { white-space: nowrap; }
+/* Phones give the menu its own row below the title. */
 @media (max-width: 40rem) {
-  .library-choice, .library-save { flex: 1 1 100%; }
-  .library-choice > select, .library-save > input { flex: 1; width: auto; max-width: none; font-size: 1rem; }
+  .section-heading.planner-heading:has(> .team-menu) { flex-wrap: wrap; }
+  .team-menu { order: 1; flex: 1 1 100%; }
+  .planner-heading .team-menu > summary { justify-content: space-between; width: 100%; padding-inline: 0.875rem; font-size: 0.875rem; }
+  .team-menu-panel { width: 100%; }
+  .team-preview > .save-team { flex: 1 1 100%; }
+  .save-team > input { font-size: 1rem; }
 }

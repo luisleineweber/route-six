@@ -236,7 +236,7 @@ main { min-width: 0; outline: none; }
 main > * + * { margin-top: var(--page-gap); }
 main > .section-heading:first-child { margin-bottom: 0.5rem; }
 main > .section-heading:first-child + * { margin-top: 0; }
-main > .phone-disclosure + *, main > .team-section + .analysis { margin-top: 0.75rem; }
+main > :is(.phone-disclosure, .team-preview) + *, main > .team-section + .analysis { margin-top: 0.75rem; }
 main > .error-message { margin-top: 0; margin-bottom: 1.25rem; }
 main > .error-message + * { margin-top: 0; }
 
@@ -253,5 +253,5 @@ main > .error-message + * { margin-top: 0; }
 @media (min-width: 60rem) {
   .header-inner, .app-shell { padding-inline: 2rem; }
 }
-@media (max-width: 40rem) { :root { --page-gap: 0.75rem; } main > .phone-disclosure + *, main > .team-section + .analysis { margin-top: 0.25rem; } }
+@media (max-width: 40rem) { :root { --page-gap: 0.75rem; } main > :is(.phone-disclosure, .team-preview) + *, main > .team-section + .analysis { margin-top: 0.25rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
