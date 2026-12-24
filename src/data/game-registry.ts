@@ -30,6 +30,11 @@ export const progressGameLoaders: Readonly<Record<string, () => Promise<unknown>
   'ultra-moon': () => import('./games/ultra-moon').then(module => module.rawGame),
   'lets-go-pikachu': () => import('./games/lets-go-pikachu').then(module => module.rawGame),
   'lets-go-eevee': () => import('./games/lets-go-eevee').then(module => module.rawGame),
+  'brilliant-diamond': () => import('./games/brilliant-diamond').then(module => module.rawGame),
+  'shining-pearl': () => import('./games/shining-pearl').then(module => module.rawGame),
+  sword: () => import('./games/sword').then(module => module.rawGame),
+  shield: () => import('./games/shield').then(module => module.rawGame),
+  'legends-arceus': () => import('./games/legends-arceus').then(module => module.rawGame),
 };
 
 export const gameLoaders = progressGameLoaders;

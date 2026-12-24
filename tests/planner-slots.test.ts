@@ -3,7 +3,7 @@ import { plannerReducer, type PlannerState } from '../src/features/planner/state
 
 it('fills, replaces, removes, and refills the six team slots', () => {
   let state: PlannerState = {
-    gameId: 'emerald', milestoneId: 'victory-road', respectLevelLimit: true,
+    gameId: 'emerald', milestoneId: 'victory-road', ownsExpansions: true, respectLevelLimit: true,
     target: 'current-progress', team: Array(6).fill(null),
   };
   for (const pokemonId of ['a', 'b', 'c', 'd', 'e', 'f']) {

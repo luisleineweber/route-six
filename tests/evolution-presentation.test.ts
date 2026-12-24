@@ -36,11 +36,11 @@ describe('evolution families', () => {
 describe('evolution requirements', () => {
   const labels = (id: string) => evolutionLabels(emerald, emerald.evolutions.find(evolution => evolution.id === id)!);
 
-  it('names the Beauty food used in the selected generation', () => {
+  it('names the Beauty food used in the selected region', () => {
     const condition = { kind: 'beauty' as const, minimum: 170 };
     expect(evolutionConditionText(emerald, condition)).toContain('dry Pokéblocks');
-    const platinum = { ...emerald, game: { ...emerald.game, generation: 4 } };
-    expect(evolutionConditionText(platinum, condition)).toBe('Raise Beauty to 170 with Poffins, then gain a level.');
+    const brilliantDiamond = { ...emerald, game: { ...emerald.game, generation: 8, region: 'Sinnoh' } };
+    expect(evolutionConditionText(brilliantDiamond, condition)).toBe('Raise Beauty to 170 with Poffins, then gain a level.');
     const omegaRuby = { ...emerald, game: { ...emerald.game, generation: 6 } };
     expect(evolutionConditionText(omegaRuby, condition)).toContain('dry Pokéblocks');
   });

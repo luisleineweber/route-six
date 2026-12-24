@@ -3,12 +3,14 @@ import { gameLoadMessage } from '../../data/game-loader';
 import { pokemonSelections, selectionId } from '../../domain/pokemon-selection';
 import type { GameData, PlanningTarget, Result } from '../../domain/types';
 import type { PlannerPage } from '../../components/AppHeader';
+import { progressCheckpoints } from './progress-checkpoints';
 import type { PlannerState } from './state';
 
 /**
  * One plan format for the browser storage and for shared links. It is a URL
  * query string, so a link stays short and readable:
  * `v=1&game=emerald&team=treecko,,,,,absol&milestone=…&limit=1&target=current-progress&page=team`.
+ * `expansions=0` appears only when the player switched the paid expansions off.
  * Change `planVersion` when the format changes; older plans are then discarded with a notice.
  */
 export const planVersion = '1';
@@ -26,6 +28,7 @@ export function writePlan({ state, page }: Plan): string {
   const params = new URLSearchParams({ v: planVersion, game: state.gameId, team: state.team.map(id => id ?? '').join(',') });
   if (state.milestoneId !== null) params.set('milestone', state.milestoneId);
   params.set('limit', state.respectLevelLimit ? '1' : '0');
+  if (!state.ownsExpansions) params.set('expansions', '0');
   params.set('target', state.target);
   params.set('page', page);
   // A comma is valid in a URL fragment and keeps the team readable. IDs never contain one.
@@ -38,16 +41,19 @@ function readPlan(text: string): Plan | null {
   const gameId = params.get('game');
   const team = params.get('team')?.split(',').map(id => id || null);
   const limit = params.get('limit');
+  const expansions = params.get('expansions');
   const target = params.get('target') as PlanningTarget;
   const page = params.get('page') as PlannerPage;
   if (params.get('v') !== planVersion || !gameId || team?.length !== 6 || (limit !== '1' && limit !== '0')
+    || (expansions !== null && expansions !== '0')
     || !targets.includes(target) || !pages.includes(page)) return null;
-  return { page, state: { gameId, team, milestoneId: params.get('milestone'), respectLevelLimit: limit === '1', target } };
+  return { page, state: { gameId, team, milestoneId: params.get('milestone'), respectLevelLimit: limit === '1',
+    ownsExpansions: expansions === null, target } };
 }
 
 function checkPlan(plan: Plan, game: GameData): boolean {
   const selections = new Set(pokemonSelections(game).map(selection => selectionId(selection.pokemonId, selection.formId)));
-  const milestones = game.game.planner?.checkpoints.map(point => point.milestoneId) ?? [];
+  const milestones = progressCheckpoints(game, plan.state.ownsExpansions).map(milestone => milestone.id);
   return plan.state.team.every(id => id === null || selections.has(id))
     && (game.game.planner === null ? plan.state.milestoneId === null : milestones.includes(plan.state.milestoneId ?? ''));
 }

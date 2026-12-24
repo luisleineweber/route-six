@@ -1,0 +1,646 @@
+[
+  {
+    "id": "jubilife-village",
+    "name": "Mission 1: Arrive in Jubilife Village",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 0,
+    "previousIds": [],
+    "locationId": "jubilife-village",
+    "nextBossId": "kleavor",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "entry-trial",
+    "name": "Mission 2: Pass the Galaxy Team entry trial",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 1,
+    "previousIds": [
+      "jubilife-village"
+    ],
+    "locationId": "obsidian-fieldlands",
+    "nextBossId": "kleavor",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "basics-of-crafting",
+    "name": "Mission 3: Learn crafting",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 2,
+    "previousIds": [
+      "entry-trial"
+    ],
+    "locationId": "jubilife-village",
+    "nextBossId": "kleavor",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "research-tasks",
+    "name": "Mission 4: Reach First Star rank",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 3,
+    "previousIds": [
+      "basics-of-crafting"
+    ],
+    "locationId": "obsidian-fieldlands",
+    "nextBossId": "kleavor",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "request-from-mai",
+    "name": "Mission 5: Meet Mai at Deertrack Heights",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 4,
+    "previousIds": [
+      "research-tasks"
+    ],
+    "locationId": "obsidian-fieldlands",
+    "nextBossId": "kleavor",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "summoned-by-kamado",
+    "name": "Mission 6: Calm the alpha Rapidash",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 5,
+    "previousIds": [
+      "request-from-mai"
+    ],
+    "locationId": "obsidian-fieldlands",
+    "nextBossId": "kleavor",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "kleavor",
+    "name": "Mission 7: Quell Kleavor, Lord of the Woods",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 6,
+    "previousIds": [
+      "summoned-by-kamado"
+    ],
+    "locationId": "obsidian-fieldlands",
+    "nextBossId": "kleavor",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "crimson-mirelands",
+    "name": "Mission 8: Reach the Crimson Mirelands",
+    "kind": "area",
+    "phase": "main-story",
+    "displayOrder": 7,
+    "previousIds": [
+      "kleavor"
+    ],
+    "locationId": "crimson-mirelands",
+    "nextBossId": "lilligant",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "lilligant",
+    "name": "Mission 8: Quell Lilligant, Lady of the Ridge",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 8,
+    "previousIds": [
+      "crimson-mirelands"
+    ],
+    "locationId": "crimson-mirelands",
+    "nextBossId": "lilligant",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "cobalt-coastlands",
+    "name": "Mission 9: Reach the Cobalt Coastlands",
+    "kind": "area",
+    "phase": "main-story",
+    "displayOrder": 9,
+    "previousIds": [
+      "lilligant"
+    ],
+    "locationId": "cobalt-coastlands",
+    "nextBossId": "arcanine",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "basculegion",
+    "name": "Mission 10: Ride Basculegion",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 10,
+    "previousIds": [
+      "cobalt-coastlands"
+    ],
+    "locationId": "cobalt-coastlands",
+    "nextBossId": "arcanine",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "arcanine",
+    "name": "Mission 10: Quell Arcanine, Lord of the Isles",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 11,
+    "previousIds": [
+      "basculegion"
+    ],
+    "locationId": "cobalt-coastlands",
+    "nextBossId": "arcanine",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "coronet-highlands",
+    "name": "Mission 11: Reach the Coronet Highlands",
+    "kind": "area",
+    "phase": "main-story",
+    "displayOrder": 12,
+    "previousIds": [
+      "arcanine"
+    ],
+    "locationId": "coronet-highlands",
+    "nextBossId": "electrode",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "sneasler",
+    "name": "Mission 11: Ride Sneasler",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 13,
+    "previousIds": [
+      "coronet-highlands"
+    ],
+    "locationId": "coronet-highlands",
+    "nextBossId": "electrode",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "electrode",
+    "name": "Mission 11: Quell Electrode, Lord of the Hollow",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 14,
+    "previousIds": [
+      "sneasler"
+    ],
+    "locationId": "coronet-highlands",
+    "nextBossId": "electrode",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "alabaster-icelands",
+    "name": "Mission 12: Reach the Alabaster Icelands",
+    "kind": "area",
+    "phase": "main-story",
+    "displayOrder": 15,
+    "previousIds": [
+      "electrode"
+    ],
+    "locationId": "alabaster-icelands",
+    "nextBossId": "avalugg",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "braviary",
+    "name": "Mission 12: Ride Braviary",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 16,
+    "previousIds": [
+      "alabaster-icelands"
+    ],
+    "locationId": "alabaster-icelands",
+    "nextBossId": "avalugg",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "avalugg",
+    "name": "Mission 12: Quell Avalugg, Lord of the Tundra",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 17,
+    "previousIds": [
+      "braviary"
+    ],
+    "locationId": "alabaster-icelands",
+    "nextBossId": "avalugg",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "disaster-looming",
+    "name": "Mission 13: Leave Jubilife Village",
+    "kind": "story",
+    "phase": "main-story",
+    "displayOrder": 18,
+    "previousIds": [
+      "avalugg"
+    ],
+    "locationId": "obsidian-fieldlands",
+    "nextBossId": "verity-trial",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "lake-verity",
+    "name": "Mission 14: The Trial of Lake Verity",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 19,
+    "previousIds": [
+      "disaster-looming"
+    ],
+    "locationId": "obsidian-fieldlands",
+    "nextBossId": "verity-trial",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "lake-valor",
+    "name": "Mission 15: The Trial of Lake Valor",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 20,
+    "previousIds": [
+      "lake-verity"
+    ],
+    "locationId": "crimson-mirelands",
+    "nextBossId": "valor-trial",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "lake-acuity",
+    "name": "Mission 16: The Trial of Lake Acuity",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 21,
+    "previousIds": [
+      "lake-valor"
+    ],
+    "locationId": "alabaster-icelands",
+    "nextBossId": "acuity-trial",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "kamado",
+    "name": "Mission 17: Defeat Commander Kamado",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 22,
+    "previousIds": [
+      "lake-acuity"
+    ],
+    "locationId": "coronet-highlands",
+    "nextBossId": "kamado",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "mount-coronet",
+    "name": "Mission 17: Catch the legend atop Mount Coronet",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 23,
+    "previousIds": [
+      "kamado"
+    ],
+    "locationId": "temple-of-sinnoh",
+    "nextBossId": "temple-legend",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "the-counterpart",
+    "name": "Mission 18: Calm the Origin Forme legend",
+    "kind": "boss",
+    "phase": "main-story",
+    "displayOrder": 24,
+    "previousIds": [
+      "mount-coronet"
+    ],
+    "locationId": "temple-of-sinnoh",
+    "nextBossId": "origin-legend",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "new-day-dawns",
+    "name": "Mission 19: A New Day Dawns",
+    "kind": "story",
+    "phase": "post-game",
+    "displayOrder": 25,
+    "previousIds": [
+      "the-counterpart"
+    ],
+    "locationId": "jubilife-village",
+    "nextBossId": "volo",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "researcher-of-myths",
+    "name": "Mission 20: The Researcher of Myths",
+    "kind": "story",
+    "phase": "post-game",
+    "displayOrder": 26,
+    "previousIds": [
+      "new-day-dawns"
+    ],
+    "locationId": "jubilife-village",
+    "nextBossId": "volo",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "plate-of-the-lakes",
+    "name": "Mission 21: The Plate of the Lakes",
+    "kind": "story",
+    "phase": "post-game",
+    "displayOrder": 27,
+    "previousIds": [
+      "researcher-of-myths"
+    ],
+    "locationId": "obsidian-fieldlands",
+    "nextBossId": "volo",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "plate-of-firespit",
+    "name": "Mission 22: The Plate of Firespit Island",
+    "kind": "story",
+    "phase": "post-game",
+    "displayOrder": 28,
+    "previousIds": [
+      "plate-of-the-lakes"
+    ],
+    "locationId": "cobalt-coastlands",
+    "nextBossId": "volo",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "plate-of-moonview",
+    "name": "Mission 23: The Plate of Moonview Arena",
+    "kind": "story",
+    "phase": "post-game",
+    "displayOrder": 29,
+    "previousIds": [
+      "plate-of-firespit"
+    ],
+    "locationId": "coronet-highlands",
+    "nextBossId": "volo",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "plate-of-snowpoint",
+    "name": "Mission 24: The Plate of Snowpoint Temple",
+    "kind": "story",
+    "phase": "post-game",
+    "displayOrder": 30,
+    "previousIds": [
+      "plate-of-moonview"
+    ],
+    "locationId": "alabaster-icelands",
+    "nextBossId": "volo",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "plate-of-prelude-beach",
+    "name": "Mission 25: The Plate of Prelude Beach",
+    "kind": "story",
+    "phase": "post-game",
+    "displayOrder": 31,
+    "previousIds": [
+      "plate-of-snowpoint"
+    ],
+    "locationId": "obsidian-fieldlands",
+    "nextBossId": "volo",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "remaining-plates",
+    "name": "Mission 26: Defeat Volo and Giratina",
+    "kind": "boss",
+    "phase": "post-game",
+    "displayOrder": 32,
+    "previousIds": [
+      "plate-of-prelude-beach"
+    ],
+    "locationId": "temple-of-sinnoh",
+    "nextBossId": "volo",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "arceus",
+    "name": "Mission 27: Meet Arceus",
+    "kind": "boss",
+    "phase": "post-game",
+    "displayOrder": 33,
+    "previousIds": [
+      "remaining-plates"
+    ],
+    "locationId": "temple-of-sinnoh",
+    "nextBossId": "arceus",
+    "review": {
+      "referenceIds": [
+        "la-tasks",
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  }
+]

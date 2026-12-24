@@ -12,7 +12,7 @@ export function formChangeRequirements(change: FormChange): Requirement {
   ] };
 }
 
-export function formChangePaths(ctx: AccessContext): ProofPath[] {
+export function formChangePaths(ctx: AccessContext, skip: (changeId: string, parent: ProofPath) => boolean = () => false): ProofPath[] {
   const paths: ProofPath[] = [];
   for (const change of ctx.game.formChanges ?? []) {
     const from = selectionId(change.pokemonId, change.fromFormId);
@@ -22,6 +22,7 @@ export function formChangePaths(ctx: AccessContext): ProofPath[] {
     const requirements = formChangeRequirements(change);
     for (const parent of ctx.paths.get(from) ?? []) {
       if (parent.ancestors.includes(to) || parent.formChangeIds?.includes(change.id)) continue;
+      if (skip(change.id, parent)) continue;
       const genders = parent.genders.filter(gender => selectionProfile(ctx.game, to).genders.includes(gender));
       if (!genders.length) continue;
       for (const witness of requirementWitnesses(ctx, requirements)) {

@@ -43,7 +43,7 @@ export function useAvailability(state: PlannerState, game: GameData, enabled = t
       instance.terminate(); worker.current = null;
       console.error('Availability worker failed:', event.message); setError(event.message || 'The access check failed.');
     };
-  }, [enabled, state.gameId, state.milestoneId, state.respectLevelLimit, attempt]);
+  }, [enabled, state.gameId, state.milestoneId, state.respectLevelLimit, state.ownsExpansions, attempt]);
   useEffect(() => () => {
     worker.current?.terminate();
     worker.current = null;
@@ -55,11 +55,13 @@ export function useAvailability(state: PlannerState, game: GameData, enabled = t
     setError(null);
     const request: AvailabilityRequest = { id: sequence.current, query: {
       gameId: state.gameId, milestoneId: state.milestoneId, respectLevelLimit: state.respectLevelLimit,
+      ownsExpansions: state.ownsExpansions,
     } };
     if (!workerGames.current.has(game)) request.game = game;
     instance.postMessage(request);
     workerGames.current.add(game);
-  }, [enabled, game, state.gameId, state.milestoneId, state.respectLevelLimit, attempt]);
-  const loading = enabled && (!snapshot || snapshot.query.gameId !== state.gameId || snapshot.query.milestoneId !== state.milestoneId || snapshot.query.respectLevelLimit !== state.respectLevelLimit);
+  }, [enabled, game, state.gameId, state.milestoneId, state.respectLevelLimit, state.ownsExpansions, attempt]);
+  const loading = enabled && (!snapshot || snapshot.query.gameId !== state.gameId || snapshot.query.milestoneId !== state.milestoneId
+    || snapshot.query.respectLevelLimit !== state.respectLevelLimit || (snapshot.query.ownsExpansions !== false) !== state.ownsExpansions);
   return { snapshot: enabled && !loading ? snapshot : null, loading, error: enabled ? error : null, retry };
 }

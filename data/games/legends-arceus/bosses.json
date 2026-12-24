@@ -1,0 +1,158 @@
+[
+  {
+    "id": "kleavor",
+    "name": "Kleavor, Lord of the Woods",
+    "kind": "trial",
+    "highestLevel": 18,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "lilligant",
+    "name": "Lilligant, Lady of the Ridge",
+    "kind": "trial",
+    "highestLevel": 30,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "arcanine",
+    "name": "Arcanine, Lord of the Isles",
+    "kind": "trial",
+    "highestLevel": 36,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "electrode",
+    "name": "Electrode, Lord of the Hollow",
+    "kind": "trial",
+    "highestLevel": 46,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "avalugg",
+    "name": "Avalugg, Lord of the Tundra",
+    "kind": "trial",
+    "highestLevel": 56,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "verity-trial",
+    "name": "Alpha Hisuian Goodra in Verity Cavern",
+    "kind": "trial",
+    "highestLevel": 58,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "valor-trial",
+    "name": "Alpha Overqwil in Valor Cavern",
+    "kind": "trial",
+    "highestLevel": 58,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "acuity-trial",
+    "name": "Alpha Hisuian Zoroark in Acuity Cavern",
+    "kind": "trial",
+    "highestLevel": 58,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "kamado",
+    "name": "Commander Kamado",
+    "kind": "trainer",
+    "highestLevel": 62,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "temple-legend",
+    "name": "Dialga or Palkia at the Temple of Sinnoh",
+    "kind": "trainer",
+    "highestLevel": 65,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "origin-legend",
+    "name": "Origin Forme Dialga or Palkia",
+    "kind": "trainer",
+    "highestLevel": 65,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "volo",
+    "name": "Volo and Giratina",
+    "kind": "trainer",
+    "highestLevel": 70,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "arceus",
+    "name": "Arceus",
+    "kind": "champion",
+    "highestLevel": 75,
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  }
+]

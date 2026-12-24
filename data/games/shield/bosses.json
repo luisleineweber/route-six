@@ -1,0 +1,174 @@
+[
+  {
+    "id": "milo",
+    "name": "Milo",
+    "kind": "gym",
+    "highestLevel": 20,
+    "badgeNumber": 1,
+    "specialtyTypeId": "grass",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "nessa",
+    "name": "Nessa",
+    "kind": "gym",
+    "highestLevel": 24,
+    "badgeNumber": 2,
+    "specialtyTypeId": "water",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "kabu",
+    "name": "Kabu",
+    "kind": "gym",
+    "highestLevel": 27,
+    "badgeNumber": 3,
+    "specialtyTypeId": "fire",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "stow-on-side-leader",
+    "name": "Allister",
+    "kind": "gym",
+    "highestLevel": 36,
+    "badgeNumber": 4,
+    "specialtyTypeId": "ghost",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "opal",
+    "name": "Opal",
+    "kind": "gym",
+    "highestLevel": 38,
+    "badgeNumber": 5,
+    "specialtyTypeId": "fairy",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "circhester-leader",
+    "name": "Melony",
+    "kind": "gym",
+    "highestLevel": 42,
+    "badgeNumber": 6,
+    "specialtyTypeId": "ice",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "piers",
+    "name": "Piers",
+    "kind": "gym",
+    "highestLevel": 46,
+    "badgeNumber": 7,
+    "specialtyTypeId": "dark",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "raihan",
+    "name": "Raihan",
+    "kind": "gym",
+    "highestLevel": 48,
+    "badgeNumber": 8,
+    "specialtyTypeId": "dragon",
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "champion-cup-semifinal",
+    "name": "Champion Cup semifinal (Marnie, then Hop)",
+    "kind": "trainer",
+    "highestLevel": 49,
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "oleana",
+    "name": "Oleana",
+    "kind": "trainer",
+    "highestLevel": 52,
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "champion-cup-final",
+    "name": "Champion Cup final tournament (Bede or Hop, Nessa, Bea or Allister, Raihan)",
+    "kind": "trainer",
+    "highestLevel": 55,
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "darkest-day",
+    "name": "Chairman Rose and Eternatus",
+    "kind": "trainer",
+    "highestLevel": 60,
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "leon",
+    "name": "Leon",
+    "kind": "champion",
+    "highestLevel": 65,
+    "review": {
+      "referenceIds": [
+        "swsh-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

@@ -22,6 +22,8 @@ export function matchingCataloguePokemon(game: GameData, query: string, selected
   const words = query.toLowerCase().trim().split(/\s+/);
   const profiles = new Map(game.profiles.map(profile => [profile.pokemonId, profile]));
   const starterForms = new Set(game.sources.filter(source => source.details.kind === 'starter').map(source => source.formId));
+  // A game that has only the regional form of a species (such as Hisui) excludes the base form explicitly.
+  const excludedBases = new Set(game.exclusions.filter(exclusion => exclusion.formId === null).map(exclusion => exclusion.pokemonId));
   const sorted = sortPokemonByPokedex(game.profiles.map(profile => pokemonById.get(profile.pokemonId)!), game);
   return sorted.flatMap(pokemon => {
     const profile = profiles.get(pokemon.id)!;
@@ -33,7 +35,8 @@ export function matchingCataloguePokemon(game: GameData, query: string, selected
     ];
     const starterForm = profile.forms?.find(form => starterForms.has(form.formId));
     const alolanFormId = game.game.region === 'Alola' && profile.regionalDex !== undefined ? `${pokemon.id}-alola` : undefined;
-    const preferred = selections.findIndex(selection => selection.id === (starterForm?.formId ?? alolanFormId));
+    const nativeFormId = excludedBases.has(pokemon.id) ? profile.forms?.[0]?.formId : undefined;
+    const preferred = selections.findIndex(selection => selection.id === (starterForm?.formId ?? alolanFormId ?? nativeFormId));
     if (preferred > 0) selections.unshift(...selections.splice(preferred, 1));
     const ids = selections.filter(({ id, types }) => {
       const terms = `${pokemonNames.get(id)} ${dexTerms} ${types.join(' ')}`.toLowerCase();

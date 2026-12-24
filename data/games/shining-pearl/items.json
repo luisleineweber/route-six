@@ -1,0 +1,2387 @@
+[
+  {
+    "id": "tm93",
+    "name": "TM93 Cut",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-hm01",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "milestone",
+          "id": "eterna-city"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-6"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tm94",
+    "name": "TM94 Fly",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-hm02",
+        "locationId": "veilstone-warehouse",
+        "requirements": {
+          "kind": "milestone",
+          "id": "veilstone-warehouse-fly"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-10"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tm95",
+    "name": "TM95 Surf",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-hm03",
+        "locationId": "celestic-ruins",
+        "requirements": {
+          "kind": "milestone",
+          "id": "celestic-surf"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-13"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tm96",
+    "name": "TM96 Strength",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-hm04",
+        "locationId": "route-209-lost-tower-5f",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hearthome-contest"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-8"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tm97",
+    "name": "TM97 Defog",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-hm05",
+        "locationId": "great-marsh-area-6",
+        "requirements": {
+          "kind": "capability",
+          "id": "pastoria-access"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-12"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tm98",
+    "name": "TM98 Rock Smash",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-hm06",
+        "locationId": "oreburgh-gate-1f",
+        "requirements": {
+          "kind": "milestone",
+          "id": "oreburgh-gate"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-3"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tm99",
+    "name": "TM99 Waterfall",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-hm07",
+        "locationId": "sunyshore",
+        "requirements": {
+          "kind": "milestone",
+          "id": "sunyshore-gym"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-19"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tm100",
+    "name": "TM100 Rock Climb",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-hm08",
+        "locationId": "route-217",
+        "requirements": {
+          "kind": "milestone",
+          "id": "snowpoint"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-16"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "works-key",
+    "name": "Works Key",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-works-key",
+        "locationId": "floaroma-meadow",
+        "requirements": {
+          "kind": "milestone",
+          "id": "windworks-key"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-5"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "secret-potion",
+    "name": "SecretPotion",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-secret-potion",
+        "locationId": "valor-lakefront",
+        "requirements": {
+          "kind": "milestone",
+          "id": "secret-potion"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-12"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "old-charm",
+    "name": "Old Charm",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-old-charm",
+        "locationId": "route-210-south",
+        "requirements": {
+          "kind": "milestone",
+          "id": "psyduck-clear"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-13"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "storage-key",
+    "name": "Storage Key",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-storage-key",
+        "locationId": "veilstone",
+        "requirements": {
+          "kind": "milestone",
+          "id": "storage-key"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-17"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "galactic-key",
+    "name": "Galactic Key",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "sources": [
+      {
+        "id": "pearl-grant-galactic-key",
+        "locationId": "veilstone-hq-b2f",
+        "requirements": {
+          "kind": "milestone",
+          "id": "galactic-key"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-17"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fire-stone",
+    "name": "Fire Stone",
+    "sources": [
+      {
+        "id": "pearl-fire-stone-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-6",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "water-stone",
+    "name": "Water Stone",
+    "sources": [
+      {
+        "id": "pearl-water-stone-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-6",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "leaf-stone",
+    "name": "Leaf Stone",
+    "sources": [
+      {
+        "id": "pearl-leaf-stone-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-6",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "thunderstone",
+    "name": "Thunderstone",
+    "sources": [
+      {
+        "id": "pearl-thunderstone-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-6",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "moon-stone",
+    "name": "Moon Stone",
+    "sources": [
+      {
+        "id": "pearl-moon-stone-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-6",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "sun-stone",
+    "name": "Sun Stone",
+    "sources": [
+      {
+        "id": "pearl-sun-stone-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-6",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "heart-scale",
+    "name": "Heart Scale",
+    "sources": [
+      {
+        "id": "pearl-heart-scale-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-6",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "armor-fossil",
+    "name": "Armor Fossil",
+    "sources": [
+      {
+        "id": "pearl-armor-fossil-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-6",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "helix-fossil",
+    "name": "Helix Fossil",
+    "sources": [
+      {
+        "id": "pearl-helix-fossil-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "capability",
+              "id": "grand-underground"
+            },
+            {
+              "kind": "milestone",
+              "id": "spear-pillar-clear"
+            }
+          ]
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dome-fossil",
+    "name": "Dome Fossil",
+    "sources": [
+      {
+        "id": "pearl-dome-fossil-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "capability",
+              "id": "grand-underground"
+            },
+            {
+              "kind": "milestone",
+              "id": "spear-pillar-clear"
+            }
+          ]
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "old-amber",
+    "name": "Old Amber",
+    "sources": [
+      {
+        "id": "pearl-old-amber-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "capability",
+              "id": "grand-underground"
+            },
+            {
+              "kind": "milestone",
+              "id": "spear-pillar-clear"
+            }
+          ]
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "root-fossil",
+    "name": "Root Fossil",
+    "sources": [
+      {
+        "id": "pearl-root-fossil-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "capability",
+              "id": "grand-underground"
+            },
+            {
+              "kind": "milestone",
+              "id": "spear-pillar-clear"
+            }
+          ]
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "claw-fossil",
+    "name": "Claw Fossil",
+    "sources": [
+      {
+        "id": "pearl-claw-fossil-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "capability",
+              "id": "grand-underground"
+            },
+            {
+              "kind": "milestone",
+              "id": "spear-pillar-clear"
+            }
+          ]
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "poke-ball",
+    "name": "Poké Ball",
+    "sources": [
+      {
+        "id": "pearl-poke-ball-shop",
+        "locationId": "sandgem",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-2",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "honey",
+    "name": "Honey",
+    "sources": [
+      {
+        "id": "pearl-honey-meadow-shop",
+        "locationId": "floaroma-meadow",
+        "requirements": {
+          "kind": "milestone",
+          "id": "windworks-key"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-5",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "poffin-case",
+    "name": "Poffin Case",
+    "sources": [
+      {
+        "id": "pearl-poffin-case-fan-club-gift",
+        "locationId": "hearthome",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-8",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "pamtre-berry",
+    "name": "Pamtre Berry",
+    "sources": [
+      {
+        "id": "pearl-pamtre-berry-amity-square",
+        "locationId": "hearthome",
+        "requirements": {
+          "kind": "any",
+          "requirements": [
+            {
+              "kind": "pokemon",
+              "id": "pikachu",
+              "quantity": 1,
+              "consumed": false
+            },
+            {
+              "kind": "pokemon",
+              "id": "clefairy",
+              "quantity": 1,
+              "consumed": false
+            },
+            {
+              "kind": "pokemon",
+              "id": "jigglypuff",
+              "quantity": 1,
+              "consumed": false
+            },
+            {
+              "kind": "pokemon",
+              "id": "psyduck",
+              "quantity": 1,
+              "consumed": false
+            },
+            {
+              "kind": "pokemon",
+              "id": "torchic",
+              "quantity": 1,
+              "consumed": false
+            },
+            {
+              "kind": "pokemon",
+              "id": "shroomish",
+              "quantity": 1,
+              "consumed": false
+            },
+            {
+              "kind": "pokemon",
+              "id": "skitty",
+              "quantity": 1,
+              "consumed": false
+            },
+            {
+              "kind": "pokemon",
+              "id": "pachirisu",
+              "quantity": 1,
+              "consumed": false
+            },
+            {
+              "kind": "pokemon",
+              "id": "drifloon",
+              "quantity": 1,
+              "consumed": false
+            },
+            {
+              "kind": "pokemon",
+              "id": "buneary",
+              "quantity": 1,
+              "consumed": false
+            },
+            {
+              "kind": "pokemon",
+              "id": "happiny",
+              "quantity": 1,
+              "consumed": false
+            }
+          ]
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-8",
+            "dp-item-locations",
+            "dp-amity-square"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "odd-incense",
+    "name": "Odd Incense",
+    "sources": [
+      {
+        "id": "pearl-odd-incense-ruins",
+        "locationId": "solaceon-ruins-b4f-main-room",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-9",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "oval-stone",
+    "name": "Oval Stone",
+    "sources": [
+      {
+        "id": "pearl-oval-stone-lost-tower",
+        "locationId": "route-209-lost-tower-2f",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-8",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "sea-incense",
+    "name": "Sea Incense",
+    "sources": [
+      {
+        "id": "pearl-sea-incense-route-204",
+        "locationId": "route-204-south",
+        "requirements": {
+          "kind": "capability",
+          "id": "surf"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-13",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "luck-incense",
+    "name": "Luck Incense",
+    "sources": [
+      {
+        "id": "pearl-luck-incense-ravaged-path",
+        "locationId": "ravaged-path",
+        "requirements": {
+          "kind": "capability",
+          "id": "surf"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-13",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rose-incense",
+    "name": "Rose Incense",
+    "sources": [
+      {
+        "id": "pearl-rose-incense-route-212",
+        "locationId": "route-212-north",
+        "requirements": {
+          "kind": "capability",
+          "id": "surf"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-13",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rock-incense",
+    "name": "Rock Incense",
+    "sources": [
+      {
+        "id": "pearl-rock-incense-ironworks",
+        "locationId": "fuego-ironworks-interior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-29",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "full-incense",
+    "name": "Full Incense",
+    "sources": [
+      {
+        "id": "pearl-full-incense-veilstone-cliff",
+        "locationId": "veilstone",
+        "requirements": {
+          "kind": "capability",
+          "id": "rock-climb"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-17",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "wave-incense",
+    "name": "Wave Incense",
+    "sources": [
+      {
+        "id": "pearl-wave-incense-route-210-waterfall",
+        "locationId": "route-210-north",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "capability",
+              "id": "surf"
+            },
+            {
+              "kind": "capability",
+              "id": "waterfall"
+            }
+          ]
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-19",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "pure-incense",
+    "name": "Pure Incense",
+    "sources": [
+      {
+        "id": "pearl-pure-incense-route-221",
+        "locationId": "route-221",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-22",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "lax-incense",
+    "name": "Lax Incense",
+    "sources": [
+      {
+        "id": "pearl-lax-incense-route-225-cut",
+        "locationId": "route-225",
+        "requirements": {
+          "kind": "capability",
+          "id": "cut"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-24",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dawn-stone",
+    "name": "Dawn Stone",
+    "sources": [
+      {
+        "id": "pearl-dawn-stone-coronet-south-pool",
+        "locationId": "mount-coronet-south-1f",
+        "requirements": {
+          "kind": "capability",
+          "id": "surf"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-18",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      },
+      {
+        "id": "pearl-dawn-stone-route-225-cliff",
+        "locationId": "route-225",
+        "requirements": {
+          "kind": "capability",
+          "id": "rock-climb"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-24",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      },
+      {
+        "id": "bdsp-dawn-stone-pickup-11",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 11,
+          "maximumLevel": 20,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-dawn-stone-pickup-21",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 21,
+          "maximumLevel": 30,
+          "ratePercent": 0.3
+        }
+      },
+      {
+        "id": "bdsp-dawn-stone-pickup-31",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 31,
+          "maximumLevel": 40,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-dawn-stone-pickup-41",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 41,
+          "maximumLevel": 50,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-dawn-stone-pickup-51",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 51,
+          "maximumLevel": 60,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-dawn-stone-pickup-61",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 61,
+          "maximumLevel": 70,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-dawn-stone-pickup-71",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 71,
+          "maximumLevel": 80,
+          "ratePercent": 0.5
+        }
+      },
+      {
+        "id": "bdsp-dawn-stone-pickup-81",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 81,
+          "maximumLevel": 90,
+          "ratePercent": 0.9
+        }
+      },
+      {
+        "id": "bdsp-dawn-stone-pickup-91",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 91,
+          "maximumLevel": 100,
+          "ratePercent": 1.0
+        }
+      },
+      {
+        "id": "dawn-stone-whiteout-cave",
+        "locationId": "grand-underground-whiteout-cave",
+        "requirements": {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dusk-stone",
+    "name": "Dusk Stone",
+    "sources": [
+      {
+        "id": "pearl-dusk-stone-warehouse-door",
+        "locationId": "veilstone-warehouse",
+        "requirements": {
+          "kind": "milestone",
+          "id": "warehouse-open"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-17",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      },
+      {
+        "id": "bdsp-dusk-stone-pickup-11",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 11,
+          "maximumLevel": 20,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-dusk-stone-pickup-21",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 21,
+          "maximumLevel": 30,
+          "ratePercent": 0.3
+        }
+      },
+      {
+        "id": "bdsp-dusk-stone-pickup-31",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 31,
+          "maximumLevel": 40,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-dusk-stone-pickup-41",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 41,
+          "maximumLevel": 50,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-dusk-stone-pickup-51",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 51,
+          "maximumLevel": 60,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-dusk-stone-pickup-61",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 61,
+          "maximumLevel": 70,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-dusk-stone-pickup-71",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 71,
+          "maximumLevel": 80,
+          "ratePercent": 0.5
+        }
+      },
+      {
+        "id": "bdsp-dusk-stone-pickup-81",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 81,
+          "maximumLevel": 90,
+          "ratePercent": 0.9
+        }
+      },
+      {
+        "id": "bdsp-dusk-stone-pickup-91",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 91,
+          "maximumLevel": 100,
+          "ratePercent": 1.0
+        }
+      },
+      {
+        "id": "dusk-stone-bogsunk-cavern",
+        "locationId": "grand-underground-bogsunk-cavern",
+        "requirements": {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "shiny-stone",
+    "name": "Shiny Stone",
+    "sources": [
+      {
+        "id": "pearl-shiny-stone-iron-island",
+        "locationId": "iron-island-b3f",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-14",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      },
+      {
+        "id": "pearl-shiny-stone-route-228",
+        "locationId": "route-228",
+        "requirements": {
+          "kind": "capability",
+          "id": "bicycle"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-26",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      },
+      {
+        "id": "bdsp-shiny-stone-pickup-11",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 11,
+          "maximumLevel": 20,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-shiny-stone-pickup-21",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 21,
+          "maximumLevel": 30,
+          "ratePercent": 0.3
+        }
+      },
+      {
+        "id": "bdsp-shiny-stone-pickup-31",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 31,
+          "maximumLevel": 40,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-shiny-stone-pickup-41",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 41,
+          "maximumLevel": 50,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-shiny-stone-pickup-51",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 51,
+          "maximumLevel": 60,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-shiny-stone-pickup-61",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 61,
+          "maximumLevel": 70,
+          "ratePercent": 0.4
+        }
+      },
+      {
+        "id": "bdsp-shiny-stone-pickup-71",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 71,
+          "maximumLevel": 80,
+          "ratePercent": 0.5
+        }
+      },
+      {
+        "id": "bdsp-shiny-stone-pickup-81",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 81,
+          "maximumLevel": 90,
+          "ratePercent": 0.9
+        }
+      },
+      {
+        "id": "bdsp-shiny-stone-pickup-91",
+        "locationId": "valley-windworks-exterior",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        },
+        "details": {
+          "kind": "pickup",
+          "pokemonSourceId": "bdsp-valley-windworks-exterior-grass-pachirisu-1",
+          "minimumLevel": 91,
+          "maximumLevel": 100,
+          "ratePercent": 1.0
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "razor-claw",
+    "name": "Razor Claw",
+    "sources": [
+      {
+        "id": "pearl-razor-claw-victory-road",
+        "locationId": "victory-road-1f",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "capability",
+              "id": "strength"
+            },
+            {
+              "kind": "capability",
+              "id": "rock-climb"
+            }
+          ]
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-20",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "razor-fang",
+    "name": "Razor Fang",
+    "sources": [
+      {
+        "id": "pearl-razor-fang-battle-park-ground",
+        "locationId": "fight-area",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-23",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "upgrade",
+    "name": "Upgrade",
+    "sources": [
+      {
+        "id": "pearl-upgrade-oak-gift",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "capability",
+              "id": "national-dex"
+            },
+            {
+              "kind": "capability",
+              "id": "surf"
+            }
+          ]
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-22",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dubious-disc",
+    "name": "Dubious Disc",
+    "sources": [
+      {
+        "id": "pearl-dubious-disc-route-225-pond",
+        "locationId": "route-225",
+        "requirements": {
+          "kind": "capability",
+          "id": "surf"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-24",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "protector",
+    "name": "Protector",
+    "sources": [
+      {
+        "id": "pearl-protector-route-228",
+        "locationId": "route-228",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-26",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "metal-coat",
+    "name": "Metal Coat",
+    "sources": [
+      {
+        "id": "pearl-metal-coat-byron-house",
+        "locationId": "iron-island-exterior",
+        "requirements": {
+          "kind": "capability",
+          "id": "national-dex"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-14",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "reaper-cloth",
+    "name": "Reaper Cloth",
+    "sources": [
+      {
+        "id": "pearl-reaper-cloth-turnback-three-rooms",
+        "locationId": "turnback-cave-giratina-room",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hall-of-fame"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "diamond-pearl-walkthrough-28",
+            "dp-item-locations"
+          ],
+          "checkedOn": "2026-10-19"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dragon-scale",
+    "name": "Dragon Scale",
+    "sources": [],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "deep-sea-tooth",
+    "name": "Deep Sea Tooth",
+    "sources": [],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "kings-rock",
+    "name": "King's Rock",
+    "sources": [],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "deep-sea-scale",
+    "name": "Deep Sea Scale",
+    "sources": [],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "electirizer",
+    "name": "Electirizer",
+    "sources": [],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "magmarizer",
+    "name": "Magmarizer",
+    "sources": [],
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "odd-keystone",
+    "name": "Odd Keystone",
+    "sources": [
+      {
+        "id": "odd-keystone-underground",
+        "locationId": "eterna",
+        "requirements": {
+          "kind": "capability",
+          "id": "grand-underground"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "odd-keystone-route-208",
+        "locationId": "route-208",
+        "requirements": {
+          "kind": "all",
+          "requirements": []
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "odd-keystone-twinleaf",
+        "locationId": "twinleaf",
+        "requirements": {
+          "kind": "capability",
+          "id": "surf"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "bdsp-special-encounters"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

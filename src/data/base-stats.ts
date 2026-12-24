@@ -5,6 +5,7 @@ import sinnoh from '../../data/base-stats/sinnoh.json';
 import unova from '../../data/base-stats/unova.json';
 import kalos from '../../data/base-stats/kalos.json';
 import alola from '../../data/base-stats/alola.json';
+import galar from '../../data/base-stats/galar.json';
 import forms from '../../data/base-stats/forms.json';
 import references from '../../data/base-stats/references.json';
 import type { BaseStats } from '../domain/base-stats';
@@ -18,6 +19,8 @@ const gameTables: Readonly<Record<string, string>> = {
   x: 'xy', y: 'xy', 'omega-ruby': 'ao', 'alpha-sapphire': 'ao',
   sun: 'sm', moon: 'sm', 'ultra-sun': 'uu', 'ultra-moon': 'uu',
   'lets-go-pikachu': 'gg', 'lets-go-eevee': 'gg',
+  'brilliant-diamond': 'bdsp', 'shining-pearl': 'bdsp', sword: 'swsh', shield: 'swsh',
+  'legends-arceus': 'la',
 };
 interface StatRecord {
   id: string;
@@ -59,7 +62,7 @@ export function validateBaseStats(input: unknown): Result<Map<string, StatRecord
   return errors.length ? { ok: false, error: errors } : { ok: true, value: records };
 }
 
-export const rawBaseStats = [...kanto, ...johto, ...hoenn, ...sinnoh, ...unova, ...kalos, ...alola, ...forms];
+export const rawBaseStats = [...kanto, ...johto, ...hoenn, ...sinnoh, ...unova, ...kalos, ...alola, ...galar, ...forms];
 const checked = validateBaseStats(rawBaseStats);
 if (!checked.ok) throw new Error(checked.error.map(issue => `${issue.fieldPath} [${issue.recordId}]: ${issue.message}`).join('\n'));
 const records = checked.value;

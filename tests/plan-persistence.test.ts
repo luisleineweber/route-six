@@ -13,7 +13,7 @@ import { useAvailability } from '../src/features/planner/use-availability';
 const savedPlan: Plan = { page: 'team', state: { ...initialState, team: ['treecko', null, null, null, null, 'absol'] } };
 const letsGo = dataset.games.find(game => game.game.id === 'lets-go-pikachu')!;
 const letsGoPlan: Plan = { page: 'team', state: { gameId: 'lets-go-pikachu', milestoneId: letsGo.game.planner!.defaultMilestoneId,
-  respectLevelLimit: true, target: 'current-progress', team: ['pikachu-partner', null, null, null, null, null] } };
+  respectLevelLimit: true, ownsExpansions: true, target: 'current-progress', team: ['pikachu-partner', null, null, null, null, null] } };
 
 let root: ReturnType<typeof createRoot> | null = null;
 afterEach(() => {

@@ -1,0 +1,236 @@
+[
+  {
+    "pokemonId": "growlithe",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "arcanine",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "voltorb",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "electrode",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "typhlosion",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "qwilfish",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "darkrai",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Request 93 needs Brilliant Diamond or Shining Pearl save data on the same console.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "shaymin",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Request 92 needs Sword or Shield save data on the same console.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "samurott",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "lilligant",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "basculin",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "zorua",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "zoroark",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "braviary",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "sliggoo",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "goodra",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "avalugg",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "decidueye",
+    "formId": null,
+    "reason": "external-connection",
+    "explanation": "Only the Hisuian form lives in Hisui. This form needs Pokémon HOME.",
+    "review": {
+      "referenceIds": [
+        "la-encounters",
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  }
+]
