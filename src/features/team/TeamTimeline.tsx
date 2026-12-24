@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { ChevronDown, CircleMinus, Clock3, Route, Signpost } from 'lucide-react';
 import { pokemonIdentity } from '../../data/dataset';
 import { PokemonSprite, TypeIcon, typeTint } from '../../components/PokemonIdentity';
@@ -7,8 +7,6 @@ import type { AvailabilitySnapshot } from '../../domain/types';
 import { useGameData } from '../planner/GameContext';
 import { buildTeamTimeline, type TeamTimelineModel, type TimelineEvent, type TimelineStep } from './team-timeline';
 
-/** Phones start with a closed panel, so the catalogue stays near the team. */
-const narrowScreen = '(max-width: 40rem)';
 /** More steps than this do not fit in one row. */
 const maxRowSteps = 10;
 
@@ -21,14 +19,14 @@ function summaryText({ steps, members, missing }: TeamTimelineModel) {
   return missing.length ? `${placed} of ${members} join, the last ${point}` : `All ${members} join, the last ${point}`;
 }
 
+/** The panel starts closed, so the catalogue stays near the team. The summary already names the last join. */
 export function TeamTimeline({ snapshot, team, onDetails }: {
   snapshot: AvailabilitySnapshot | null; team: (string | null)[]; onDetails: (id: string) => void;
 }) {
   const game = useGameData();
-  const [startsOpen] = useState(() => typeof window === 'undefined' || !window.matchMedia(narrowScreen).matches);
   const timeline = useMemo(() => snapshot && buildTeamTimeline(game, snapshot, team), [game, snapshot, team]);
   if (!team.some(id => id !== null)) return null;
-  return <details className="team-timeline" open={startsOpen}>
+  return <details className="team-timeline">
     <summary>
       <h2>Team timeline</h2>
       {timeline && <span className="timeline-summary">{summaryText(timeline)}</span>}

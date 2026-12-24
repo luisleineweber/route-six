@@ -237,10 +237,11 @@ The Progress Planner shows a Team timeline below the team access status once the
 team has a member. It is one route with a point for each progress checkpoint.
 Gym routes run across wide screens and down narrow screens; longer Alola routes
 use two columns. Show the team size at each point as filled marks and a count.
-Place each member at its earliest proven milestone and name that milestone. If a
+Place each member at its earliest proven milestone and name that milestone. A
+change on a detour also waits for the level limit of its checkpoint. If a
 member joins before its evolution, show the joining Pokémon first and the chosen
 Pokémon at its own point with the evolution requirement. Pair Joins late and Detour with an icon. Late means
 that half of the checkpoints or more pass first. A detour is a stop that the
 main route does not require. List members without a compatible route below the
-timeline with a short reason. The panel starts closed on phones, with the
-summary visible. The route line is a data mark, not a divider.
+timeline with a short reason. The panel starts closed, with the summary visible,
+so the catalogue stays near the team. The route line is a data mark, not a divider.

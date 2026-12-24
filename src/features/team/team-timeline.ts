@@ -84,6 +84,8 @@ function createPlacement(game: GameData, snapshot: AvailabilitySnapshot, checkpo
   const selected = snapshot.query.milestoneId;
   const selectedStep = checkpointIds.indexOf(selected);
   const milestones = new Map(game.milestones.map(milestone => [milestone.id, milestone]));
+  const levelLimits = checkpointIds.map(id => snapshot.query.respectLevelLimit
+    ? game.bosses.find(boss => boss.id === milestones.get(id)!.nextBossId)?.highestLevel ?? Infinity : Infinity);
 
   function milestoneArrival(id: string): Arrival {
     const milestone = milestones.get(id)!;
@@ -96,12 +98,15 @@ function createPlacement(game: GameData, snapshot: AvailabilitySnapshot, checkpo
 
   return (path: AcquisitionPath): Arrival => path.firstMilestoneIds.map(id => {
     const arrival = milestoneArrival(id);
-    // Points before the selected one have an exact proof. Other proofs assume that the player already
-    // reached the selected point, so a detour that opens early can still need later story progress.
-    if (arrival.step >= selectedStep || ancestors(game, selected).has(id)) return arrival;
+    // Points before the selected one have an exact proof.
+    if (ancestors(game, selected).has(id)) return arrival;
     const detour = ancestors(game, id);
+    // Other proofs assume that the player already reached the selected point, so a detour that opens early can still need later story progress.
+    const accessible = (step: number) => step >= selectedStep || pathOpen(game, snapshot, path, new Set([...reachedBy[step], ...detour]));
+    // A detour has no level limit of its own, or the limit of a later boss. The player still has the limit of the current checkpoint.
+    const levelFits = (step: number) => !arrival.optional || path.minimumLevel <= levelLimits[step];
     let step = arrival.step;
-    while (step < selectedStep && !pathOpen(game, snapshot, path, new Set([...reachedBy[step], ...detour]))) step++;
+    while (step < checkpointIds.length && !(accessible(step) && levelFits(step))) step++;
     return { ...arrival, step };
   }).sort(compareArrivals)[0];
 }

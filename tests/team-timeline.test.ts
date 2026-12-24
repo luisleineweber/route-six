@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getAvailability } from '../src/domain/availability';
 import type { AvailabilitySnapshot, Dataset, GameData } from '../src/domain/types';
 import { GameContext } from '../src/features/planner/GameContext';
+import { progressCheckpointOptions } from '../src/features/planner/progress-checkpoints';
 import { TeamTimeline } from '../src/features/team/TeamTimeline';
 import { buildTeamTimeline, type TeamTimelineModel } from '../src/features/team/team-timeline';
 import { breed, evolution, fixture, milestone, none, review, source } from './fixtures';
@@ -72,6 +73,39 @@ describe('team timeline model', () => {
       'Gym 1: joins treecko at detour (detour)', 'Gym 2: joins pikachu at detour (detour)']);
   });
 
+  it('keeps an evolution on a detour behind the level limit of each checkpoint', () => {
+    // The limits are 15, 24, and 50.
+    const { game, at } = route(['treecko', 'grovyle', 'sceptile', 'pikachu', 'raichu']);
+    game.milestones.find(point => point.id === 'detour')!.nextBossId = null;
+    source(game, 'garden', 'treecko', 5, milestone('detour')); source(game, 'garden-catch', 'pikachu', 5, milestone('detour'));
+    evolution(game, 'treecko', 'grovyle', 16); evolution(game, 'grovyle', 'sceptile', 36); evolution(game, 'pikachu', 'raichu', 60);
+    for (const point of ['start', 'gate', 'future']) expect(events(buildTeamTimeline(game, at(point), ['grovyle', 'sceptile', 'raichu']))).toEqual([
+      'Gym 1: joins treecko at detour (detour)', 'Gym 1: joins treecko at detour (detour)', 'Gym 1: joins pikachu at detour (detour)',
+      'Gym 2: becomes grovyle at detour (detour)', 'Gym 3: becomes sceptile at detour (detour)', 'After Gym 3: becomes raichu at detour (detour)']);
+  });
+
+  it('waits when a later checkpoint has a lower level limit', () => {
+    const { game, at } = route(['treecko']);
+    game.bosses.find(boss => boss.id === 'first')!.highestLevel = 30;
+    game.milestones.find(point => point.id === 'detour')!.previousIds = ['gate'];
+    game.milestones.find(point => point.id === 'detour')!.nextBossId = null;
+    source(game, 'garden', 'treecko', 28, milestone('detour'));
+    for (const point of ['start', 'gate', 'future']) expect(events(buildTeamTimeline(game, at(point), ['treecko'])))
+      .toEqual(['Gym 3: joins treecko at detour (detour) (late)']);
+  });
+
+  it.each([
+    ['gold', 'typhlosion', '0 joins cyndaquil', '7 becomes typhlosion'],
+    ['red', 'arbok', '1 joins ekans', '2 becomes arbok'],
+  ])('shows the same dates in %s for %s from the first and the last checkpoint', (gameId, member, join, change) => {
+    const game = dataset.games.find(entry => entry.game.id === gameId)!;
+    const points = progressCheckpointOptions(game);
+    for (const point of [points[0], points.at(-1)!]) {
+      const model = buildTeamTimeline(game, snapshotAt(dataset, game, point.id), [member]);
+      expect(model.steps.flatMap((step, index) => step.events.map(event => `${index} ${event.kind} ${event.shownId}`))).toEqual([join, change]);
+    }
+  }, 60_000);
+
   it('adds a step after the last checkpoint only for members that need it', () => {
     const { game, at } = route(['pikachu', 'treecko']);
     source(game, 'now', 'treecko'); source(game, 'post', 'pikachu', 5, milestone('end'));
@@ -120,11 +154,15 @@ describe('team timeline panel', () => {
     const onDetails = vi.fn();
     const panel = show(game, at('gate'), ['grovyle', 'pikachu'], onDetails);
     expect(panel.querySelector('summary')!.textContent).toContain('1 of 2 join, the last by Gym 1');
+    const details = panel.querySelector('details')!;
+    expect(details.open).toBe(false);
+    details.open = true;
     const steps = [...panel.querySelectorAll('.timeline-step')];
     expect(steps.map(step => step.querySelector('.timeline-size .sr-only')!.textContent)).toEqual(['Team size: 1 of 2', 'Team size: 1 of 2', 'Team size: 1 of 2']);
     expect(steps.map(step => step.getAttribute('aria-current'))).toEqual([null, 'step', null]);
     const join = steps[0].querySelector('button')!;
-    expect(join.textContent).toBe('GrovyleHidden GardenDetour');
+    expect(join.textContent).toBe('TreeckoHidden GardenDetour');
+    expect(steps[1].querySelector('button')!.textContent).toBe('GrovyleFrom Treecko · Lv.\u00a016');
     act(() => join.click());
     expect(onDetails).toHaveBeenCalledWith('grovyle');
     expect(panel.querySelector('.timeline-missing')!.textContent).toContain('PikachuRequirement not met');
