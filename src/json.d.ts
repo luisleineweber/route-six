@@ -69,7 +69,34 @@ declare module '*/progress.json' {
   const data: Required<Omit<GameData, 'game' | 'profiles' | 'typeChart'>>;
   export default data;
 }
-declare module '*.json' {
-  const data: any;
+declare module '*/form-changes.json' {
+  const data: NonNullable<GameData['formChanges']>;
   export default data;
 }
+declare module '*/regional-dex.json' {
+  const data: string[];
+  export default data;
+}
+declare module '*/partner-version-index.json' {
+  const data: Record<string, string[]>;
+  export default data;
+}
+declare module '*.schema.json' {
+  const data: import('ajv').SchemaObject & { $id: string; properties: Record<string, unknown> };
+  export default data;
+}
+declare module '*/data/forms.json' {
+  const data: NonNullable<SharedData['forms']>;
+  export default data;
+}
+
+type StatTable = import('./data/base-stats').StatRecord[];
+declare module '*/base-stats/kanto.json' { const data: StatTable; export default data; }
+declare module '*/base-stats/johto.json' { const data: StatTable; export default data; }
+declare module '*/base-stats/hoenn.json' { const data: StatTable; export default data; }
+declare module '*/base-stats/sinnoh.json' { const data: StatTable; export default data; }
+declare module '*/base-stats/unova.json' { const data: StatTable; export default data; }
+declare module '*/base-stats/kalos.json' { const data: StatTable; export default data; }
+declare module '*/base-stats/alola.json' { const data: StatTable; export default data; }
+declare module '*/base-stats/galar.json' { const data: StatTable; export default data; }
+declare module '*/base-stats/forms.json' { const data: StatTable; export default data; }
