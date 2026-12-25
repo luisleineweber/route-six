@@ -22,7 +22,7 @@ function blocked(members: [string, Blocker['code'], string][]): AvailabilitySnap
 }
 
 function render(snapshot: AvailabilitySnapshot, team: string[], target: 'current-progress' | 'whole-game' = 'current-progress') {
-  return renderToStaticMarkup(createElement(TeamWarnings, { snapshot, team, target, onDetails: () => {} }));
+  return renderToStaticMarkup(createElement(TeamWarnings, { snapshot, check: checkTeam(snapshot, team, target), team, target, onDetails: () => {} }));
 }
 
 describe('team access warnings', () => {

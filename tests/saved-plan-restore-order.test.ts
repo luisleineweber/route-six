@@ -3,6 +3,8 @@ import { act, createElement, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dataset, emerald, initialState } from './local-data';
+import { activeTeam, readLibrary } from '../src/features/planner/local-teams';
+const activeText = () => activeTeam(readLibrary()!)?.text ?? null;
 import { planStorageKey, writePlan, type Plan } from '../src/features/planner/saved-plan';
 import { useSavedPlan } from '../src/features/planner/use-saved-plan';
 import type { PlannerPage } from '../src/components/AppHeader';
@@ -80,7 +82,7 @@ describe('plan restore order', () => {
     await game.loaded();
     expect(view.state).toEqual(letsGoPlan.state);
     expect(view.page).toBe('progress');
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ ...letsGoPlan, page: 'progress' }));
+    expect(activeText()).toBe(writePlan({ ...letsGoPlan, page: 'progress' }));
   });
 
   it('removes a link that failed to load when the edits of the player win', async () => {
@@ -90,7 +92,7 @@ describe('plan restore order', () => {
     act(() => view.setState(edited));
     await game.failed();
     expect(location.hash).toBe('');
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ state: edited, page: 'team' }));
+    expect(activeText()).toBe(writePlan({ state: edited, page: 'team' }));
   });
 
   it('keeps edits from the start when a later invalid link falls back to the saved plan', async () => {
@@ -103,7 +105,7 @@ describe('plan restore order', () => {
     await game.loaded();
     await settle();
     expect(view.state).toEqual(edited);
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ state: edited, page: 'team' }));
+    expect(activeText()).toBe(writePlan({ state: edited, page: 'team' }));
   });
 
   it('does not apply an older link or remove a newer link from the address', async () => {
@@ -118,7 +120,7 @@ describe('plan restore order', () => {
     changeHash();
     await settle();
     expect(view.state).toEqual(torchicPlan.state);
-    expect(location.hash).toBe('');
+    expect(location.hash).toBe(newer);
   });
 
   it('keeps an opened link in the address while the browser does not save the plan', async () => {
@@ -130,7 +132,7 @@ describe('plan restore order', () => {
     await settle();
     expect(view.state).toEqual(torchicPlan.state);
     expect(location.hash).toBe(link);
-    expect(view.notice).toContain('This browser did not save your plan.');
+    expect(view.notice).toBeNull();
   });
 });
 
@@ -143,7 +145,7 @@ describe('plan save rule', () => {
     await game.failed();
     expect(location.hash).toBe(link);
     act(() => view.setState(edited));
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ state: edited, page: 'team' }));
+    expect(activeText()).toBe(writePlan({ state: edited, page: 'team' }));
     // A reload must not open the link over the saved edit.
     expect(location.hash).toBe('');
   });
@@ -155,9 +157,9 @@ describe('plan save rule', () => {
     const view = mountPlanner(game.load);
     await game.failed();
     act(() => view.setPage('progress'));
-    expect(localStorage.getItem(planStorageKey)).toBe(stored);
+    expect(activeText()).toBe(stored);
     act(() => view.setState(edited));
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ state: edited, page: 'progress' }));
+    expect(activeText()).toBe(writePlan({ state: edited, page: 'progress' }));
   });
 
   it('F3: saves an edit at once while the start restore still loads', async () => {
@@ -165,10 +167,10 @@ describe('plan save rule', () => {
     const game = slowLetsGo();
     const view = mountPlanner(game.load);
     act(() => view.setState(edited));
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ state: edited, page: 'team' }));
+    expect(activeText()).toBe(writePlan({ state: edited, page: 'team' }));
     await game.loaded();
     expect(view.state).toEqual(edited);
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ state: edited, page: 'team' }));
+    expect(activeText()).toBe(writePlan({ state: edited, page: 'team' }));
   });
 
   it('G1: removes a link that failed to load after the saved plan opened, once a later edit is saved', async () => {
@@ -182,7 +184,7 @@ describe('plan save rule', () => {
     expect(view.state).toEqual(torchicPlan.state);
     expect(location.hash).toBe(link);
     act(() => view.setState(edited));
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ state: edited, page: 'team' }));
+    expect(activeText()).toBe(writePlan({ state: edited, page: 'team' }));
     expect(location.hash).toBe('');
   });
 
@@ -194,7 +196,7 @@ describe('plan save rule', () => {
     const otherTab = writePlan({ state: edited, page: 'team' });
     localStorage.setItem(planStorageKey, otherTab);
     act(() => view.setPage('progress'));
-    expect(localStorage.getItem(planStorageKey)).toBe(otherTab);
+    expect(activeText()).toBe(otherTab);
   });
 
   it('G3: keeps edits that return to the start plan while the saved plan loads', async () => {
@@ -203,10 +205,10 @@ describe('plan save rule', () => {
     const view = mountPlanner(game.load);
     act(() => view.setState(edited));
     act(() => view.setState(initialState));
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ state: initialState, page: 'team' }));
+    expect(activeText()).toBe(writePlan({ state: initialState, page: 'team' }));
     await game.loaded();
     expect(view.state).toEqual(initialState);
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ state: initialState, page: 'team' }));
+    expect(activeText()).toBe(writePlan({ state: initialState, page: 'team' }));
   });
 
   it('R6-1: drops a pasted link when the player goes back before its game loads', async () => {
@@ -222,7 +224,7 @@ describe('plan save rule', () => {
     changeHash();
     await game.loaded();
     expect(view.state).toEqual(torchicPlan.state);
-    expect(localStorage.getItem(planStorageKey)).toBe(stored);
+    expect(activeText()).toBe(stored);
   });
 
   it('R6-1: opens the saved plan when the player leaves a start link before its game loads', async () => {
@@ -263,7 +265,7 @@ describe('plan save rule', () => {
     const view = mountPlanner(slowLetsGo().load);
     await settle();
     act(() => view.setPage('progress'));
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ state: initialState, page: 'progress' }));
+    expect(activeText()).toBe(writePlan({ state: initialState, page: 'progress' }));
   });
 
   it('R7-1: opens a link pasted after an edit during a slow start restore', async () => {
@@ -275,7 +277,7 @@ describe('plan save rule', () => {
     changeHash();
     await settle();
     expect(view.state).toEqual(torchicPlan.state);
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan(torchicPlan));
+    expect(activeText()).toBe(writePlan({ state: edited, page: 'team' }));
   });
 
   it('R7-2: a game switch selected before a link does not replace the link when it ends first', async () => {
@@ -290,8 +292,8 @@ describe('plan save rule', () => {
     expect(location.hash).toBe(link);
     await game.loaded();
     expect(view.state).toEqual(letsGoPlan.state);
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan(letsGoPlan));
-    expect(location.hash).toBe('');
+    expect(activeText()).toBe(writePlan({ state: edited, page: 'team' }));
+    expect(location.hash).toBe(link);
   });
 
   it('R7-3: opens the saved plan at once when the player leaves a slow start link', async () => {
@@ -311,7 +313,7 @@ describe('plan save rule', () => {
     act(() => view.setPage('progress'));
     await game.failed();
     await settle();
-    expect(localStorage.getItem(planStorageKey)).toBe(writePlan({ state: initialState, page: 'progress' }));
+    expect(activeText()).toBe(writePlan({ state: initialState, page: 'progress' }));
   });
 
   it('R7-5: removes the save failure notice when a later save succeeds', async () => {
@@ -327,7 +329,7 @@ describe('plan save rule', () => {
     act(() => view.setState(edited));
     expect(view.notice).toContain('This browser did not save your plan.');
     act(() => view.setState(torchicPlan.state));
-    expect(data.get(planStorageKey)).toBe(writePlan(torchicPlan));
+    expect(activeText()).toBe(writePlan(torchicPlan));
     expect(view.notice).toBeNull();
   });
 });

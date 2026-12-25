@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "files": {
+    "sm.js": {
+      "url": "https://raw.githubusercontent.com/Scotts-Thoughts/pokemon-data/96107bb60fc031b699602483ce67fe201443af1d/encounters/by_location/sun_moon.js",
+      "sha256": "f64f607db171eafdaecaa58f2f7d9b78a3028565125897bd86ac7be3c657ff72"
+    },
+    "usum.js": {
+      "url": "https://raw.githubusercontent.com/Scotts-Thoughts/pokemon-data/96107bb60fc031b699602483ce67fe201443af1d/encounters/by_location/ultra_sun_ultra_moon.js",
+      "sha256": "48c482214070c2cf6bffb12ed46831ab17511fc544e3123903b37bf19ce51915"
+    },
+    "pokemon_species.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/de6760be38b60a3024f1d9054330ff265f0dc619/data/v2/csv/pokemon_species.csv",
+      "sha256": "e66e2eeb25fd3836b0ebab6bf87bbf01960aa3c0555e2bac495fa8393c5e0c45"
+    },
+    "pokemon_evolution.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/de6760be38b60a3024f1d9054330ff265f0dc619/data/v2/csv/pokemon_evolution.csv",
+      "sha256": "a7a57fe79c076264e4895c889a736114ee57061d539ead236d8ab2e9ac3a5efa"
+    }
+  }
+}

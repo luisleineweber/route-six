@@ -2,12 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AvailabilityQuery, AvailabilitySnapshot, GameData } from '../../domain/types';
 import type { PlannerState } from './state';
 
-export type AvailabilityRequest = { id: number; query: AvailabilityQuery; game?: GameData };
+export type AvailabilityRequest = { id: number; query: AvailabilityQuery; game?: GameData; selections?: string[] };
 
-export function useAvailability(state: PlannerState, game: GameData, enabled = true) {
+export function useAvailability(state: PlannerState, game: GameData, enabled = true, selections?: string[]) {
   const worker = useRef<Worker | null>(null);
   const sequence = useRef(0);
-  const workerGames = useRef(new Set<GameData>());
+  const workerGame = useRef<GameData | null>(null);
+  const busy = useRef(false);
+  const queued = useRef<(() => void) | null>(null);
   const [snapshot, setSnapshot] = useState<AvailabilitySnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Each retry starts a new worker and sends the current query again.
@@ -29,9 +31,18 @@ export function useAvailability(state: PlannerState, game: GameData, enabled = t
       return;
     }
     worker.current = instance;
-    workerGames.current.clear();
+    workerGame.current = null;
+    busy.current = false;
     instance.onmessage = event => {
-      if (worker.current !== instance || event.data.id !== sequence.current) return;
+      if (worker.current !== instance) return;
+      busy.current = false;
+      if (queued.current) {
+        const send = queued.current;
+        queued.current = null;
+        send();
+        return;
+      }
+      if (event.data.id !== sequence.current) return;
       if (event.data.error || !event.data.result.ok) {
         const message = event.data.error ?? JSON.stringify(event.data.result.error);
         console.error('Availability failed:', message); setError(message); return;
@@ -43,25 +54,35 @@ export function useAvailability(state: PlannerState, game: GameData, enabled = t
       instance.terminate(); worker.current = null;
       console.error('Availability worker failed:', event.message); setError(event.message || 'The access check failed.');
     };
-  }, [enabled, state.gameId, state.milestoneId, state.respectLevelLimit, state.ownsExpansions, attempt]);
+  }, [enabled, game, state.gameId, state.milestoneId, state.respectLevelLimit, state.ownsExpansions, attempt]);
   useEffect(() => () => {
     worker.current?.terminate();
     worker.current = null;
-  }, []);
+    workerGame.current = null;
+    queued.current = null;
+  }, [game]);
   useEffect(() => {
     const instance = worker.current;
     if (!enabled || state.milestoneId === null || !instance) return;
     sequence.current++;
     setError(null);
-    const request: AvailabilityRequest = { id: sequence.current, query: {
+    const request: AvailabilityRequest = { id: sequence.current, selections, query: {
       gameId: state.gameId, milestoneId: state.milestoneId, respectLevelLimit: state.respectLevelLimit,
       ownsExpansions: state.ownsExpansions,
     } };
-    if (!workerGames.current.has(game)) request.game = game;
-    instance.postMessage(request);
-    workerGames.current.add(game);
-  }, [enabled, game, state.gameId, state.milestoneId, state.respectLevelLimit, state.ownsExpansions, attempt]);
+    const send = () => {
+      if (workerGame.current !== game) request.game = game;
+      instance.postMessage(request);
+      workerGame.current = game;
+      busy.current = true;
+    };
+    if (!busy.current) { send(); return; }
+    // Collapse rapid changes while the worker is busy.
+    queued.current = send;
+    return () => { queued.current = null; };
+  }, [enabled, game, state.gameId, state.milestoneId, state.respectLevelLimit, state.ownsExpansions, attempt, selections]);
   const loading = enabled && (!snapshot || snapshot.query.gameId !== state.gameId || snapshot.query.milestoneId !== state.milestoneId
-    || snapshot.query.respectLevelLimit !== state.respectLevelLimit || (snapshot.query.ownsExpansions !== false) !== state.ownsExpansions);
+    || snapshot.query.respectLevelLimit !== state.respectLevelLimit || (snapshot.query.ownsExpansions !== false) !== state.ownsExpansions
+    || (selections ? selections.some(id => !snapshot.entries[id]) : game.profiles.some(profile => !snapshot.entries[profile.pokemonId])));
   return { snapshot: enabled && !loading ? snapshot : null, loading, error: enabled ? error : null, retry };
 }

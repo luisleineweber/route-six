@@ -1040,7 +1040,7 @@
       "secret-potion-received"
     ],
     "locationId": "olivine-lighthouse-light-room",
-    "nextBossId": "jasmine",
+    "nextBossId": "chuck",
     "review": {
       "referenceIds": [
         "soulsilver-pret-2026-10-13"
@@ -1835,6 +1835,7 @@
     ],
     "locationId": "league-lance-room",
     "nextBossId": null,
+    "noNextBossReason": "The Champion is defeated, so no boss follows in the main story.",
     "review": {
       "referenceIds": [
         "soulsilver-pret-2026-10-13"
@@ -1853,6 +1854,7 @@
     ],
     "locationId": "league-hall-of-fame",
     "nextBossId": null,
+    "noNextBossReason": "The League is complete, so no boss follows in the main story.",
     "review": {
       "referenceIds": [
         "heartgold-source"

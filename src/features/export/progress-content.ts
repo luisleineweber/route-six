@@ -39,7 +39,7 @@ export interface ProgressRouteOption {
   evolutionNotes: string[];
 }
 
-function evolutionRequirement(game: GameData, rule: Evolution) {
+export function evolutionRequirement(game: GameData, rule: Evolution) {
   return rule.trigger === 'use-item' ? game.items.find(item => item.id === rule.itemId)!.name
     : rule.trigger === 'player-trade' ? 'Player trade'
     : rule.minimumLevel ? `Lv. ${rule.minimumLevel}` : 'Level up';

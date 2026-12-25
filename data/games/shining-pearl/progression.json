@@ -926,6 +926,7 @@
     ],
     "locationId": "pokemon-league",
     "nextBossId": null,
+    "noNextBossReason": "Cynthia is the final main-story boss and has been defeated.",
     "review": {
       "referenceIds": [
         "bdsp-walkthrough"

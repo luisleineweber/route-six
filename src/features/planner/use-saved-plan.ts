@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { loadGame } from '../../data/game-loader';
+import { loadCatalogue } from '../../data/game-loader';
 import type { GameData } from '../../domain/types';
 import type { PlannerPage } from '../../components/AppHeader';
-import { isPlanLink, readStored, restorePlan, savePlan, writePlan, type Plan } from './saved-plan';
-import type { PlannerState } from './state';
+import { checkPlan, isPlanLink, readPlan, restorePlan, writePlan, type Plan } from './saved-plan';
+import { createInitialState, type PlannerState } from './state';
 
-const storage = () => window.localStorage;
+import { activeTeam, readLibrary, saveTeam, teamsFor, type LocalTeam } from './local-teams';
 const saveFailedNotice = 'This browser did not save your plan. Copy a link to keep it.';
 
 /** The plan without its page. A change of page is not an edit of the plan. */
@@ -16,39 +16,19 @@ function removeLink(hash: string) {
   if (window.location.hash === hash) history.replaceState(history.state, '', window.location.pathname + window.location.search);
 }
 
-/**
- * Restores the plan from a plan link or the browser storage after the start
- * page hydrates, opens plan links that the player pastes into the running
- * page, and saves each change. The server render and the first client render
- * always show the start game, so hydration matches.
- *
- * Save rule:
- * - The page writes storage when the plan content (the plan without its page) differs from the
- *   baseline, or when a valid plan link opened. The baseline is the content that needs no save:
- *   the start plan, an opened saved plan, or the last saved plan.
- * - A change of page alone writes only while storage still holds the plan that this page wrote or
- *   opened, or still holds no plan when it held none. So a saved plan that failed to load or still loads, or a newer plan from another tab, stays.
- * - Edits are saved at once, also while a plan loads.
- *
- * Restore rules:
- * - Edits that the player makes while a plan loads win over that plan, also when they lead back to
- *   the plan from before the load. The page counts edits; it does not compare plan texts. A game
- *   switch counts once, when the player selects it (`noteEdit`); the state change when its game
- *   loaded is not a new edit (`noteApplied`).
- * - A plan link compares with the edits from its own start. Only the saved plan at start compares
- *   with the edits from the start.
- * - The result of a plan link is ignored when the address no longer shows that link, for example
- *   after Back. At start, the page then opens the saved plan at once.
- * - A restore notice does not hide the notice that the browser did not save the plan. The next
- *   successful save removes that notice.
- * - A plan link leaves the address when it is invalid, when edits of the player win, or when a save
- *   that the link or an edit after the link caused succeeds, whatever the result of the link was. So a reload
- *   never opens a link over a saved plan. A link whose game failed to load stays for a reload until
- *   the player edits the plan.
- * - A result that arrives after the address shows another plan link is ignored.
- */
-export function useSavedPlan(state: PlannerState, page: PlannerPage, apply: (plan: Plan & { game: GameData }) => void, load = loadGame) {
+// Preview edits stay in memory until the player explicitly saves a copy.
+export function useSavedPlan(state: PlannerState, page: PlannerPage, apply: (plan: Plan & { game: GameData }) => void, load = loadCatalogue) {
   const [notice, setNotice] = useState<string | null>(null);
+  const selected = useRef<LocalTeam | undefined>(undefined);
+  const previewHash = useRef<string | null>(null);
+  const [preview, setPreview] = useState(false);
+  const [teams, setTeams] = useState<LocalTeam[]>([]);
+  function refresh(gameId: string) {
+    const library = readLibrary();
+    setTeams(library ? teamsFor(library, gameId) : []);
+    if (!library) setNotice('Your saved plan could not be restored. Local data was left unchanged.');
+  }
+  useEffect(() => refresh(state.gameId), [state.gameId]);
   const latest = useRef({ state, page, apply });
   // Counts edits of the plan content. A plan that the page applies is not an edit.
   const edits = useRef(0);
@@ -64,7 +44,7 @@ export function useSavedPlan(state: PlannerState, page: PlannerPage, apply: (pla
   // True while storage holds this page's plan; `written` is then its full text, or null for no plan.
   const owns = useRef(false);
   const written = useRef<string | null>(null);
-  // An opened link asks for one save, also when the content did not change.
+  // An explicit copy or team selection needs a write even if its contents match.
   const force = useRef(false);
   const [saveRequest, setSaveRequest] = useState(0);
   // The plan link of the newest request and the edit count at its start. A successful save after a
@@ -90,6 +70,10 @@ export function useSavedPlan(state: PlannerState, page: PlannerPage, apply: (pla
       if (loadingLink) addressLink.current = { hash, edits: edits.current };
       const ownEdits = edits.current;
       const ownPage = latest.current.page;
+      const library = readLibrary();
+      const stored = library ? activeTeam(library) : undefined;
+      // Validate a snapshot without deleting the original if validation fails.
+      const storage = () => ({ getItem: () => stored?.text ?? null, setItem() {}, removeItem() {} });
       void restorePlan({ hash, storage, loadGame: load, fallback }).then(result => {
         if (current !== request) return;
         loadingLink = null;
@@ -111,12 +95,13 @@ export function useSavedPlan(state: PlannerState, page: PlannerPage, apply: (pla
           // A change of page during the load stays.
           const plan = { ...result.plan, page: pageNow !== pageBefore ? pageNow : result.plan.page };
           baseline.current = stateText(plan.state);
-          if (result.link === 'opened') {
-            force.current = true; setSaveRequest(value => value + 1);
-          } else {
-            // The plan came from storage.
-            owns.current = true; written.current = writePlan(result.plan);
-          }
+          const shared = result.link === 'opened';
+          previewHash.current = shared ? hash : null;
+          setPreview(shared);
+          selected.current = shared ? undefined : stored;
+          owns.current = !shared;
+          written.current = writePlan(result.plan);
+          force.current = false;
           shownContent.current = baseline.current;
           latest.current.apply(plan);
           if (result.link === 'invalid') removeLink(hash);
@@ -130,7 +115,7 @@ export function useSavedPlan(state: PlannerState, page: PlannerPage, apply: (pla
           owns.current = true; written.current = null;
           if (pageNow !== startPage) setSaveRequest(value => value + 1);
         }
-        if (result.notice || fallback) showNotice(result.notice);
+        if (result.notice || (fallback && library)) showNotice(result.notice);
       });
     };
     open(true);
@@ -145,22 +130,25 @@ export function useSavedPlan(state: PlannerState, page: PlannerPage, apply: (pla
   }, [load]);
 
   useEffect(() => {
+    if (previewHash.current) return;
     const content = stateText(state);
     const text = writePlan({ state, page });
     const edited = content !== baseline.current;
     if (!force.current && !edited) {
       if (!owns.current || text === written.current) return;
       // Another tab may have saved a newer plan. A change of page must not overwrite it.
-      if (readStored(storage) !== written.current) { owns.current = false; return; }
+      const library = readLibrary();
+      if (!library || (activeTeam(library)?.text ?? null) !== written.current) { owns.current = false; return; }
     }
-    const saved = savePlan(storage, { state, page });
-    if (!saved.ok) {
-      console.warn('The plan applies to this visit only. The browser did not save it.', saved.error);
+    const saved = saveTeam({ state, page }, selected.current);
+    if (!saved) {
       if (saveFailed.current) return;
       saveFailed.current = true;
       setNotice(saveFailedNotice);
       return;
     }
+    selected.current = saved;
+    refresh(state.gameId);
     if (saveFailed.current) {
       saveFailed.current = false;
       setNotice(current => current === saveFailedNotice ? null : current);
@@ -170,8 +158,57 @@ export function useSavedPlan(state: PlannerState, page: PlannerPage, apply: (pla
     baseline.current = content; written.current = text; owns.current = true; force.current = false;
   }, [state, page, saveRequest]);
 
+  function leavePreview() {
+    if (previewHash.current) removeLink(previewHash.current);
+    previewHash.current = null;
+    setPreview(false);
+  }
+
   return {
-    notice,
+    notice, preview, teams, selectedName: selected.current?.name ?? '',
+    isPreview: () => previewHash.current !== null,
+    saveCopy(name: string) {
+      const copy = saveTeam({ state, page }, undefined, name);
+      if (!copy) { setNotice(saveFailedNotice); return false; }
+      edits.current++;
+      selected.current = copy;
+      baseline.current = stateText(state);
+      written.current = copy.text;
+      owns.current = true;
+      saveFailed.current = false;
+      setNotice(null);
+      leavePreview();
+      refresh(state.gameId);
+      return true;
+    },
+    openTeam(team: LocalTeam, game: GameData) {
+      const plan = readPlan(team.text);
+      if (!plan || plan.state.gameId !== game.game.id || !checkPlan(plan, game)) {
+        setNotice('This team does not match the selected game.');
+        return;
+      }
+      edits.current++;
+      leavePreview();
+      selected.current = team;
+      force.current = true;
+      latest.current.apply({ ...plan, game });
+      setSaveRequest(value => value + 1);
+    },
+    switchTeam(game: GameData, next: PlannerState) {
+      const library = readLibrary();
+      const team = library && teamsFor(library, next.gameId)[0];
+      const plan = team && readPlan(team.text);
+      if (previewHash.current) next = createInitialState(game);
+      leavePreview();
+      selected.current = undefined;
+      if (!team || !plan) return next;
+      if (!checkPlan(plan, game)) {
+        setNotice('The stored team could not be opened. It was left unchanged.');
+        return next;
+      }
+      selected.current = team;
+      return plan.state;
+    },
     dismissNotice: () => setNotice(null),
     /** Counts an edit that changes the state only later, such as a game switch. */
     noteEdit: () => { edits.current++; },

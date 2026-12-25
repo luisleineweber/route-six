@@ -134,6 +134,8 @@ export interface Milestone {
   nextBossId: Id | null;
   /** Set for progress that needs a paid expansion. */
   expansionId?: Id;
+  /** Why no boss follows. A main-story milestone without a next boss needs it. */
+  noNextBossReason?: string;
   review: Review;
 }
 
@@ -392,6 +394,8 @@ export interface AcquisitionPath {
   breedingSteps: BreedingStep[];
   genders: Gender[];
   minimumLevel: Level;
+  /** The highest level that any Pokémon on this route needs, such as a breeding parent or the holder of an item. */
+  requiredLevel: Level;
   firstMilestoneIds: Id[];
   choices: ChoiceSelection[];
   claims: ResourceClaim[];

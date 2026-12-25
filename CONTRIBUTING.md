@@ -96,6 +96,9 @@ game rules. Every record keeps its reference IDs and review date.
   form change so the planner can explain the requirement.
 - `previousIds` gives mandatory access. List order and `displayOrder` never
   grant access.
+- Every main-story milestone names its next boss in `nextBossId`: the next boss
+  that the player has not beaten in game order. That boss sets the level limit.
+  When no boss follows, set it to null and give a `noNextBossReason`.
 - Requirements are tagged trees: `all`, `any`, `milestone`, `location`,
   `capability`, `item` and `pokemon`. An empty `any` is invalid.
 - `maxUses: null` means repeatable. A positive value limits one playthrough.

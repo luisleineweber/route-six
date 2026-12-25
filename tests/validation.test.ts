@@ -10,8 +10,8 @@ function changed(edit:(data:Dataset)=>void) {
 }
 function messages(result:ReturnType<typeof validateDataset>) {return result.ok?[]:result.error.map(e=>e.message);}
 describe('Data validation',()=>{
-  // All 32 games together take several seconds to validate.
-  it('validates the complete local dataset',()=>{expect(validateDataset(rawDataset).ok).toBe(true);},60000);
+  // All games together take several seconds to validate.
+  it('validates the complete local dataset',()=>{expect(validateDataset(rawDataset)).toMatchObject({ok:true});},60_000);
   it.each(['types', 'eggs', 'genders'])('rejects same-generation profile differences in %s', field=>{
     const ids=field==='genders'?['x','y']:['emerald','ruby'];
     const data=structuredClone({...dataset,games:dataset.games.filter(game=>ids.includes(game.game.id))});
@@ -44,6 +44,15 @@ describe('Data validation',()=>{
   });
   it('rejects unknown cross references and review references',()=>{expect(messages(changed(d=>d.games[0].sources[0].locationId='missing')).join()).toContain('Unknown location');expect(messages(changed(d=>d.pokemon[0].review.referenceIds=['missing'])).join()).toContain('Unknown review');});
   it('rejects milestone cycles and unrooted progress',()=>{expect(messages(changed(d=>d.games[0].milestones[0].previousIds=['route-102'])).join()).toContain('cycle');expect(messages(changed(d=>d.games[0].milestones[1].previousIds=[])).join()).toContain('rooted');});
+  it('rejects a main-story milestone without a level limit unless it gives a reason',()=>{
+    const point=(d:Dataset,id:string)=>d.games[0].milestones.find(m=>m.id===id)!;
+    expect(messages(changed(d=>{point(d,'brawly-defeated').nextBossId=null;})).join()).toContain('Main-story milestone has no level limit');
+    expect(messages(changed(d=>{delete point(d,'wallace-defeated').noNextBossReason;})).join()).toContain('Main-story milestone has no level limit');
+    expect(messages(changed(d=>{point(d,'brawly-defeated').noNextBossReason='Not needed.';})).join()).toContain('Only a milestone without a next boss');
+  });
+  it('rejects a reason that hides a missing level limit before a later boss',()=>{
+    expect(messages(changed(d=>{const m=d.games[0].milestones.find(m=>m.id==='brawly-defeated')!;m.nextBossId=null;m.noNextBossReason='No boss.';})).join()).toContain('requires it and has one');
+  });
   it('rejects sources without game profiles and incomplete type charts',()=>{expect(messages(changed(d=>{d.games[0].profiles=d.games[0].profiles.filter(profile=>profile.pokemonId!=='ralts');})).join()).toContain('Unknown Pokémon');expect(messages(changed(d=>d.games[0].typeChart.matrix[0].pop())).join()).toContain('square and complete');});
   it('rejects reversed levels and impossible fixed genders',()=>{
     expect(messages(changed(d=>d.games[0].sources[0].level={kind:'range',minimum:20,maximum:2})).join()).toContain('reversed');expect(messages(changed(d=>d.games[0].sources.find(s=>s.pokemonId==='beldum')!.genders=['female'])).join()).toContain('Source genders');

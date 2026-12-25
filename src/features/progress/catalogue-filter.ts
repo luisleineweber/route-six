@@ -1,6 +1,7 @@
-import { pokemonById, pokemonNames } from '../../data/dataset';
-import type { AvailabilityEntry, AvailabilitySnapshot, GameData, PlanningTarget } from '../../domain/types';
-import { regionalDexName, sortPokemonByPokedex } from '../planner/pokedex-order';
+import type { CatalogueAccess } from './catalogue-access';
+import { catalogueIndex, searchCatalogue, type Filters } from './catalogue-index';
+import type { AvailabilityEntry, GameData, PlanningTarget } from '../../domain/types';
+
 
 export type CatalogueStatus = AvailabilityEntry['status'] | 'obtainable';
 
@@ -12,42 +13,34 @@ export function defaultCatalogueStatus(target: PlanningTarget): CatalogueStatus 
   return target === 'whole-game' ? 'obtainable' : 'available';
 }
 
-export function matchesCatalogueStatus(entry: AvailabilityEntry, status: CatalogueStatus) {
+export function matchesCatalogueStatus(entry: Pick<AvailabilityEntry, 'status'>, status: CatalogueStatus) {
   return status === 'obtainable'
-    ? entry.currentPathIds.length > 0 || entry.futurePathIds.length > 0
+    ? entry.status === 'available' || entry.status === 'later'
     : entry.status === status;
 }
 
-export function matchingCataloguePokemon(game: GameData, query: string, selectedTypes: readonly string[]) {
-  const words = query.toLowerCase().trim().split(/\s+/);
-  const profiles = new Map(game.profiles.map(profile => [profile.pokemonId, profile]));
-  const starterForms = new Set(game.sources.filter(source => source.details.kind === 'starter').map(source => source.formId));
-  // A game that has only the regional form of a species (such as Hisui) excludes the base form explicitly.
-  const excludedBases = new Set(game.exclusions.filter(exclusion => exclusion.formId === null).map(exclusion => exclusion.pokemonId));
-  const sorted = sortPokemonByPokedex(game.profiles.map(profile => pokemonById.get(profile.pokemonId)!), game);
-  return sorted.flatMap(pokemon => {
-    const profile = profiles.get(pokemon.id)!;
-    const dexName = profile.regionalDex === undefined ? 'National' : regionalDexName(game, profile.regionalDexSectionId);
-    const dexTerms = `${pokemon.nationalDex} ${profile.regionalDex ?? ''} ${dexName}`;
-    const selections = [
-      { id: pokemon.id, types: profile.types },
-      ...(profile.forms ?? []).map(form => ({ id: form.formId, types: form.types })),
-    ];
-    const starterForm = profile.forms?.find(form => starterForms.has(form.formId));
-    const alolanFormId = game.game.region === 'Alola' && profile.regionalDex !== undefined ? `${pokemon.id}-alola` : undefined;
-    const nativeFormId = excludedBases.has(pokemon.id) ? profile.forms?.[0]?.formId : undefined;
-    const preferred = selections.findIndex(selection => selection.id === (starterForm?.formId ?? alolanFormId ?? nativeFormId));
-    if (preferred > 0) selections.unshift(...selections.splice(preferred, 1));
-    const ids = selections.filter(({ id, types }) => {
-      const terms = `${pokemonNames.get(id)} ${dexTerms} ${types.join(' ')}`.toLowerCase();
-      return words.every(word => terms.includes(word)) && matchesCatalogueTypes(types, selectedTypes);
-    }).map(selection => selection.id);
-    return ids.length ? [{ profile, ids }] : [];
-  });
+export function matchingCataloguePokemon(game: GameData, query: string, selectedTypes: readonly string[],
+  filters: Filters = {}, team: (string|null)[] = [], access: CatalogueAccess | null = null) {
+  const index = catalogueIndex(game);
+  const groups = new Map<GameData['profiles'][number], string[]>();
+  for (const { id, base } of searchCatalogue(index, query, [...selectedTypes], filters, team)) {
+    const entry = access?.entries[id];
+    if (filters.beforeGym && entry && entry.status !== 'available') continue;
+    if (filters.noTrading && entry && access) {
+      const allowed = 'noTrade' in entry ? entry.noTrade : 'paths' in access &&
+        (entry.currentPathIds.length ? entry.currentPathIds : entry.futurePathIds)
+          .some(key => access.paths[key].sourceIds.every(source => !index.trades.has(source)));
+      if (!allowed) continue;
+    }
+    const ids = groups.get(base) ?? [];
+    ids.push(id);
+    groups.set(base, ids);
+  }
+  return Array.from(groups, ([profile, ids]) => ({ profile, ids }));
 }
 
 /** Choose a form only after checking that the same form matches all active filters. */
-export function matchingCatalogueSelection(ids: readonly string[], snapshot: AvailabilitySnapshot | null, status: CatalogueStatus) {
+export function matchingCatalogueSelection(ids: readonly string[], snapshot: CatalogueAccess | null, status: CatalogueStatus) {
   if (!snapshot) return ids[0];
   return ids.find(id => {
     const entry = snapshot.entries[id];

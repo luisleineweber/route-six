@@ -1,5 +1,8 @@
 node_modules/
+__pycache__/
 dist/
+public/availability/
+public/catalogues/
 dist-ssr/
 *.tsbuildinfo
 .env.local

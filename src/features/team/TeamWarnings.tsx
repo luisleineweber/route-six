@@ -1,14 +1,12 @@
 import { CheckCircle2, Clock3, Info, TriangleAlert } from 'lucide-react';
 import { pokemonNames, pokemonIdentity } from '../../data/dataset';
-import { checkTeam } from '../../domain/team/check-team';
-import type { AvailabilitySnapshot, PlanningTarget } from '../../domain/types';
+import type { AvailabilitySnapshot, PlanningTarget, TeamCheck } from '../../domain/types';
 import { groupTeamWarnings } from './team-warning-summary';
 
-export function TeamWarnings({ snapshot, team, target, onDetails }: {
-  snapshot: AvailabilitySnapshot; team: string[]; target: PlanningTarget; onDetails: (id: string) => void;
+export function TeamWarnings({ snapshot, check, team, target, onDetails }: {
+  snapshot: AvailabilitySnapshot; check: TeamCheck; team: string[]; target: PlanningTarget; onDetails: (id: string) => void;
 }) {
   if (!team.length) return <div className="team-access team-access-summary" role="status"><Info size={18} aria-hidden="true" /><p>Add a Pokémon to check team access.</p></div>;
-  const check = checkTeam(snapshot, team, target);
   const later = team.filter(id => snapshot.entries[id].status === 'later');
   if (check.feasible) return <div className="team-access team-access-summary team-access-success" role="status">
     <CheckCircle2 size={18} aria-hidden="true" />

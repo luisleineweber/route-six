@@ -6,7 +6,7 @@ import { progressContent } from '../src/features/export/progress-content';
 
 function path(id: string, sourceId: string, evolutionIds: string[] = []): AcquisitionPath {
   return { id, pokemonId: 'raichu', sourceIds: [sourceId], evolutionIds, breedingSteps: [],
-    genders: ['female'], minimumLevel: 25, firstMilestoneIds: ['league'], choices: [], claims: [], coProductIds: [] };
+    genders: ['female'], minimumLevel: 25, requiredLevel: 25, firstMilestoneIds: ['league'], choices: [], claims: [], coProductIds: [] };
 }
 
 function snapshot(paths: AcquisitionPath[], current: string[], future: string[] = []): AvailabilitySnapshot {
