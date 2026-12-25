@@ -11,7 +11,7 @@ function changed(edit:(data:Dataset)=>void) {
 function messages(result:ReturnType<typeof validateDataset>) {return result.ok?[]:result.error.map(e=>e.message);}
 describe('Data validation',()=>{
   // All games together take several seconds to validate.
-  it('validates the complete local dataset',()=>{expect(validateDataset(rawDataset).ok).toBe(true);},60000);
+  it('validates the complete local dataset',()=>{expect(validateDataset(rawDataset)).toMatchObject({ok:true});},60_000);
   it.each(['types', 'eggs', 'genders'])('rejects same-generation profile differences in %s', field=>{
     const ids=field==='genders'?['x','y']:['emerald','ruby'];
     const data=structuredClone({...dataset,games:dataset.games.filter(game=>ids.includes(game.game.id))});
