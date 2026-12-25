@@ -108,6 +108,8 @@ export function getAvailability(data: Dataset, query: AvailabilityQuery): Result
       const existing = canonical.get(key);
       if (existing) {
         aliases.set(path.id, existing.id);
+        // The same route can use other parents in another context. The higher level is safe for both.
+        existing.requiredLevel = Math.max(existing.requiredLevel, path.requiredLevel);
         // A future optional visit includes the selected history. It cannot make
         // an existing catch available earlier than its current proof.
         if (!future || !currentKeys.has(key)) {

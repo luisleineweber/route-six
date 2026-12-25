@@ -4,7 +4,7 @@ import { planStorageKey, writePlan, type Plan } from '../src/features/planner/sa
 
 const plan = (gameId: string, member: string): Plan => ({ page: 'team', state: {
   team: [member, null, null, null, null, null], gameId, milestoneId: null,
-  respectLevelLimit: true, target: 'current-progress',
+  respectLevelLimit: true, ownsExpansions: true, target: 'current-progress',
 } });
 
 it('keeps named copies by game and resolves shared, saved and unknown game IDs', () => {

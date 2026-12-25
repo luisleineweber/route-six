@@ -42,7 +42,7 @@ export function formChangePaths(ctx: AccessContext): ProofPath[] {
         const path: ProofPath = { ...parent, id: '', formId: change.toFormId,
           formChangeIds: [...(parent.formChangeIds ?? []), change.id], genders,
           sourceIds: unique([...parent.sourceIds, ...witness.sourceIds]),
-          firstMilestoneIds: [ctx.milestone.id], choices: mergeChoices([...parent.choices, ...witness.choices]),
+          requiredLevel: Math.max(parent.requiredLevel, witness.requiredLevel), firstMilestoneIds: [ctx.milestone.id], choices: mergeChoices([...parent.choices, ...witness.choices]),
           ancestors: unique([...parent.ancestors, from]),
           individuals: [...parent.individuals.map(individual => {
             if (individual.storedByOrigin === parent.outputOrigin) {

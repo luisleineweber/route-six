@@ -12,11 +12,14 @@ export interface Witness {
   itemUses: ProofPath['itemUses'];
   sourceIds: string[];
   minimumLevel: number;
+  /** The highest level of any Pokémon that this witness uses. */
+  requiredLevel: number;
 }
-export const emptyWitness = (): Witness => ({ choices: [], individuals: [], itemUses: [], sourceIds: [], minimumLevel: 1 });
+export const emptyWitness = (): Witness => ({ choices: [], individuals: [], itemUses: [], sourceIds: [], minimumLevel: 1, requiredLevel: 1 });
 export function mergeWitness(a: Witness, b: Witness): Witness {
   return { choices: mergeChoices([...a.choices, ...b.choices]), individuals: [...a.individuals, ...b.individuals],
-    itemUses: [...a.itemUses, ...b.itemUses], sourceIds: unique([...a.sourceIds, ...b.sourceIds]), minimumLevel: Math.max(a.minimumLevel, b.minimumLevel) };
+    itemUses: [...a.itemUses, ...b.itemUses], sourceIds: unique([...a.sourceIds, ...b.sourceIds]), minimumLevel: Math.max(a.minimumLevel, b.minimumLevel),
+    requiredLevel: Math.max(a.requiredLevel, b.requiredLevel) };
 }
 
 const ancestryCache = new WeakMap<GameData, Map<string, Set<string>>>();
@@ -145,7 +148,7 @@ function evaluateRequirement(ctx: AccessContext, req: Requirement, seen: Set<str
     return usefulPaths(ctx, ctx.paths.get(req.id) ?? []).map(path => ({ choices: path.choices,
       individuals: Array.from({ length: req.quantity }, (_, copy) => path.individuals.map(p => p.origin === path.outputOrigin && p.use === 'consume'
         ? { ...p, use: req.consumed ? p.use : 'retain' as const, ...(req.quantity>1?{copy}:{}) } : p)).flat(),
-      itemUses: path.itemUses, sourceIds: path.sourceIds, minimumLevel: path.minimumLevel }));
+      itemUses: path.itemUses, sourceIds: path.sourceIds, minimumLevel: path.minimumLevel, requiredLevel: path.requiredLevel }));
   }
   const item = ctx.game.items.find(i => i.id === req.id);
   if (!item) throw new Error(`Missing item: ${req.id}`);

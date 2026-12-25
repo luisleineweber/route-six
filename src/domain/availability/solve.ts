@@ -109,7 +109,8 @@ export function solve(game: GameData, milestone: Milestone, respectLevelLimit: b
           const outputOrigin = `source:${source.id}`;
           const path: ProofPath = { id: '', pokemonId: source.pokemonId, formId: source.formId ?? null,
             formChangeIds: [], outputOrigin, sourceIds: unique([source.id, ...witness.sourceIds]),
-            evolutionIds: [], breedingSteps: [], genders: [gender], minimumLevel, firstMilestoneIds: [milestone.id],
+            evolutionIds: [], breedingSteps: [], genders: [gender], minimumLevel,
+            requiredLevel: Math.max(minimumLevel, witness.requiredLevel), firstMilestoneIds: [milestone.id],
             choices: mergeChoices([...(source.choice ? [source.choice] : []), ...witness.choices]), claims: [], coProductIds: [],
             individuals: [...witness.individuals.map(p=>p.use==='consume'&&!p.consumedBy&&source.maxUses===1?{...p,consumedBy:source.id}:p),
               { origin: outputOrigin, gender, stages: [`${selectionId(source.pokemonId, source.formId)}:${gender}`], use: 'consume', coProducts: [] }],
@@ -140,7 +141,8 @@ export function solve(game: GameData, milestone: Milestone, respectLevelLimit: b
         for (const gender of genders) for (const witness of witnesses) {
           const path: ProofPath = { ...parent, id: '', pokemonId: evolution.toPokemonId, formId: evolution.toFormId ?? null,
             sourceIds: unique([...parent.sourceIds, ...witness.sourceIds]), evolutionIds: [...parent.evolutionIds, evolution.id],
-            genders: [gender], minimumLevel: witness.minimumLevel, choices: mergeChoices([...parent.choices, ...witness.choices]),
+            genders: [gender], minimumLevel: witness.minimumLevel,
+            requiredLevel: Math.max(parent.requiredLevel, witness.minimumLevel, witness.requiredLevel), choices: mergeChoices([...parent.choices, ...witness.choices]),
             firstMilestoneIds: [milestone.id], coProductIds: evolution.coProductIds,
             individuals: [...parent.individuals.map(p => p.origin === parent.outputOrigin && p.use === 'consume' ? { ...p,
               stages: [...p.stages, `${to}:${gender}`], coProducts: evolution.coProductIds } : p), ...witness.individuals],

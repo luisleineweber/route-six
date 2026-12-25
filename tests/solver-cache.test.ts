@@ -96,6 +96,16 @@ describe('Reuse of earlier solved progress', () => {
     expect(later.paths.has('grovyle')).toBe(true);
   });
 
+  it('finds a wild Pokémon that a lower catch limit blocked in the reused context', () => {
+    const { game } = testGame();
+    source(game, 'wild-grovyle', 'grovyle', 12, undefined, { details: { kind: 'static' } });
+    game.game.catchLevelCeilings = [{ milestoneId: null, level: 10 }, { milestoneId: 'gate', level: 20 }];
+    const direct = (context: AccessContext) => context.paths.get('grovyle')?.some(path => path.outputOrigin === 'source:wild-grovyle') ?? false;
+    const earlier = solve(game, game.milestones.find(row => row.id === 'start')!, true);
+    expect(direct(earlier)).toBe(false);
+    expect(direct(solve(game, game.milestones.find(row => row.id === 'gate')!, true, new Set(), 'later', earlier))).toBe(true);
+  });
+
   it('does not carry a later optional visit into an earlier query', () => {
     const value = testGame();
     for (const id of ['optional', 'start']) {

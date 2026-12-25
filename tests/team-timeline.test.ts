@@ -94,6 +94,37 @@ describe('team timeline model', () => {
       .toEqual(['Gym 3: joins treecko at detour (detour) (late)']);
   });
 
+  it('counts the level of a breeding parent and of an item holder', () => {
+    // The limits are 15, 24, and 50. The egg and the evolution need no level themselves.
+    const { game, at } = route(['treecko', 'ralts', 'pikachu', 'raichu']);
+    game.milestones.find(point => point.id === 'detour')!.nextBossId = null;
+    game.capabilities.find(capability => capability.id === 'day-care')!.requirements = none;
+    source(game, 'parents', 'treecko', 29, milestone('detour')); breed(game, 'treecko-egg', ['treecko'], 'treecko');
+    source(game, 'holder', 'ralts', 5, milestone('detour')); source(game, 'mouse', 'pikachu', 5);
+    game.items.push({ id: 'stone', name: 'Stone', review, sources: [{ id: 'pickup-stone', locationId: 'field', requirements: none, maxUses: null, choice: null, review,
+      details: { kind: 'pickup', pokemonSourceId: 'holder', minimumLevel: 41, maximumLevel: 50, ratePercent: 1 } }] });
+    evolution(game, 'pikachu', 'raichu', null, { trigger: 'use-item', itemId: 'stone', requirements: { kind: 'item', id: 'stone', quantity: 1, consumed: true } });
+    for (const point of ['start', 'gate']) {
+      const snapshot = at(point);
+      expect(Object.values(snapshot.paths).filter(path => path.breedingSteps.length).map(path => [path.minimumLevel, path.requiredLevel])).toContainEqual([5, 29]);
+      expect(events(buildTeamTimeline(game, snapshot, ['treecko', 'raichu']))).toEqual([
+        'Gym 1: joins pikachu at start', 'Gym 3: joins treecko at detour (detour) (late)', 'Gym 3: becomes raichu at detour (detour)']);
+    }
+  });
+
+  // Mr. Mime hatches from a level 29 parent. Pickup finds the Shiny Stone from level 41.
+  it.each([['mr-mime', 'Fantina', 29], ['mime-jr', 'Fantina', 29], ['roserade', 'Roark', 41]])(
+    'keeps %s in Platinum behind the level that its route needs', (member, gym, level) => {
+      const game = dataset.games.find(entry => entry.game.id === 'platinum')!;
+      const points = progressCheckpointOptions(game);
+      const point = points.find(option => option.label.includes(gym))!;
+      const model = buildTeamTimeline(game, snapshotAt(dataset, game, point.id), [member]);
+      const step = model.steps.findIndex(option => option.events.some(event => event.shownId === member));
+      const milestone = game.milestones.find(entry => entry.id === points[step]?.id);
+      expect(step).toBeGreaterThan(points.indexOf(point));
+      expect(game.bosses.find(boss => boss.id === milestone?.nextBossId)?.highestLevel ?? 100).toBeGreaterThanOrEqual(level);
+    }, 60_000);
+
   it.each([
     ['gold', 'typhlosion', '0 joins cyndaquil', '7 becomes typhlosion'],
     ['red', 'arbok', '1 joins ekans', '2 becomes arbok'],

@@ -36,7 +36,7 @@ const evolved: AcquisitionPath = {
     && source.locationId === 'meteor-falls' && source.details.kind === 'wild'
     && source.details.method === 'good-rod')!.id],
   evolutionIds: ['barboach-to-whiscash'], breedingSteps: [], genders: ['female'],
-  minimumLevel: 30, firstMilestoneIds: [], choices: [], claims: [], coProductIds: [],
+  minimumLevel: 30, requiredLevel: 30, firstMilestoneIds: [], choices: [], claims: [], coProductIds: [],
 };
 
 describe('detail acquisition paths', () => {

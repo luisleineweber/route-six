@@ -392,6 +392,8 @@ export interface AcquisitionPath {
   breedingSteps: BreedingStep[];
   genders: Gender[];
   minimumLevel: Level;
+  /** The highest level that any Pokémon on this route needs, such as a breeding parent or the holder of an item. */
+  requiredLevel: Level;
   firstMilestoneIds: Id[];
   choices: ChoiceSelection[];
   claims: ResourceClaim[];

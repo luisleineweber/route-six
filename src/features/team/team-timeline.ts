@@ -103,8 +103,9 @@ function createPlacement(game: GameData, snapshot: AvailabilitySnapshot, checkpo
     const detour = ancestors(game, id);
     // Other proofs assume that the player already reached the selected point, so a detour that opens early can still need later story progress.
     const accessible = (step: number) => step >= selectedStep || pathOpen(game, snapshot, path, new Set([...reachedBy[step], ...detour]));
-    // A detour has no level limit of its own, or the limit of a later boss. The player still has the limit of the current checkpoint.
-    const levelFits = (step: number) => !arrival.optional || path.minimumLevel <= levelLimits[step];
+    // A detour has no level limit of its own, or the limit of a later boss. The player still has the limit of the current checkpoint,
+    // also for breeding parents and for the holder of an item.
+    const levelFits = (step: number) => !arrival.optional || path.requiredLevel <= levelLimits[step];
     let step = arrival.step;
     while (step < checkpointIds.length && !(accessible(step) && levelFits(step))) step++;
     return { ...arrival, step };

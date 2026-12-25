@@ -36,7 +36,7 @@ const kanto = fixture('lets-go-pikachu', 'Kanto');
 
 const path: AcquisitionPath = {
   id: 'field-catch', pokemonId: 'rattata', formId: 'rattata-alola', sourceIds: ['local-rattata'],
-  evolutionIds: [], breedingSteps: [], genders: ['male', 'female'], minimumLevel: 3,
+  evolutionIds: [], breedingSteps: [], genders: ['male', 'female'], minimumLevel: 3, requiredLevel: 3,
   firstMilestoneIds: [], choices: [], claims: [], coProductIds: [],
 };
 
