@@ -76,7 +76,8 @@ describe('team timeline model', () => {
   it('keeps an evolution on a detour behind the level limit of each checkpoint', () => {
     // The limits are 15, 24, and 50.
     const { game, at } = route(['treecko', 'grovyle', 'sceptile', 'pikachu', 'raichu']);
-    game.milestones.find(point => point.id === 'detour')!.nextBossId = null;
+    Object.assign(game.milestones.find(point => point.id === 'detour')!,
+      { nextBossId: null, noNextBossReason: 'The garden is a dead end with no boss.' });
     source(game, 'garden', 'treecko', 5, milestone('detour')); source(game, 'garden-catch', 'pikachu', 5, milestone('detour'));
     evolution(game, 'treecko', 'grovyle', 16); evolution(game, 'grovyle', 'sceptile', 36); evolution(game, 'pikachu', 'raichu', 60);
     for (const point of ['start', 'gate', 'future']) expect(events(buildTeamTimeline(game, at(point), ['grovyle', 'sceptile', 'raichu']))).toEqual([
@@ -88,7 +89,8 @@ describe('team timeline model', () => {
     const { game, at } = route(['treecko']);
     game.bosses.find(boss => boss.id === 'first')!.highestLevel = 30;
     game.milestones.find(point => point.id === 'detour')!.previousIds = ['gate'];
-    game.milestones.find(point => point.id === 'detour')!.nextBossId = null;
+    Object.assign(game.milestones.find(point => point.id === 'detour')!,
+      { nextBossId: null, noNextBossReason: 'The garden is a dead end with no boss.' });
     source(game, 'garden', 'treecko', 28, milestone('detour'));
     for (const point of ['start', 'gate', 'future']) expect(events(buildTeamTimeline(game, at(point), ['treecko'])))
       .toEqual(['Gym 3: joins treecko at detour (detour) (late)']);
@@ -97,7 +99,8 @@ describe('team timeline model', () => {
   it('counts the level of a breeding parent and of an item holder', () => {
     // The limits are 15, 24, and 50. The egg and the evolution need no level themselves.
     const { game, at } = route(['treecko', 'ralts', 'pikachu', 'raichu']);
-    game.milestones.find(point => point.id === 'detour')!.nextBossId = null;
+    Object.assign(game.milestones.find(point => point.id === 'detour')!,
+      { nextBossId: null, noNextBossReason: 'The garden is a dead end with no boss.' });
     game.capabilities.find(capability => capability.id === 'day-care')!.requirements = none;
     source(game, 'parents', 'treecko', 29, milestone('detour')); breed(game, 'treecko-egg', ['treecko'], 'treecko');
     source(game, 'holder', 'ralts', 5, milestone('detour')); source(game, 'mouse', 'pikachu', 5);

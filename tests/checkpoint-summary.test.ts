@@ -1,6 +1,6 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { compileAvailability } from '../scripts/compile-availability';
-import { readSummary, summaryQueries, validateSummaryFile } from '../src/data/availability-summary';
+import { loadAvailabilitySummary, readSummary, summaryQueries, validateSummaryFile } from '../src/data/availability-summary';
 import { getAvailability } from '../src/domain/availability';
 import { capability, fixture, milestone, none, source } from './fixtures';
 
@@ -43,5 +43,24 @@ it('leaves expansion Pokémon out when the player does not own the expansions', 
     const summary = readSummary(game, file, query);
     for (const [id, entry] of Object.entries(live.value.entries)) expect(summary.entries[id].status).toBe(entry.status);
     expect(summary.entries.torchic.status).toBe(query.ownsExpansions ? 'available' : 'blocked');
+  }
+});
+
+it('rejects a structurally valid stale checkpoint and retries with the build fingerprint', async () => {
+  const { game } = fixture(['treecko']);
+  source(game, 'starter', 'treecko');
+  const file = compileAvailability(game);
+  const query = summaryQueries(game)[0];
+  const fetchSummary = vi.fn()
+    .mockResolvedValueOnce(Response.json({ ...file, fingerprint: 'old' }))
+    .mockResolvedValueOnce(Response.json({ ...file, fingerprint: 'current' }));
+  vi.stubGlobal('__AVAILABILITY_FINGERPRINTS__', { [game.game.id]: 'current' });
+  vi.stubGlobal('fetch', fetchSummary);
+  try {
+    await expect(loadAvailabilitySummary(game, query)).rejects.toThrow('Stale availability summary');
+    await expect(loadAvailabilitySummary(game, query)).resolves.toEqual(readSummary(game, file, query));
+    expect(fetchSummary).toHaveBeenLastCalledWith('/availability/' + game.game.id + '.json?v=current');
+  } finally {
+    vi.unstubAllGlobals();
   }
 });

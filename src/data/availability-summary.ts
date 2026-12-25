@@ -80,15 +80,21 @@ export function readSummary(game: GameData, file: SummaryFile, query: Availabili
     entries: Object.fromEntries(file.ids.map((id, i) => [id, file.rows[indices[i]]])) };
 }
 
+declare const __AVAILABILITY_FINGERPRINTS__: Record<string, string>;
+
 const pending = new WeakMap<GameData, Promise<SummaryFile>>();
 
 export async function loadAvailabilitySummary(game: GameData, query: AvailabilityQuery): Promise<AvailabilitySummary | null> {
   if (query.gameId !== game.game.id || !progressCheckpoints(game, query.ownsExpansions !== false).some(point => point.id === query.milestoneId)) return null;
+  const expected = __AVAILABILITY_FINGERPRINTS__[game.game.id];
+  if (!expected) return null;
   let request = pending.get(game);
   if (!request) {
-    request = fetch(import.meta.env.BASE_URL + 'availability/' + game.game.id + '.json').then(async response => {
+    request = fetch(import.meta.env.BASE_URL + 'availability/' + game.game.id + '.json?v=' + expected).then(async response => {
       if (!response.ok) throw new Error('Could not load availability for ' + game.game.id + ' (' + response.status + ')');
-      return validateSummaryFile(game, await response.json());
+      const file = await response.json();
+      if (file.fingerprint !== expected) throw new Error('Stale availability summary for ' + game.game.id);
+      return validateSummaryFile(game, file);
     }).catch(error => { pending.delete(game); throw error; });
     pending.set(game, request);
   }
