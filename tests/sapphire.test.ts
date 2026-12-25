@@ -36,8 +36,8 @@ describe('Sapphire reviewed catalogue layer', () => {
     expect(genThree).toHaveLength(386);
     expect(profiles.map(profile => profile.pokemonId).sort())
       .toEqual(genThree.map(entry => entry.id).sort());
-    const regional = profiles.filter(profile => profile.regionalDex != null)
-      .map(profile => profile.regionalDex)
+    const regional = profiles.map(profile => profile.regionalDex)
+      .filter(number => number != null)
       .sort((left, right) => left - right);
     expect(regional).toEqual(Array.from({ length: 202 }, (_, index) => index + 1));
   });
@@ -91,9 +91,9 @@ describe('Sapphire reviewed catalogue layer', () => {
 
   it('uses Sapphire Gym and Victory Road checkpoints with the pre-League default', () => {
     const milestoneIds = new Set(milestones.map(milestone => milestone.id));
-    const checkpointIds = game.planner.checkpoints.map(checkpoint => checkpoint.milestoneId);
+    const checkpointIds = game.planner!.checkpoints.map(checkpoint => checkpoint.milestoneId);
     expect(game).toMatchObject({ id: 'sapphire', firstMilestoneId: 'littleroot' });
-    expect(game.planner.defaultMilestoneId).toBe('victory-road');
+    expect(game.planner!.defaultMilestoneId).toBe('victory-road');
     expect(checkpointIds).toHaveLength(9);
     expect(new Set(checkpointIds).size).toBe(9);
     expect(checkpointIds.every(id => milestoneIds.has(id))).toBe(true);

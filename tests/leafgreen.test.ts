@@ -108,9 +108,9 @@ describe('LeafGreen reviewed data layer', () => {
 
   it('uses a real progress checkpoint as the default', () => {
     const milestoneIds = new Set(progression.map((milestone) => milestone.id));
-    expect(milestoneIds.has(game.firstMilestoneId)).toBe(true);
-    expect(milestoneIds.has(game.planner.defaultMilestoneId)).toBe(true);
-    expect(game.planner.checkpoints.some((checkpoint) => checkpoint.milestoneId === game.planner.defaultMilestoneId))
+    expect(milestoneIds.has(game.firstMilestoneId!)).toBe(true);
+    expect(milestoneIds.has(game.planner!.defaultMilestoneId)).toBe(true);
+    expect(game.planner!.checkpoints.some((checkpoint) => checkpoint.milestoneId === game.planner!.defaultMilestoneId))
       .toBe(true);
     expect(game.breeding?.hatchLevel).toBe(5);
     expect(validGame(game)).toBe(true);
@@ -206,19 +206,20 @@ describe('LeafGreen reviewed data layer', () => {
       (requirement.requirements ?? []).some(child => hasCapability(child, id));
     const wildSources = sources.filter(source => source.details.kind === 'wild');
     for (const source of wildSources) {
-      if (typeof source.details.method !== 'string' || typeof source.details.ratePercent !== 'number') {
+      const { details, level } = source;
+      if (details.kind !== 'wild' || details.ratePercent === null || level.kind !== 'range') {
         throw new Error(`Invalid wild encounter details: ${source.id}`);
       }
       mapIds.add(source.locationId);
-      const suffix = `-${source.details.method}-${source.pokemonId}-lv${source.level.minimum}-${source.level.maximum}`;
+      const suffix = `-${details.method}-${source.pokemonId}-lv${level.minimum}-${level.maximum}`;
       expect(source.id).toMatch(new RegExp(`${suffix}$`));
-      const tableKey = `${source.id.slice(0, -suffix.length)}-${source.details.method}`;
-      tableMethods.set(tableKey, (tableMethods.get(tableKey) ?? 0) + source.details.ratePercent);
+      const tableKey = `${source.id.slice(0, -suffix.length)}-${details.method}`;
+      tableMethods.set(tableKey, (tableMethods.get(tableKey) ?? 0) + details.ratePercent);
       expect(locations.some(location => location.id === source.locationId)).toBe(true);
       expect(source.genders).toEqual(profiles.find(profile => profile.pokemonId === source.pokemonId)?.genders);
-      if (source.details.method !== 'grass') {
-        expect(capabilityIds.has(source.details.method)).toBe(true);
-        expect(hasCapability(source.requirements, source.details.method)).toBe(true);
+      if (details.method !== 'grass') {
+        expect(capabilityIds.has(details.method)).toBe(true);
+        expect(hasCapability(source.requirements, details.method)).toBe(true);
       }
       expect(source.review.referenceIds).toEqual(['leafgreen-encounters']);
     }

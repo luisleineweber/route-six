@@ -195,7 +195,7 @@ describe('Yellow reviewed core data', () => {
     expect(bosses.filter(boss => boss.kind === 'gym').map(boss => boss.badgeNumber))
       .toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     expect(game.firstMilestoneId).toBe('pallet-town');
-    expect(game.planner.defaultMilestoneId).toBe('victory-road');
+    expect(game.planner!.defaultMilestoneId).toBe('victory-road');
   });
 
   it('covers the Yellow story, locations, and field access gates', () => {
@@ -215,7 +215,7 @@ describe('Yellow reviewed core data', () => {
       (milestone.locationId === null || locationIds.has(milestone.locationId)) &&
       (milestone.nextBossId === null || bossIds.has(milestone.nextBossId))
     )).toBe(true);
-    expect(game.planner.checkpoints.every(checkpoint => milestoneIds.has(checkpoint.milestoneId))).toBe(true);
+    expect(game.planner!.checkpoints.every(checkpoint => milestoneIds.has(checkpoint.milestoneId))).toBe(true);
     expect(Array.from({ length: 25 }, (_, index) => `route-${index + 1}`)
       .every(id => locationIds.has(id))).toBe(true);
     expect(milestones.filter(milestone => milestone.kind === 'route').map(milestone => milestone.locationId).sort())
@@ -243,7 +243,7 @@ describe('Yellow reviewed core data', () => {
     expect(milestones.find(milestone => milestone.id === 'route-19')?.previousIds).toEqual(['koga-defeated']);
     expect(milestones.find(milestone => milestone.id === 'route-23')?.previousIds).toEqual(['giovanni-defeated']);
     expect(capabilities.filter(entry => ['cut','fly','surf','strength','flash'].includes(entry.id))
-      .map(entry => entry.requirements.requirements?.[0].id)).toEqual(['hm01-cut','hm02-fly','hm03-surf','hm04-strength','hm05-flash']);
+      .map(entry => (entry.requirements as { requirements?: { id: string }[] }).requirements?.[0].id)).toEqual(['hm01-cut','hm02-fly','hm03-surf','hm04-strength','hm05-flash']);
     expect(new Set(sources.map(entry => entry.pokemonId)).size).toBeGreaterThan(100);
     expect(exclusions.every(entry => !sources.some(source => source.pokemonId === entry.pokemonId))).toBe(true);
     expect(items.find(entry => entry.id === 'moon-stone')?.sources).toHaveLength(5);

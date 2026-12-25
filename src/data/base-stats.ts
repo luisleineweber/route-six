@@ -19,7 +19,7 @@ const gameTables: Readonly<Record<string, string>> = {
   sun: 'sm', moon: 'sm', 'ultra-sun': 'uu', 'ultra-moon': 'uu',
   'lets-go-pikachu': 'gg', 'lets-go-eevee': 'gg',
 };
-interface StatRecord {
+export interface StatRecord {
   id: string;
   stats: { tables: string[]; values: BaseStats }[];
   review: { referenceIds: string[]; checkedOn: string };
