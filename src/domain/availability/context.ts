@@ -1,4 +1,4 @@
-import type { GameData, Milestone, PokemonProfile, PokemonSource, Requirement } from '../types';
+import type { Boss, GameData, Milestone, PokemonProfile, PokemonSource, Requirement } from '../types';
 import type { ProofPath } from '../proofs';
 import { mergeChoices, unique } from '../proofs';
 import { itemSourceWitnesses, usefulItemWitnesses } from './item-sources';
@@ -37,6 +37,21 @@ export function ancestors(game: GameData, id: string): Set<string> {
     found.add(current); m.previousIds.forEach(visit);
   }
   visit(id); cache.set(id, found); return found;
+}
+
+/** The boss that sets the level limit, or null when no boss follows. Missing data must not lift the limit. */
+export function nextBoss(game: GameData, milestone: Milestone): Boss | null {
+  if (milestone.nextBossId === null) {
+    if (milestone.phase === 'main-story' && !milestone.noNextBossReason) throw new Error(`Missing next boss: ${milestone.id}`);
+    return null;
+  }
+  const boss = game.bosses.find(b => b.id === milestone.nextBossId);
+  if (!boss) throw new Error(`Unknown next boss: ${milestone.nextBossId}`);
+  return boss;
+}
+
+export function levelLimitAt(game: GameData, milestone: Milestone, respectLevelLimit: boolean): number {
+  return respectLevelLimit ? nextBoss(game, milestone)?.highestLevel ?? 100 : 100;
 }
 
 export interface AccessContext {

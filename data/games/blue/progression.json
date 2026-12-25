@@ -356,7 +356,7 @@
       "pokemon-tower-cleared"
     ],
     "locationId": "route-16",
-    "nextBossId": null,
+    "nextBossId": "koga",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -375,7 +375,7 @@
       "route-16"
     ],
     "locationId": "route-17",
-    "nextBossId": null,
+    "nextBossId": "koga",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -394,7 +394,7 @@
       "route-17"
     ],
     "locationId": "route-18",
-    "nextBossId": null,
+    "nextBossId": "koga",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -547,6 +547,7 @@
     ],
     "locationId": "indigo-plateau",
     "nextBossId": null,
+    "noNextBossReason": "The Champion is defeated, so no boss follows in the main story.",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -583,7 +584,7 @@
       "viridian-city"
     ],
     "locationId": "route-2",
-    "nextBossId": null,
+    "nextBossId": "brock",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -602,7 +603,7 @@
       "mt-moon"
     ],
     "locationId": "route-4",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -621,7 +622,7 @@
       "cerulean-city"
     ],
     "locationId": "route-24",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -640,7 +641,7 @@
       "cerulean-city"
     ],
     "locationId": "route-25",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -659,7 +660,7 @@
       "misty-defeated"
     ],
     "locationId": "route-9",
-    "nextBossId": null,
+    "nextBossId": "lt-surge",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -678,7 +679,7 @@
       "lavender-town"
     ],
     "locationId": "route-8",
-    "nextBossId": null,
+    "nextBossId": "erika",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -697,7 +698,7 @@
       "celadon-city"
     ],
     "locationId": "route-7",
-    "nextBossId": null,
+    "nextBossId": "erika",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -716,7 +717,7 @@
       "pokemon-tower-cleared"
     ],
     "locationId": "route-12",
-    "nextBossId": null,
+    "nextBossId": "koga",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -735,7 +736,7 @@
       "cerulean-city"
     ],
     "locationId": "route-5",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -754,7 +755,7 @@
       "cerulean-city"
     ],
     "locationId": "route-6",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -773,7 +774,7 @@
       "route-9"
     ],
     "locationId": "route-10",
-    "nextBossId": null,
+    "nextBossId": "lt-surge",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -792,7 +793,7 @@
       "viridian-city"
     ],
     "locationId": "route-11",
-    "nextBossId": null,
+    "nextBossId": "brock",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -811,7 +812,7 @@
       "pokemon-tower-cleared"
     ],
     "locationId": "route-13",
-    "nextBossId": null,
+    "nextBossId": "koga",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -830,7 +831,7 @@
       "pokemon-tower-cleared"
     ],
     "locationId": "route-14",
-    "nextBossId": null,
+    "nextBossId": "koga",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -849,7 +850,7 @@
       "pokemon-tower-cleared"
     ],
     "locationId": "route-15",
-    "nextBossId": null,
+    "nextBossId": "koga",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -868,7 +869,7 @@
       "pallet-town"
     ],
     "locationId": "route-19",
-    "nextBossId": null,
+    "nextBossId": "brock",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -887,7 +888,7 @@
       "pallet-town"
     ],
     "locationId": "route-20",
-    "nextBossId": null,
+    "nextBossId": "brock",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -906,7 +907,7 @@
       "pallet-town"
     ],
     "locationId": "route-21",
-    "nextBossId": null,
+    "nextBossId": "brock",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -925,7 +926,7 @@
       "viridian-city"
     ],
     "locationId": "route-22",
-    "nextBossId": null,
+    "nextBossId": "brock",
     "review": {
       "referenceIds": [
         "blue-progression",
@@ -944,7 +945,7 @@
       "victory-road"
     ],
     "locationId": "route-23",
-    "nextBossId": null,
+    "nextBossId": "lorelei",
     "review": {
       "referenceIds": [
         "blue-progression",

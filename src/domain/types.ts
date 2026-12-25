@@ -134,6 +134,8 @@ export interface Milestone {
   nextBossId: Id | null;
   /** Set for progress that needs a paid expansion. */
   expansionId?: Id;
+  /** Why no boss follows. A main-story milestone without a next boss needs it. */
+  noNextBossReason?: string;
   review: Review;
 }
 

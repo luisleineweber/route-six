@@ -2,7 +2,7 @@ import type { EvolutionCondition, Game, GameData, Milestone } from '../types';
 import type { ProofPath } from '../proofs';
 import { claimsFor, compactItemUses, mergeChoices, pathSignature, unique } from '../proofs';
 import { findConflict } from '../team/resources';
-import { accessRequirement, ancestors, catchCeilingFor, followsCatchCeiling, limitsFor, requirementWitnesses, witnessKey, type AccessContext } from './context';
+import { accessRequirement, ancestors, catchCeilingFor, followsCatchCeiling, levelLimitAt, limitsFor, requirementWitnesses, witnessKey, type AccessContext } from './context';
 import { Attempts } from './attempts';
 import { setPathInfo, type PathInfo } from './path-info';
 import { breedingPaths } from './breeding';
@@ -42,8 +42,7 @@ export function conditionText(c: EvolutionCondition, game: Game): string {
 
 export function solve(game: GameData, milestone: Milestone, respectLevelLimit: boolean, history: ReadonlySet<string> = new Set(), pathPrefix = milestone.id, earlier?: AccessContext): AccessContext {
   const reached = new Set([...ancestors(game, milestone.id), ...history]);
-  const boss = game.bosses.find(b => b.id === milestone.nextBossId);
-  const ctx: AccessContext = { game, milestone, reached, limit: respectLevelLimit && boss ? boss.highestLevel : 100,
+  const ctx: AccessContext = { game, milestone, reached, limit: levelLimitAt(game, milestone, respectLevelLimit),
     catchCeiling: catchCeilingFor(game, reached), paths: new Map(), resourceLimits: limitsFor(game), attempts: new Attempts(earlier?.attempts) };
   const signatures = new Set<string>();
   const breedingSignatures = new Set<string>();
