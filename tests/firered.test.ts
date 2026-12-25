@@ -102,7 +102,7 @@ describe('FireRed reviewed profile and access layer', () => {
     expect(progression.every(milestone => validMilestone(milestone))).toBe(true);
     expect(locations.every(location => validLocation(location))).toBe(true);
     expect(capabilities.every(capability => validCapability(capability))).toBe(true);
-    const labels = [game.name, ...game.planner.checkpoints.flatMap(checkpoint =>
+    const labels = [game.name, ...game.planner!.checkpoints.flatMap(checkpoint =>
       [checkpoint.label, checkpoint.title, checkpoint.detail]), ...progression.map(milestone => milestone.name),
     ...locations.map(location => location.name)];
     expect(labels.some(label => /\\u[0-9a-f]{4}/i.test(label))).toBe(false);
@@ -153,7 +153,7 @@ describe('FireRed reviewed profile and access layer', () => {
       .toEqual(['six-island', 'icefall-rockets-cleared']);
     expect(progression.find(milestone => milestone.id === 'network-machine')?.previousIds)
       .toEqual(['ruby-returned', 'sapphire-returned']);
-    expect(game.planner.checkpoints.map(checkpoint => checkpoint.milestoneId))
+    expect(game.planner!.checkpoints.map(checkpoint => checkpoint.milestoneId))
       .toEqual([
         'brock-defeated', 'misty-defeated', 'surge-defeated', 'erika-defeated',
         'koga-defeated', 'sabrina-defeated', 'blaine-defeated', 'giovanni-defeated',
@@ -161,7 +161,7 @@ describe('FireRed reviewed profile and access layer', () => {
       ]);
     expect(['four-island', 'five-island', 'six-island', 'seven-island'].every(id =>
       progression.find(milestone => milestone.id === id)?.previousIds.includes('rainbow-pass'))).toBe(true);
-    expect(game.planner.defaultMilestoneId).toBe('victory-road');
+    expect(game.planner!.defaultMilestoneId).toBe('victory-road');
     expect(game.breeding?.hatchLevel).toBe(5);
 
     const raw = rawModule as { game: unknown; profiles: unknown[]; typeChart: unknown; milestones: unknown[];
@@ -193,7 +193,7 @@ describe('FireRed reviewed profile and access layer', () => {
     expect(wildSources.every(source => source.id.startsWith('wild-s') &&
       source.review.referenceIds.includes('firered-encounters') && validSource(source))).toBe(true);
     expect(wildSources.every(source => locations.some(location => location.id === source.locationId))).toBe(true);
-    expect(wildSources.map(source => source.details.method).sort()).toEqual([
+    expect(wildSources.map(({ details }) => details.kind === 'wild' && details.method).sort()).toEqual([
       ...Array(148).fill('good-rod'), ...Array(50).fill('old-rod'), ...Array(61).fill('rock-smash'),
       ...Array(1170).fill('grass'), ...Array(218).fill('surf'), ...Array(234).fill('super-rod'),
     ].sort());
@@ -238,11 +238,11 @@ describe('FireRed reviewed profile and access layer', () => {
         { kind: 'capability', id: 'waterfall-access' },
         { kind: 'milestone', id: 'rainbow-pass' },
       ]) });
-    expect(wildSources.find(source => source.details.method === 'surf')?.requirements)
+    expect(wildSources.find(({ details }) => details.kind === 'wild' && details.method === 'surf')?.requirements)
       .toMatchObject({ kind: 'all', requirements: expect.arrayContaining([
         { kind: 'capability', id: 'surf-access' },
       ]) });
-    expect(wildSources.find(source => source.details.method === 'old-rod')?.requirements)
+    expect(wildSources.find(({ details }) => details.kind === 'wild' && details.method === 'old-rod')?.requirements)
       .toMatchObject({ kind: 'all', requirements: expect.arrayContaining([
         { kind: 'capability', id: 'old-rod-access' },
       ]) });
