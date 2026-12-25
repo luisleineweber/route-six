@@ -1,8 +1,7 @@
 name: Check release
+# pages.yml runs the same checks on every push to main before it publishes.
 on:
   pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
