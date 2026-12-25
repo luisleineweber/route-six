@@ -23,11 +23,11 @@ if (!result.ok) {
       await writeFile('src/data/partner-version-index.json', JSON.stringify(index, null, 2) + '\n');
       await mkdir('public/catalogues', { recursive: true });
       for (const game of result.value.games) {
-        // Team mode uses starter forms, evolution labels and type analysis.
+        // Team mode uses starter forms, excluded base forms, evolution labels and type analysis.
         // Keep encounter and breeding proofs in the separate progress module.
         const catalogue = { ...game, catalogueOnly: true,
           sources: game.sources.filter(source => source.details.kind === 'starter'),
-          breedingRules: [], exclusions: [], items: game.items.map(item => ({ ...item, sources: [] })) };
+          breedingRules: [], exclusions: game.exclusions.filter(exclusion => exclusion.formId === null), items: game.items.map(item => ({ ...item, sources: [] })) };
         await writeFile(`public/catalogues/${game.game.id}.json`, JSON.stringify(catalogue));
       }
       await generateAvailability(result.value.games);
