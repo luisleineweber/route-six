@@ -1,6 +1,6 @@
 import type { AvailabilityQuery, AvailabilitySnapshot, Dataset, GameData, QueryError, Result } from '../types';
 import { solve } from './solve';
-import { ancestors, limitsFor, type AccessContext } from './context';
+import { ancestors, levelLimitAt, limitsFor, nextBoss, type AccessContext } from './context';
 import { pokemonBlockers } from './blockers';
 import { pathSignature, type ProofPath } from '../proofs';
 import { leaves } from '../requirements';
@@ -25,7 +25,7 @@ function context(game: GameData, milestoneId: string, limit: boolean, history: S
     relevantIds.set(game, relevant);
   }
   const selected = game.milestones.find(m => m.id === milestoneId)!;
-  const bossLevel = limit ? game.bosses.find(b => b.id === selected.nextBossId)?.highestLevel ?? 100 : 100;
+  const bossLevel = levelLimitAt(game, selected, limit);
   const extra = [...history].filter(id => relevant!.has(id) && !ancestors(game, milestoneId).has(id));
   if (history.size && !extra.length) return context(game, milestoneId, limit);
   const stateKey = (id: string) => `${[...new Set([...ancestors(game, id), ...history])].filter(id => relevant!.has(id)).sort().join(',')}:${bossLevel}`;
@@ -33,7 +33,7 @@ function context(game: GameData, milestoneId: string, limit: boolean, history: S
   let value = cache.get(key);
   if (!value) {
     const equivalents = game.milestones.filter(m => !history.has(m.id)
-      && (limit ? game.bosses.find(b => b.id === m.nextBossId)?.highestLevel ?? 100 : 100) === bossLevel
+      && levelLimitAt(game, m, limit) === bossLevel
       && stateKey(m.id) === stateKey(milestoneId));
     const first = equivalents[0];
     const reached = new Set([...ancestors(game, first.id), ...history]);
@@ -64,7 +64,7 @@ export function getAvailability(data: Dataset, query: AvailabilityQuery): Result
   if (!milestone) return { ok: false, error: { code: 'unknown-milestone', milestoneId: query.milestoneId } };
   const current = context(game, milestone.id, query.respectLevelLimit);
   const reached = ancestors(game, milestone.id);
-  const boss = game.bosses.find(b => b.id === milestone.nextBossId);
+  const boss = nextBoss(game, milestone);
   const snapshot: AvailabilitySnapshot = { query, levelLimit: boss ? { bossId: boss.id, level: boss.highestLevel } : null,
     entries: {}, paths: {}, choiceGroups: game.choices, resourceLimits: limitsFor(game) };
   // Keep earlier acquisitions even if a later milestone uses a lower recommended level.

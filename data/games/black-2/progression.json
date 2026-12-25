@@ -872,6 +872,7 @@
     ],
     "locationId": "pokemon-league",
     "nextBossId": null,
+    "noNextBossReason": "The League is complete, so no boss follows in the main story.",
     "review": {
       "referenceIds": [
         "black-2-native-story"
