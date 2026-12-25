@@ -273,6 +273,7 @@
     ],
     "locationId": "indigo-plateau",
     "nextBossId": null,
+    "noNextBossReason": "The Champion is defeated, so no boss follows in the main story.",
     "review": {
       "referenceIds": [
         "firered-progression",
@@ -291,7 +292,7 @@
       "blaine-defeated"
     ],
     "locationId": "one-island",
-    "nextBossId": null,
+    "nextBossId": "giovanni",
     "review": {
       "referenceIds": [
         "firered-progression"
@@ -513,7 +514,7 @@
       "one-island"
     ],
     "locationId": "two-island-cape-brink",
-    "nextBossId": null,
+    "nextBossId": "giovanni",
     "review": {
       "referenceIds": [
         "firered-progression"
@@ -531,7 +532,7 @@
       "one-island"
     ],
     "locationId": "three-island-port",
-    "nextBossId": null,
+    "nextBossId": "giovanni",
     "review": {
       "referenceIds": [
         "firered-progression"
@@ -549,7 +550,7 @@
       "three-island"
     ],
     "locationId": "three-island-berry-forest",
-    "nextBossId": null,
+    "nextBossId": "giovanni",
     "review": {
       "referenceIds": [
         "firered-progression"
@@ -567,7 +568,7 @@
       "misty-defeated"
     ],
     "locationId": "rocket-hideout-b4f",
-    "nextBossId": null,
+    "nextBossId": "lt-surge",
     "review": {
       "referenceIds": [
         "firered-progression",
@@ -586,7 +587,7 @@
       "rocket-hideout-cleared"
     ],
     "locationId": "lavender-fuji-house",
-    "nextBossId": null,
+    "nextBossId": "lt-surge",
     "review": {
       "referenceIds": [
         "firered-progression",
@@ -605,7 +606,7 @@
       "rocket-hideout-cleared"
     ],
     "locationId": "silph-co-11f",
-    "nextBossId": null,
+    "nextBossId": "lt-surge",
     "review": {
       "referenceIds": [
         "firered-progression",
@@ -643,7 +644,7 @@
       "brock-defeated"
     ],
     "locationId": "route2",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "referenceIds": [
         "firered-progression"

@@ -226,7 +226,7 @@
       "cerulean-city"
     ],
     "locationId": "digletts-cave",
-    "nextBossId": "brock",
+    "nextBossId": "misty",
     "review": {
       "referenceIds": [
         "red-progression",
@@ -245,7 +245,7 @@
       "ss-anne-cleared"
     ],
     "locationId": "route-2-gate",
-    "nextBossId": "brock",
+    "nextBossId": "lt-surge",
     "review": {
       "referenceIds": [
         "red-progression",
@@ -525,6 +525,7 @@
     ],
     "locationId": "indigo-plateau",
     "nextBossId": null,
+    "noNextBossReason": "The Champion is defeated, so no boss follows in the main story.",
     "review": {
       "referenceIds": [
         "red-progression",

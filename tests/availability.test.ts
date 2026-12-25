@@ -122,3 +122,19 @@ describe('Breeding proofs',()=>{
     const {game}=fixture(['treecko','bagon']);breed(game,'treecko-eggs',['treecko'],'treecko');breed(game,'bagon-eggs',['bagon'],'bagon');expect(solve(game,game.milestones[1],true).paths.size).toBe(0);
   });
 });
+
+it('fails instead of lifting the limit when a main-story milestone has no next boss', () => {
+  const { game } = fixture(['ralts']);
+  const gate = game.milestones.find(point => point.id === 'gate')!;
+  gate.nextBossId = null;
+  expect(() => solve(game, gate, true)).toThrow('Missing next boss: gate');
+  gate.nextBossId = 'removed-boss';
+  expect(() => solve(game, gate, true)).toThrow('Unknown next boss: removed-boss');
+});
+
+it('applies no limit at a milestone that records why no boss follows', () => {
+  const { game } = fixture(['ralts']);
+  const future = game.milestones.find(point => point.id === 'future')!;
+  Object.assign(future, { nextBossId: null, noNextBossReason: 'The story ends.' });
+  expect(solve(game, future, true).limit).toBe(100);
+});
