@@ -127,6 +127,8 @@ export interface Milestone {
   previousIds: Id[];
   locationId: Id | null;
   nextBossId: Id | null;
+  /** Why no boss follows. A main-story milestone without a next boss needs it. */
+  noNextBossReason?: string;
   review: Review;
 }
 

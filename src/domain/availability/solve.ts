@@ -2,7 +2,7 @@ import type { EvolutionCondition, GameData, Milestone } from '../types';
 import type { ProofPath } from '../proofs';
 import { claimsFor, compactItemUses, mergeChoices, pathSignature, unique } from '../proofs';
 import { findConflict } from '../team/resources';
-import { ancestors, limitsFor, requirementWitnesses, type AccessContext } from './context';
+import { ancestors, levelLimitAt, limitsFor, requirementWitnesses, type AccessContext } from './context';
 import { breedingPaths } from './breeding';
 import { evolutionWitnesses } from './evolution-actions';
 import { selectionId } from '../pokemon-selection';
@@ -32,8 +32,7 @@ export function conditionText(c: EvolutionCondition, generation: number): string
 
 export function solve(game: GameData, milestone: Milestone, respectLevelLimit: boolean, history: ReadonlySet<string> = new Set(), pathPrefix = milestone.id, earlier?: AccessContext): AccessContext {
   const reached = new Set([...ancestors(game, milestone.id), ...history]);
-  const boss = game.bosses.find(b => b.id === milestone.nextBossId);
-  const ctx: AccessContext = { game, milestone, reached, limit: respectLevelLimit && boss ? boss.highestLevel : 100,
+  const ctx: AccessContext = { game, milestone, reached, limit: levelLimitAt(game, milestone, respectLevelLimit),
     paths: new Map(), resourceLimits: limitsFor(game) };
   const signatures = new Set<string>();
   const breedingSignatures = new Set<string>();

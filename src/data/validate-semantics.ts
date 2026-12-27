@@ -107,6 +107,14 @@ export function validateSemantics(data: Dataset): ValidationIssue[] {
       walk(m.id);
       if (m.locationId && !locations.has(m.locationId)) issue(m.id, base+'progression.json', 'Unknown location.');
       if (m.nextBossId && !bosses.has(m.nextBossId)) issue(m.id, base+'progression.json', 'Unknown next boss.');
+      if (m.nextBossId === null && m.phase === 'main-story' && !m.noNextBossReason) {
+        issue(m.id, base+'progression.json/nextBossId', 'Main-story milestone has no level limit. Set nextBossId, or give a noNextBossReason when no boss follows.');
+      }
+      if (m.nextBossId !== null && m.noNextBossReason) issue(m.id, base+'progression.json/noNextBossReason', 'Only a milestone without a next boss can have a noNextBossReason.');
+      // A milestone without a limit would lift the limit of every later milestone that requires it.
+      for (const id of m.nextBossId === null ? [] : m.previousIds) {
+        if (milestones.get(id)?.nextBossId === null) issue(id, base+'progression.json/nextBossId', `Milestone has no next boss, but ${m.id} requires it and has one.`);
+      }
     }
     for (const location of g.locations.filter(l => /^route-\d+$/.test(l.id))) {
       if (!g.milestones.some(m => m.locationId === location.id && m.kind === 'route')) issue(location.id, base+'progression.json', 'Route has no initial-access milestone.');

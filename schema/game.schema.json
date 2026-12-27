@@ -106,6 +106,7 @@
         "previousIds": { "$ref": "common.schema.json#/$defs/ids" },
         "locationId": { "oneOf": [{ "type": "null" }, { "$ref": "common.schema.json#/$defs/id" }] },
         "nextBossId": { "oneOf": [{ "type": "null" }, { "$ref": "common.schema.json#/$defs/id" }] },
+        "noNextBossReason": { "$ref": "common.schema.json#/$defs/text" },
         "review": { "$ref": "common.schema.json#/$defs/review" }
       }
     },

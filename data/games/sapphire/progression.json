@@ -2316,6 +2316,7 @@
     ],
     "locationId": "league",
     "nextBossId": null,
+    "noNextBossReason": "The Champion is defeated, so no boss follows in the main story.",
     "review": {
       "referenceIds": [
         "sapphire-progression"

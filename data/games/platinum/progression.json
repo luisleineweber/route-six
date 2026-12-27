@@ -327,7 +327,7 @@
       "veilstone-gym"
     ],
     "locationId": "veilstone-city-galactic-warehouse",
-    "nextBossId": "maylene",
+    "nextBossId": "wake",
     "review": {
       "referenceIds": [
         "platinum-game",
@@ -515,7 +515,7 @@
       "canalave"
     ],
     "locationId": "iron-island",
-    "nextBossId": "candice",
+    "nextBossId": "byron",
     "review": {
       "referenceIds": [
         "platinum-game",
@@ -855,7 +855,7 @@
       "sinnoh-dex-seen"
     ],
     "locationId": "sandgem-town",
-    "nextBossId": "aaron",
+    "nextBossId": "cynthia",
     "review": {
       "referenceIds": [
         "platinum-source"
@@ -873,7 +873,7 @@
       "league-lucian"
     ],
     "locationId": "pokemon-league",
-    "nextBossId": "aaron",
+    "nextBossId": "cynthia",
     "review": {
       "referenceIds": [
         "platinum-game",
@@ -893,6 +893,7 @@
     ],
     "locationId": "pokemon-league-hall-of-fame",
     "nextBossId": null,
+    "noNextBossReason": "The League is complete, so no boss follows in the main story.",
     "review": {
       "referenceIds": [
         "platinum-game",
@@ -1008,7 +1009,7 @@
       "distortion-clear"
     ],
     "locationId": "spring-path",
-    "nextBossId": null,
+    "nextBossId": "volkner",
     "review": {
       "referenceIds": [
         "platinum-game",
@@ -1458,13 +1459,13 @@
     "id": "route-224",
     "name": "Enter Route 224",
     "kind": "route",
-    "phase": "main-story",
+    "phase": "post-game",
     "displayOrder": 77,
     "previousIds": [
       "hall-of-fame"
     ],
     "locationId": "route-224",
-    "nextBossId": "aaron",
+    "nextBossId": null,
     "review": {
       "referenceIds": [
         "platinum-game",

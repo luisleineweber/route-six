@@ -169,7 +169,7 @@
       "misty-defeated"
     ],
     "locationId": "pokemon-tower",
-    "nextBossId": null,
+    "nextBossId": "lt-surge",
     "review": {
       "referenceIds": [
         "leafgreen-scripts"
@@ -224,7 +224,7 @@
       "celadon-city"
     ],
     "locationId": "lavender-town",
-    "nextBossId": null,
+    "nextBossId": "erika",
     "review": {
       "referenceIds": [
         "leafgreen-scripts"
@@ -351,7 +351,7 @@
       "blaine-defeated"
     ],
     "locationId": "one-island",
-    "nextBossId": null,
+    "nextBossId": "giovanni",
     "review": {
       "referenceIds": [
         "leafgreen-scripts"
@@ -370,7 +370,7 @@
       "celadon-city"
     ],
     "locationId": "saffron-city",
-    "nextBossId": "giovanni",
+    "nextBossId": "erika",
     "review": {
       "referenceIds": [
         "leafgreen-scripts"
@@ -486,6 +486,7 @@
     ],
     "locationId": null,
     "nextBossId": null,
+    "noNextBossReason": "The Champion is defeated, so no boss follows in the main story.",
     "review": {
       "referenceIds": [
         "leafgreen-scripts"
@@ -687,7 +688,7 @@
       "pallet-town"
     ],
     "locationId": "route-1",
-    "nextBossId": null,
+    "nextBossId": "brock",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -705,7 +706,7 @@
       "viridian-city"
     ],
     "locationId": "route-2",
-    "nextBossId": null,
+    "nextBossId": "brock",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -723,7 +724,7 @@
       "pewter-city"
     ],
     "locationId": "route-3",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -741,7 +742,7 @@
       "route-3"
     ],
     "locationId": "route-4",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -759,7 +760,7 @@
       "cerulean-city"
     ],
     "locationId": "route-5",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -777,7 +778,7 @@
       "vermilion-city"
     ],
     "locationId": "route-6",
-    "nextBossId": null,
+    "nextBossId": "lt-surge",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -795,7 +796,7 @@
       "celadon-city"
     ],
     "locationId": "route-7",
-    "nextBossId": null,
+    "nextBossId": "erika",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -813,7 +814,7 @@
       "celadon-city"
     ],
     "locationId": "route-8",
-    "nextBossId": null,
+    "nextBossId": "erika",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -831,7 +832,7 @@
       "cerulean-city"
     ],
     "locationId": "route-9",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -849,7 +850,7 @@
       "route-9"
     ],
     "locationId": "route-10",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -867,7 +868,7 @@
       "vermilion-city"
     ],
     "locationId": "route-11",
-    "nextBossId": null,
+    "nextBossId": "lt-surge",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -885,7 +886,7 @@
       "pokemon-flute"
     ],
     "locationId": "route-12",
-    "nextBossId": null,
+    "nextBossId": "erika",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -903,7 +904,7 @@
       "route-12"
     ],
     "locationId": "route-13",
-    "nextBossId": null,
+    "nextBossId": "erika",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -921,7 +922,7 @@
       "route-13"
     ],
     "locationId": "route-14",
-    "nextBossId": null,
+    "nextBossId": "erika",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -939,7 +940,7 @@
       "route-14"
     ],
     "locationId": "route-15",
-    "nextBossId": null,
+    "nextBossId": "erika",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -957,7 +958,7 @@
       "celadon-city"
     ],
     "locationId": "route-16",
-    "nextBossId": null,
+    "nextBossId": "erika",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -975,7 +976,7 @@
       "pokemon-flute"
     ],
     "locationId": "route-17",
-    "nextBossId": null,
+    "nextBossId": "erika",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -993,7 +994,7 @@
       "fuchsia-city"
     ],
     "locationId": "route-18",
-    "nextBossId": null,
+    "nextBossId": "koga",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -1011,7 +1012,7 @@
       "fuchsia-city"
     ],
     "locationId": "route-19",
-    "nextBossId": null,
+    "nextBossId": "koga",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -1029,7 +1030,7 @@
       "cinnabar-island"
     ],
     "locationId": "route-20",
-    "nextBossId": null,
+    "nextBossId": "blaine",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -1047,7 +1048,7 @@
       "pallet-town"
     ],
     "locationId": "route-21",
-    "nextBossId": null,
+    "nextBossId": "brock",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -1065,7 +1066,7 @@
       "viridian-city"
     ],
     "locationId": "route-22",
-    "nextBossId": null,
+    "nextBossId": "brock",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -1083,7 +1084,7 @@
       "viridian-gym"
     ],
     "locationId": "route-23",
-    "nextBossId": null,
+    "nextBossId": "giovanni",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -1101,7 +1102,7 @@
       "cerulean-city"
     ],
     "locationId": "route-24",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
@@ -1119,7 +1120,7 @@
       "cerulean-city"
     ],
     "locationId": "route-25",
-    "nextBossId": null,
+    "nextBossId": "misty",
     "review": {
       "checkedOn": "2026-10-12",
       "referenceIds": [
