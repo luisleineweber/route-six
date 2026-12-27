@@ -28,7 +28,7 @@ locations and evolution steps. Turn on level limits to plan for the next boss.
 
 ## Start in three steps
 
-1. **Choose your game.** Both planners support 30 games.
+1. **Choose your game.** Both planners support 35 games.
 2. **Build your team.** Add your favourites and compare their types.
 3. **Check your progress.** Find locations and requirements, then export your team as a PNG image.
 
@@ -41,11 +41,13 @@ You can use Route Six on a phone or a computer.
 | Kanto | Red, Blue, Yellow, FireRed, LeafGreen |
 | Johto | Gold, Silver, Crystal, HeartGold, SoulSilver |
 | Hoenn | Ruby, Sapphire, Emerald, Omega Ruby, Alpha Sapphire |
-| Sinnoh | Diamond, Pearl, Platinum |
+| Sinnoh | Diamond, Pearl, Platinum, Brilliant Diamond, Shining Pearl |
 | Unova | Black, White, Black 2, White 2 |
 | Kalos | X, Y |
 | Alola | Sun, Moon, Ultra Sun, Ultra Moon |
+| Galar | Sword, Shield (with The Isle of Armor and The Crown Tundra) |
 | Kanto (Generation VII) | Let’s Go, Pikachu! and Let’s Go, Eevee! |
+| Hisui | Legends: Arceus |
 
 [Supported games and limits](docs/games.md) explains what Route Six counts as available.
 

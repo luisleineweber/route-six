@@ -1,5 +1,5 @@
 import type { Blocker, GameData, Requirement } from '../types';
-import { requirementWitnesses, type AccessContext } from './context';
+import { followsCatchCeiling, requirementWitnesses, type AccessContext } from './context';
 import { evolutionRequirements, evolutionWitnesses } from './evolution-actions';
 import { selectionId, selectionProfile } from '../pokemon-selection';
 import { formChangeRequirements } from './form-changes';
@@ -46,6 +46,8 @@ export function pokemonBlockers(game: GameData, ctx: AccessContext, id: string, 
     reasons.push(...access);
     const minimum = source.level.kind === 'fixed' ? source.level.value : source.level.kind === 'range' ? source.level.minimum : null;
     if (minimum !== null && minimum > ctx.limit) reasons.push({ code: 'level-limit', relatedId: source.id, message: `Source level ${minimum} exceeds the level limit of ${ctx.limit}.` });
+    if (minimum !== null && minimum > ctx.catchCeiling && followsCatchCeiling(source)) reasons.push({ code: 'level-limit', relatedId: source.id,
+      message: `Wild level ${minimum} is above the catch limit of ${ctx.catchCeiling} for your badges.` });
     if (source.details.kind === 'breeding' && !access.length) reasons.push({ code: 'breeding-parents', relatedId: source.id, message: 'Needs two distinct, accessible parents with compatible Egg Groups and genders.' });
   }
   for (const change of game.formChanges ?? []) if (selectionId(change.pokemonId, change.toFormId) === id) {

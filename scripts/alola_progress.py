@@ -2,11 +2,13 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,16 +34,12 @@ def read_encounter_dump(path):
     return json.loads(re.sub(r",(?=\s*[}\]])", "", data))
 
 
-def write_json(path, data):
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def compact_progress(path, collections):
+def compact_progress(collections):
     lines = []
     for key, rows in collections.items():
         records = ",\n".join("    " + json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows)
         lines.append(f'  "{key}": [\n{records}\n  ]' if records else f'  "{key}": []')
-    path.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+    return "{\n" + ",\n".join(lines) + "\n}\n"
 
 
 def slug(value):
@@ -81,8 +79,12 @@ def level(minimum, maximum=None):
     return {"kind": "range", "minimum": minimum, "maximum": maximum}
 
 
+def canonical(row):
+    return json.dumps(row, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
 def deduplicate(rows):
-    return list({json.dumps(row, sort_keys=True): row for row in rows}.values())
+    return list({canonical(row): row for row in rows}.values())
 
 
 def csv_rows(path, stem):
@@ -210,39 +212,113 @@ def exclusions_for(profiles, own, counterpart, package):
 
 
 def shared_rows(packages):
-    return {
-        key: [row for row in packages[0][key] if all(row in package[key] for package in packages[1:])]
-        for key in COLLECTIONS
-    }
+    result = {}
+    for key in COLLECTIONS:
+        common = set(map(canonical, packages[0][key]))
+        for package in packages[1:]:
+            common.intersection_update(map(canonical, package[key]))
+        result[key] = [row for row in packages[0][key] if canonical(row) in common]
+    return result
 
 
 def without(package, shared):
-    return {key: [row for row in package[key] if row not in shared[key]] for key in COLLECTIONS}
+    result = {}
+    for key in COLLECTIONS:
+        excluded = set(map(canonical, shared[key]))
+        result[key] = [row for row in package[key] if canonical(row) not in excluded]
+    return result
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path, help="Directory containing the pinned table inputs")
-    args = parser.parse_args()
+def verify_inputs(directory):
+    manifest = read_json(Path(__file__).with_name("alola_sources.json"))
+    expected = {"sm.js", "usum.js", "pokemon_species.csv", "pokemon_evolution.csv"}
+    if manifest["version"] != 1 or set(manifest["files"]) != expected:
+        raise ValueError("Invalid Alola source manifest")
+    for name, metadata in manifest["files"].items():
+        path = directory / name
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != metadata["sha256"]:
+            raise ValueError(f"SHA-256 mismatch for {path}: got {digest}, expected {metadata['sha256']}")
+
+
+def generate(directory):
+    from alola_progress_encounters import WORMHOLE_PAIRS
+
+    verify_inputs(directory)
+    outputs = {}
     games = []
     for id_ in GAME_IDS:
-        tables = read_encounter_dump(args.input / ("usum.js" if id_.startswith("ultra-") else "sm.js"))
-        games.append(build_game(args.input, id_, tables))
+        tables = read_encounter_dump(directory / ("usum.js" if id_.startswith("ultra-") else "sm.js"))
+        games.append(build_game(directory, id_, tables))
     reachable = [available_selections(package) for _, _, package in games]
     for index, (game, profiles, package) in enumerate(games):
         package["exclusions"] = list(exclusions_for(profiles, reachable[index],
                                                      reachable[index ^ 1], package))
-        write_json(GAMES / game["id"] / "game.json", game)
+        # A listed wormhole encounter can still require a partner exclusive
+        # to the other edition. Keep the reviewed explanation for these gates.
+        if game["id"].startswith("ultra-"):
+            edition = game["id"].replace("-", " ").title()
+            for pokemon, parents in WORMHOLE_PAIRS.items():
+                missing = [parent for parent in parents if parent not in reachable[index]]
+                if len(missing) != 1 or missing[0] not in reachable[index ^ 1]:
+                    continue
+                partner = missing[0].title()
+                row = {"pokemonId": pokemon}
+                if pokemon in ("giratina", "kyurem"):
+                    row["formId"] = None
+                row.update(reason="external-connection",
+                           explanation=f"This encounter requires {partner} in the party. {partner} is not obtainable in normal play in {edition}. An event could supply it.",
+                           review=review("alola-static"))
+                package["exclusions"].append(row)
+        outputs[GAMES / GAME_IDS[index] / "game.json"] = json.dumps(game, ensure_ascii=False, indent=2) + "\n"
         print(game["id"], len(package["sources"]), "sources", len(reachable[index]), "native selections")
     common = shared_rows([package for _, _, package in games])
-    compact_progress(SHARED / "alola" / "progress.json", common)
+    outputs[SHARED / "alola" / "progress.json"] = compact_progress(common)
     for pair, index in (("sun-moon", 0), ("ultra-sun-ultra-moon", 2)):
         packages = [without(games[i][2], common) for i in (index, index + 1)]
         pair_shared = shared_rows(packages)
-        compact_progress(SHARED / pair / "progress.json", pair_shared)
+        outputs[SHARED / pair / "progress.json"] = compact_progress(pair_shared)
         for package, i in zip(packages, (index, index + 1), strict=True):
-            compact_progress(GAMES / GAME_IDS[i] / "progress.json", without(package, pair_shared))
+            outputs[GAMES / GAME_IDS[i] / "progress.json"] = compact_progress(without(package, pair_shared))
+    return outputs
+
+
+def atomic_write(path, content):
+    with NamedTemporaryFile(dir=path.parent, delete=False) as file:
+        temporary = Path(file.name)
+        try:
+            file.write(content.encode("utf-8"))
+            file.close()
+            temporary.replace(path)
+        finally:
+            file.close()
+            temporary.unlink(missing_ok=True)
+
+
+def compare(outputs):
+    return [path for path, content in outputs.items()
+            if not path.exists() or path.read_text(encoding="utf-8") != content]
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path, help="Directory containing the pinned table inputs")
+    parser.add_argument("--dry-run", action="store_true", help="Report changes without writing")
+    parser.add_argument("--check", action="store_true", help="Dry run and exit 1 if files differ")
+    args = parser.parse_args(argv)
+    try:
+        outputs = generate(args.input)
+        changed = compare(outputs)
+        print(f"{len(changed)} of {len(outputs)} files differ")
+        for path in changed:
+            print(path.relative_to(ROOT))
+        if not (args.check or args.dry_run):
+            for path in changed:
+                atomic_write(path, outputs[path])
+        return int(args.check and bool(changed))
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

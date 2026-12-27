@@ -11,7 +11,7 @@ function sourcePaths() {
   const evolution = emerald.evolutions.find(rule => rule.fromPokemonId === 'magikarp' && rule.toPokemonId === 'gyarados')!;
   const path = (id: string, sourceId: string, evolutionIds: string[], milestone: string): AcquisitionPath => ({
     id, pokemonId: 'gyarados', sourceIds: [sourceId], evolutionIds, breedingSteps: [], genders: ['female'],
-    minimumLevel: 20, firstMilestoneIds: [milestone], choices: [], claims: [], coProductIds: [],
+    minimumLevel: 20, requiredLevel: 20, firstMilestoneIds: [milestone], choices: [], claims: [], coProductIds: [],
   });
   const earlyPoint = emerald.milestones.find(point => point.id.includes('dewford'))!;
   const latePoint = emerald.milestones.find(point => point.id.includes('sootopolis'))!;

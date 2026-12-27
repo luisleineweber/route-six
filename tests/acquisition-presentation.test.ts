@@ -5,7 +5,7 @@ import { distinctPathOptions, firstAccessPoints, groupAcquisitionPaths, pathOpti
 
 const path = (id: string, sourceId: string): AcquisitionPath => ({
   id, pokemonId: 'pikachu', sourceIds: [sourceId], evolutionIds: [], breedingSteps: [],
-  genders: ['female'], minimumLevel: 25, firstMilestoneIds: ['devon-scope'],
+  genders: ['female'], minimumLevel: 25, requiredLevel: 25, firstMilestoneIds: ['devon-scope'],
   choices: [], claims: [], coProductIds: [],
 });
 const snapshot = (paths: AcquisitionPath[]): AvailabilitySnapshot => ({

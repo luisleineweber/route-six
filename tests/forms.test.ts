@@ -107,7 +107,7 @@ describe('Species forms', () => {
     expect(output.slots[0]).toMatchObject({ name: 'Wormadam (Trash Cloak)', dex: 413,
       spriteSrc: '/pokemon/wormadam-trash.png', types: ['bug', 'steel'] });
     const html = renderToStaticMarkup(createElement(GameContext, {value:game}, createElement(TeamSlots, {
-      team:state.team,snapshot:null,progressPage:false,activeSlot:null,onChoose:()=>{},onRemove:()=>{},onDetails:()=>{},
+      team:state.team,issues:Array(6).fill(null),snapshot:null,progressPage:false,activeSlot:null,onChoose:()=>{},onRemove:()=>{},onDetails:()=>{},
     })));
     expect(html).toContain('Wormadam (Trash Cloak)');
     expect(html).toContain('/pokemon/wormadam-trash.png');

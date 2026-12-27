@@ -4,11 +4,13 @@ export interface PlannerState {
   gameId: string;
   milestoneId: string | null;
   respectLevelLimit: boolean;
+  /** False when the player switched off the game's paid expansions. */
+  ownsExpansions: boolean;
   target: PlanningTarget;
   team: (string | null)[];
 }
 export function createInitialState(game: GameData): PlannerState {
-  return { gameId: game.game.id, milestoneId: game.game.planner?.defaultMilestoneId ?? null, respectLevelLimit: true,
+  return { gameId: game.game.id, milestoneId: game.game.planner?.defaultMilestoneId ?? null, respectLevelLimit: true, ownsExpansions: true,
     target: 'current-progress', team: Array(6).fill(null) };
 }
 

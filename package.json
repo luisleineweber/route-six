@@ -8,15 +8,16 @@
     "partner-versions:compile": "tsx scripts/compile-partner-versions.ts",
     "predev": "npm run validators:compile",
     "pretest": "npm run validators:compile",
-    "prebuild": "npm run validators:compile && npm run partner-versions:compile",
+    "prebuild": "npm run validators:compile",
     "dev": "vite --host 0.0.0.0",
-    "build": "npm run data:check && tsc -b && vite build && vite build --ssr src/entry-server.tsx && tsx scripts/prerender.ts",
+    "data:build": "tsx scripts/check-data.ts --compile",
+    "build": "npm run data:build && tsc -b && vite build && vite build --ssr src/entry-server.tsx && tsx scripts/prerender.ts",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -b",
     "data:check": "tsx scripts/check-data.ts",
-    "release:check": "tsx scripts/check-release.ts"
+    "release:check": "tsx scripts/check-release.ts && tsx scripts/check-planner-build.ts"
   },
   "dependencies": {
     "@radix-ui/react-select": "^2.3.8",

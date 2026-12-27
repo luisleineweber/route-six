@@ -5,7 +5,7 @@ import { insertStartPage } from '../scripts/prerender-page';
 import { searchPlugin } from '../scripts/search-plugin';
 import { siteTitle } from '../src/content/site-copy';
 import { startPage } from '../src/entry-server';
-import { emerald } from './local-data';
+
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -41,17 +41,18 @@ describe('prerendered start page', () => {
     expect(body).not.toContain('<div id="root"></div>');
     expect(body).toContain('<strong>Route Six</strong><span>Pokémon playthrough planner</span>');
     expect(body).toContain('aria-label="Planner pages"');
-    expect(body).toContain('<span>Team Planner</span><span>Your six Pokémon and their types</span>');
-    expect(body).toContain('<span>Progress Planner</span><span>Where and when to find your team</span>');
+    expect(body).toContain('title="Your six Pokémon and their types"');
+    expect(body).toContain('title="Where and when to find your team"');
     expect(body).toContain('<h1>Team Planner</h1>');
-    expect(body).toContain('<h2>Type analysis</h2>');
-    // Open in the markup, so wide screens do not shift at hydration. Narrow
-    // screens hide the unsettled content with CSS until the client closes it.
-    expect(body).toContain('<details class="analysis analysis-unsettled" open="">');
-    expect(body).toContain('Add a Pokémon to see weaknesses and attack coverage.');
+    // Both layouts of the empty team are in the markup; CSS selects one, so hydration does not shift the page.
+    expect(body.match(/class="team-slot empty /g)).toHaveLength(6);
+    expect(body.match(/class="strip-slot empty"/g)).toHaveLength(6);
+    // An empty team has nothing to analyze or export.
+    expect(body).not.toContain('Type analysis');
+    expect(body).not.toContain('class="planner-actions"');
     expect(body).toContain('Emerald');
-    // Every catalogue card is in the static page, not only the first client batch.
-    expect(body.match(/<article class="pokemon-card[" ]/g)).toHaveLength(emerald.profiles.length);
+    // The server and hydrating client use the same first batch.
+    expect(body.match(/<article class="pokemon-card[" ]/g)).toHaveLength(24);
     expect(body.match(/<main\b/g)).toHaveLength(1);
     // Keep the page small: the add confirmation icon joins a card only after an add.
     expect(body).toContain('class="lucide lucide-plus add-icon"');

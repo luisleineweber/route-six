@@ -1,0 +1,65 @@
+.team-timeline { container-type: inline-size; min-width: 0; padding: 1.25rem 1.5rem 1.5rem; border-radius: var(--radius-tile); background: var(--surface); box-shadow: var(--shadow-panel); }
+.team-timeline > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; border-radius: var(--radius-control); cursor: pointer; list-style: none; user-select: none; }
+.team-timeline:not([open]) { padding-block-end: 1.25rem; }
+.team-timeline > summary::-webkit-details-marker { display: none; }
+.team-timeline > summary > .chevron { margin-inline-start: auto; }
+.timeline-summary { color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.team-timeline .loading-note { margin-block-start: 1rem; }
+
+/* One route with a point per checkpoint. It runs down the page until the row fits. */
+.timeline-steps { display: grid; margin-block-start: 1rem; padding: 0; list-style: none; }
+.timeline-step { --node: 2rem; position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); align-content: start; gap: 0.375rem 0.75rem; min-width: 0; padding-block-end: 0.75rem; break-inside: avoid; }
+.timeline-step.timeline-quiet { padding-block-end: 0.375rem; }
+/* The route line joins this point to the next one. */
+.timeline-step:not(:last-child)::before { content: ''; position: absolute; inset-block: calc(var(--node) / 2) calc(var(--node) / -2); inset-inline-start: calc(var(--node) / 2 - 1.5px); width: 3px; background: var(--tile-hover); }
+.timeline-node { position: relative; display: grid; place-items: center; width: var(--node); height: var(--node); border-radius: 50%; background: var(--surface); color: var(--muted); }
+.timeline-node > svg { box-sizing: content-box; padding: 0.375rem; border-radius: 50%; background: var(--tile); }
+.timeline-selected .timeline-node { box-shadow: 0 0 0 2px var(--accent-line); }
+.timeline-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.625rem; min-width: 0; min-height: var(--node); }
+.timeline-head h3 { min-width: 0; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.timeline-here { color: var(--accent-ink); font-size: 0.8125rem; font-weight: 600; }
+.timeline-size { display: inline-flex; align-items: center; gap: 0.5rem; margin-inline-start: auto; color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.timeline-pips { display: inline-flex; gap: 3px; }
+.timeline-pips > span { width: 0.5rem; height: 0.5rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--control-line); }
+.timeline-pips > .filled { background: var(--accent-line); box-shadow: none; }
+
+.timeline-events, .timeline-missing > ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); gap: 0.5rem; min-width: 0; padding: 0; list-style: none; }
+.timeline-events { grid-column: 2; }
+.timeline-member { display: flex; align-items: center; gap: 0.625rem; width: 100%; height: 100%; padding: 0.375rem; border: 0; border-radius: var(--radius-control); background: var(--tile); color: var(--ink); text-align: start; transition: background-color 150ms ease-out; }
+.timeline-member:hover { background: var(--tile-hover); }
+.sprite-well.timeline-sprite { flex-shrink: 0; width: 3.5rem; height: 3.5rem; padding: 0; border-radius: calc(var(--radius-control) - 0.1875rem); }
+.timeline-sprite .pokemon-sprite { width: 3.5rem; }
+.timeline-copy { display: grid; min-width: 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.35; overflow-wrap: anywhere; }
+.timeline-copy > strong { color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+.timeline-flag { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 600; }
+.timeline-flag > svg { flex-shrink: 0; }
+.timeline-late { color: var(--later); }
+.timeline-blocked { color: var(--blocked); }
+.timeline-missing { margin-block-start: 1.25rem; }
+.timeline-missing > h3 { margin-block-end: 0.5rem; font-size: 0.9375rem; }
+.timeline-note { margin-block-start: 1rem; color: var(--muted); font-size: 0.8125rem; }
+
+/* Long Alola routes read down two columns. */
+@container (min-width: 48rem) {
+  .timeline-steps.timeline-long { display: block; columns: 2; column-gap: 2.5rem; }
+}
+
+/* A route with Gym checkpoints runs across the panel. */
+@container (min-width: 64rem) {
+  .timeline-row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .timeline-row > .timeline-step { grid-template-columns: minmax(0, 1fr); padding-block-end: 0; padding-inline-end: 0.5rem; }
+  .timeline-row > .timeline-step:not(:last-child)::before { inset-block: calc(var(--node) / 2 - 1.5px) auto; inset-inline: calc(var(--node) / 2) calc(var(--node) / -2); width: auto; height: 3px; }
+  .timeline-row .timeline-head { display: grid; align-content: start; min-height: 4rem; }
+  .timeline-row .timeline-size { order: 1; margin-inline-start: 0; }
+  .timeline-row .timeline-here { order: 2; }
+  .timeline-row .timeline-pips { gap: 2px; }
+  .timeline-row .timeline-pips > span { width: 0.4375rem; height: 0.4375rem; }
+  .timeline-row .timeline-events { grid-column: 1; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .timeline-row .timeline-member { flex-direction: column; align-items: stretch; gap: 0.375rem; }
+  .timeline-row .timeline-sprite { width: 100%; height: 4rem; }
+  .timeline-row .timeline-sprite .pokemon-sprite { width: 4rem; }
+}
+@media (max-width: 40rem) {
+  .team-timeline { padding: 1rem; }
+  .team-timeline:not([open]) { padding-block-end: 1rem; }
+}

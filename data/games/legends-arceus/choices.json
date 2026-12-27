@@ -1,0 +1,33 @@
+[
+  {
+    "id": "la-first-partner",
+    "name": "Hisui first partner",
+    "options": [
+      "la-starter-rowlet",
+      "la-starter-cyndaquil",
+      "la-starter-oshawott"
+    ],
+    "maximumSelections": 1,
+    "review": {
+      "referenceIds": [
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-clan-legend",
+    "name": "Mission 17 legend (Diamond Clan: Dialga, Pearl Clan: Palkia)",
+    "options": [
+      "la-clan-legend-dialga",
+      "la-clan-legend-palkia"
+    ],
+    "maximumSelections": 1,
+    "review": {
+      "referenceIds": [
+        "la-statics"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  }
+]

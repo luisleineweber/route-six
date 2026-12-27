@@ -1,6 +1,14 @@
 .catalogue { container: catalogue / inline-size; scroll-margin-top: 1.5rem; }
 .filters { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
-.filter-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+.filter-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+.options-button { padding-inline: 0.875rem; }
+.options-button[aria-expanded='true'] { background: var(--tile); }
+.options-button.has-filters { color: var(--accent-ink); }
+.options-count { display: grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding-inline: 0.25rem; border-radius: 999px; background: var(--selected-fill); color: var(--on-selected); font-size: 0.8125rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.catalogue-options { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.catalogue-options[hidden] { display: none; }
+.generation-filter { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.generation-filter > select { width: auto; min-height: 2.5rem; }
 .full-team-hint { margin: -0.5rem 0 1rem; color: var(--muted); font-size: 0.875rem; }
 .slot-prompt { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; padding: 0.25rem 0.5rem 0.25rem 1rem; border-radius: var(--radius-control); background: var(--accent-tint); color: var(--accent-ink); font-weight: 600; }
 
@@ -31,7 +39,8 @@
 .card-details-cue { display: none; align-items: center; color: var(--accent-ink); font-size: 0.8125rem; font-weight: 400; }
 .dex-number { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .pokemon-card .dex-number { position: absolute; inset-block-start: 0.75rem; inset-inline-start: 0.875rem; max-inline-size: calc(100% - 4rem); text-align: start; line-height: 1.25; }
-.add-button { position: absolute; inset-block-start: 0.25rem; inset-inline-end: 0.25rem; z-index: 1; background: var(--surface); box-shadow: var(--shadow-ring); color: var(--accent-ink); }
+/* Card actions share one look: a small circle over the top right corner, as Remove on the team slots. */
+.add-button { position: absolute; inset-block-start: -0.5rem; inset-inline-end: -0.5rem; z-index: 2; width: 2rem; height: 2rem; background: var(--surface); box-shadow: var(--shadow-ring); color: var(--accent-ink); }
 .add-button:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
 /* Facts break at their spaces only when a card is too narrow; a long name breaks last, so text never runs past the card.
    "anywhere" (not "break-word") lowers the min-content width, so the flex text can shrink to the card. */
@@ -54,7 +63,6 @@
 .team-catalogue .joined-types .type-badge:first-child { border-radius: 50% 0 0 50%; }
 .team-catalogue .joined-types .type-badge:last-child { border-radius: 0 50% 50% 0; }
 .team-catalogue .joined-types .type-badge:last-child .type-icon { translate: -12px 0; }
-.team-catalogue .add-button { inset-block-start: -0.5rem; inset-inline-end: -0.5rem; z-index: 2; }
 @media (hover: hover) and (pointer: fine) {
   .pokemon-card .add-button { opacity: 0; transition: opacity 150ms ease-out, background-color 150ms ease-out; }
   .pokemon-card:hover .add-button,
@@ -67,7 +75,6 @@
 
 @container pokemon-card (max-width: 10rem) {
   .pokemon-card .dex-number { inset-block-start: 0.625rem; inset-inline-start: 0.5rem; max-inline-size: none; }
-  .progress-catalogue .add-button { inset-block-start: 1.875rem; inset-inline-end: 0.25rem; }
   .pokemon-card .card-sprite { --sprite-box: 4rem; --sprite-size: min(5rem, 100%); }
   .card-name { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; }
   .card-details-cue { display: inline-flex; }
@@ -93,6 +100,7 @@
   .filters .catalogue-search { order: 0; }
   /* Same order as on wide screens: search, types, then status. */
   .filters .type-filter-controls { order: 1; }
+  .filters .catalogue-options { order: 1; }
   .filters > .chip-row { order: 2; }
 }
 
@@ -104,7 +112,6 @@
   .catalogue .card-identity { margin-top: 0; }
   .catalogue .card-link { gap: 0.125rem; }
   .progress-catalogue .card-details-cue { display: none; }
-  .progress-catalogue .add-button { inset-block-start: -0.5rem; inset-inline-end: -0.5rem; }
   .catalogue .pokemon-card .card-sprite { --sprite-box: 4rem; --sprite-size: min(5rem, 100%); }
   .progress-catalogue .access-full { display: none; }
   .progress-catalogue .access-compact { display: inline-flex; position: absolute; inset-block-end: 0.375rem; inset-inline-start: 0.375rem; max-width: calc(100% - 0.75rem); gap: 0.125rem; margin: 0; font-weight: 400; white-space: nowrap; }
@@ -128,7 +135,7 @@
 
 /* Desktop catalogue controls remain below the shared team overview. */
 @media (min-width: 40.001rem) {
-  .filters { grid-template-columns: minmax(12rem, 1fr) minmax(0, auto); align-items: center; gap: 0.75rem; padding-block: 0.75rem; background: var(--bg); }
+  .filters { grid-template-columns: minmax(20rem, 1fr) minmax(0, auto); align-items: center; gap: 0.75rem; padding-block: 0.75rem; background: var(--bg); }
   /* The group has no box, so the sticky controls stay pinned for the whole catalogue. */
   .catalogue-filter-group { display: contents; }
   /* The pinned controls follow the team overview with its motion, so no gap opens above them. */
@@ -142,6 +149,7 @@
   .catalogue :not(.catalogue-filter-anchor, .catalogue-filter-anchor *) { scroll-margin-top: var(--catalogue-filter-height, 0px); }
   .filters .catalogue-search, .filters .type-filter-controls { min-width: 0; }
   .filters .catalogue-search { grid-column: 1; grid-row: 1; }
+  .filters .catalogue-options { grid-column: 1 / -1; }
   .filters .type-filter-controls { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: flex-end; }
   .filters .type-filter-summary { display: contents; }
   .filters .type-filter-summary .text-button { flex-shrink: 0; }
@@ -158,7 +166,16 @@
   .catalogue-filter-group > .chip-row { order: 2; }
 }
 @media (pointer: coarse) {
-  .team-catalogue .add-button, .progress-catalogue .add-button { inset-block-start: 0.25rem; inset-inline-end: 0.25rem; }
+  .add-button { inset-block-start: 0.25rem; inset-inline-end: 0.25rem; width: 2.5rem; height: 2.5rem; }
+}
+/* Small cards keep the full touch area. Only the visible circle shrinks, so it stays off the sprite. */
+@media (max-width: 40rem) and (pointer: coarse) {
+  .catalogue .add-button, .catalogue .add-button:hover:not(:disabled), .catalogue .pokemon-added .add-button { inset-block-start: 0; inset-inline-end: 0; width: 2.75rem; height: 2.75rem; padding: 0.3125rem; place-items: start end; background: transparent; box-shadow: none; color: var(--accent-ink); }
+  .catalogue .add-button::before { content: ''; position: absolute; inset-block-start: 0.3125rem; inset-inline-end: 0.3125rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-ring); }
+  .catalogue .add-button > svg { position: relative; width: 1rem; height: 1rem; margin: 0.375rem; }
+  .catalogue .add-button > .added-icon { position: absolute; inset-block-start: 0.3125rem; inset-inline-end: 0.3125rem; }
+  .catalogue .pokemon-added .add-button { color: var(--on-accent); }
+  .catalogue .pokemon-added .add-button::before { background: var(--accent); }
 }
 @media (max-width: 40rem) {
   .filters { gap: 0.75rem; }
@@ -182,3 +199,5 @@
     .progress-catalogue .access-summary, .progress-catalogue .source-summary { align-self: stretch; justify-content: flex-start; text-align: start; }
   }
 }
+
+.catalogue-more { display: block; margin: 1rem auto; }

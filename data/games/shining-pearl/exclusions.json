@@ -1,0 +1,600 @@
+[
+  {
+    "pokemonId": "caterpie",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "metapod",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "butterfree",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "ekans",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "arbok",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "growlithe",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "arcanine",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "seel",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "dewgong",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "scyther",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "electabuzz",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "mew",
+    "reason": "external-connection",
+    "explanation": "No native BDSP encounter, gift, trade, fossil, Ramanas Park slate or Grand Underground pool gives this species. It needs save data from another game, Pokémon HOME or a distribution.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "murkrow",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "gligar",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "scizor",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "elekid",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "raikou",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "entei",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "suicune",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "larvitar",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "pupitar",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "tyranitar",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "ho-oh",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "celebi",
+    "reason": "external-connection",
+    "explanation": "No native BDSP encounter, gift, trade, fossil, Ramanas Park slate or Grand Underground pool gives this species. It needs save data from another game, Pokémon HOME or a distribution.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "seedot",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "nuzleaf",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "shiftry",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "mawile",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "zangoose",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "solrock",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "kecleon",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "jirachi",
+    "reason": "external-connection",
+    "explanation": "No native BDSP encounter, gift, trade, fossil, Ramanas Park slate or Grand Underground pool gives this species. It needs save data from another game, Pokémon HOME or a distribution.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "deoxys",
+    "reason": "external-connection",
+    "explanation": "No native BDSP encounter, gift, trade, fossil, Ramanas Park slate or Grand Underground pool gives this species. It needs save data from another game, Pokémon HOME or a distribution.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "cranidos",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "rampardos",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "honchkrow",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "stunky",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "skuntank",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "electivire",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "gliscor",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "dialga",
+    "reason": "other-version",
+    "explanation": "This species is native only to the paired version. Evolution and breeding closure does not add a native path here.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "phione",
+    "reason": "external-connection",
+    "explanation": "No native BDSP encounter, gift, trade, fossil, Ramanas Park slate or Grand Underground pool gives this species. It needs save data from another game, Pokémon HOME or a distribution.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "manaphy",
+    "reason": "external-connection",
+    "explanation": "No native BDSP encounter, gift, trade, fossil, Ramanas Park slate or Grand Underground pool gives this species. It needs save data from another game, Pokémon HOME or a distribution.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "darkrai",
+    "reason": "external-connection",
+    "explanation": "No native BDSP encounter, gift, trade, fossil, Ramanas Park slate or Grand Underground pool gives this species. It needs save data from another game, Pokémon HOME or a distribution.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "shaymin",
+    "reason": "external-connection",
+    "explanation": "No native BDSP encounter, gift, trade, fossil, Ramanas Park slate or Grand Underground pool gives this species. It needs save data from another game, Pokémon HOME or a distribution.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "pokemonId": "arceus",
+    "reason": "external-connection",
+    "explanation": "No native BDSP encounter, gift, trade, fossil, Ramanas Park slate or Grand Underground pool gives this species. It needs save data from another game, Pokémon HOME or a distribution.",
+    "review": {
+      "referenceIds": [
+        "bdsp-locations",
+        "bdsp-underground",
+        "bdsp-special-encounters"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

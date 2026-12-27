@@ -1,0 +1,226 @@
+[
+  {
+    "id": "symbol",
+    "name": "Approach a Pokémon in the overworld",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "landmark",
+    "name": "Shake a tree or an ore deposit",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "space-time-distortion",
+    "name": "Enter a space-time distortion",
+    "requirements": {
+      "kind": "milestone",
+      "id": "crimson-mirelands"
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "massive-mass-outbreak",
+    "name": "Find a massive mass outbreak",
+    "requirements": {
+      "kind": "milestone",
+      "id": "researcher-of-myths"
+    },
+    "review": {
+      "referenceIds": [
+        "la-tasks"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "friendship",
+    "name": "Raise friendship",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "day",
+    "name": "Play during the day",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "night",
+    "name": "Play at night",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "rain",
+    "name": "Evolve while it rains in the area",
+    "requirements": {
+      "kind": "milestone",
+      "id": "entry-trial"
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "full-moon",
+    "name": "Wait for a full moon",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "personality",
+    "name": "Catch Wurmple with the right personality value",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "move-reminder",
+    "name": "Choose any learned move from the satchel menu",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "move-styles",
+    "name": "Use Agile or Strong Style moves",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "trading-post",
+    "name": "Spend Merit Points at the Jubilife Village trading post",
+    "requirements": {
+      "kind": "milestone",
+      "id": "request-from-mai"
+    },
+    "review": {
+      "referenceIds": [
+        "la-tasks"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "all-wisps",
+    "name": "Collect all 107 wisps and complete Request 22",
+    "requirements": {
+      "kind": "milestone",
+      "id": "braviary"
+    },
+    "review": {
+      "referenceIds": [
+        "la-tasks"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "vulpix-request",
+    "name": "Complete Request 83 after you can ride Braviary",
+    "requirements": {
+      "kind": "milestone",
+      "id": "braviary"
+    },
+    "review": {
+      "referenceIds": [
+        "la-tasks"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "sea-legend-request",
+    "name": "Complete Request 66 at Fifth Star rank",
+    "requirements": {
+      "kind": "milestone",
+      "id": "alabaster-icelands"
+    },
+    "review": {
+      "referenceIds": [
+        "la-tasks"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  }
+]

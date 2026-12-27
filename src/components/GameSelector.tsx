@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { gameCatalogue, gameGroups, isGameReady } from '../data/game-catalogue';
 import { GameLogo } from './GameLogo';
 import { LoadingMark } from './Loading';
+import { useDetailsMenu } from './use-details-menu';
 
 function fitDropdown(details: HTMLDetailsElement | null) {
   if (!details?.open) return;
@@ -15,18 +16,11 @@ export function GameSelector({ gameId, loadingGameId, onChange }: { gameId: stri
   const list = useRef<HTMLDivElement>(null);
   const selected = gameCatalogue.find(game => game.id === gameId)!;
   useEffect(() => {
-    const closeOutside = (event: PointerEvent) => {
-      if (event.target instanceof Node && !details.current?.contains(event.target)) details.current?.removeAttribute('open');
-    };
     const resize = () => fitDropdown(details.current);
-    document.addEventListener('pointerdown', closeOutside);
     window.addEventListener('resize', resize);
-    return () => {
-      document.removeEventListener('pointerdown', closeOutside);
-      window.removeEventListener('resize', resize);
-    };
+    return () => window.removeEventListener('resize', resize);
   }, []);
-  const close = () => { details.current?.removeAttribute('open'); details.current?.querySelector('summary')?.focus(); };
+  const { close, ...dismiss } = useDetailsMenu(details);
   return <details className={`game-selector${loadingGameId ? ' is-loading' : ''}`} ref={details} onToggle={event => {
     if (!event.currentTarget.open) return;
     fitDropdown(event.currentTarget);
@@ -35,11 +29,7 @@ export function GameSelector({ gameId, loadingGameId, onChange }: { gameId: stri
       const padding = parseFloat(getComputedStyle(list.current).paddingBlockStart);
       list.current.scrollTop += group.getBoundingClientRect().top - list.current.getBoundingClientRect().top - padding;
     }
-  }} onKeyDown={event => {
-    if (event.key === 'Escape' && details.current?.open) { event.preventDefault(); event.stopPropagation(); close(); }
-  }} onBlur={event => {
-    if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) details.current?.removeAttribute('open');
-  }}>
+  }} {...dismiss}>
     <summary>
       <GameLogo gameId={gameId} />
       <span className="selected-game"><strong>{selected.name}</strong><span>{loadingGameId ? 'Loading game…' : 'Change game'}</span></span>

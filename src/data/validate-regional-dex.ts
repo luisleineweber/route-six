@@ -32,6 +32,7 @@ export function validateRegionalDex(game: GameData, base: string): ValidationIss
     if (new Set(numbers).size !== numbers.length) {
       issue(sectionId || game.game.id, 'pokemon.json/regionalDex', 'Duplicate regional Pokédex number within a section.');
     }
+    if (sections.find(section => section.id === sectionId)?.sharedWithEarlier) continue;
     if (Math.min(...numbers) !== start || Math.max(...numbers) !== numbers.length - 1 + start) {
       issue(sectionId || game.game.id, 'pokemon.json/regionalDex', 'Regional Pokédex numbers must be contiguous from 0 or 1 in each section.');
     }

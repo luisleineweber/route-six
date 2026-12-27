@@ -1,0 +1,82 @@
+{
+  "id": "legends-arceus",
+  "name": "Pokémon Legends: Arceus",
+  "generation": 8,
+  "region": "Hisui",
+  "regionalDexSections": [
+    {
+      "id": "hisui",
+      "name": "Hisui"
+    }
+  ],
+  "firstMilestoneId": "jubilife-village",
+  "planner": {
+    "defaultMilestoneId": "the-counterpart",
+    "checkpoints": [
+      {
+        "milestoneId": "kleavor",
+        "label": "Kleavor: Lord of the Woods",
+        "title": "Kleavor",
+        "detail": "Lord of the Woods",
+        "typeId": "bug"
+      },
+      {
+        "milestoneId": "lilligant",
+        "label": "Lilligant: Lady of the Ridge",
+        "title": "Lilligant",
+        "detail": "Lady of the Ridge",
+        "typeId": "grass"
+      },
+      {
+        "milestoneId": "arcanine",
+        "label": "Arcanine: Lord of the Isles",
+        "title": "Arcanine",
+        "detail": "Lord of the Isles",
+        "typeId": "fire"
+      },
+      {
+        "milestoneId": "electrode",
+        "label": "Electrode: Lord of the Hollow",
+        "title": "Electrode",
+        "detail": "Lord of the Hollow",
+        "typeId": "electric"
+      },
+      {
+        "milestoneId": "avalugg",
+        "label": "Avalugg: Lord of the Tundra",
+        "title": "Avalugg",
+        "detail": "Lord of the Tundra",
+        "typeId": "ice"
+      },
+      {
+        "milestoneId": "lake-acuity",
+        "label": "Lake trials: Three lake caverns",
+        "title": "Lake trials",
+        "detail": "Three lake caverns",
+        "typeId": null
+      },
+      {
+        "milestoneId": "mount-coronet",
+        "label": "Mount Coronet: Temple of Sinnoh",
+        "title": "Mount Coronet",
+        "detail": "Temple of Sinnoh",
+        "typeId": null
+      },
+      {
+        "milestoneId": "the-counterpart",
+        "label": "Origin Forme: End of the main story",
+        "title": "Origin Forme",
+        "detail": "End of the main story",
+        "typeId": null
+      }
+    ]
+  },
+  "breeding": null,
+  "review": {
+    "referenceIds": [
+      "la-tasks",
+      "la-walkthrough"
+    ],
+    "checkedOn": "2026-12-09"
+  }
+}

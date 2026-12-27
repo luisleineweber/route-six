@@ -20,7 +20,9 @@ describe('Header', () => {
   it.each(['team', 'progress'] as const)('kennzeichnet nur den aktiven Planer: %s', page => {
     const html = renderHeader(page);
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
-    expect(html).toContain('<button type="button" class="selected" aria-current="page">');
+    const active = html.match(/<button\b[^>]*aria-current="page"[^>]*>/)?.[0];
+    expect(active).toContain(`data-planner-page="${page}"`);
+    expect(active).toContain('class="selected"');
   });
 
   // WCAG 2.5.3: the accessible name must contain all visible button text.
@@ -28,7 +30,7 @@ describe('Header', () => {
     const html = renderHeader('team');
     const nav = html.slice(html.indexOf('<button', html.indexOf('class="planner-nav"')), html.indexOf('</nav>'));
     expect(nav).not.toMatch(/aria-labelledby|aria-describedby|aria-label=/);
-    expect(nav).toContain('<span>Team Planner</span><span>Your six Pokémon and their types</span>');
-    expect(nav).toContain('<span>Progress Planner</span><span>Where and when to find your team</span>');
+    expect(nav).toMatch(/title="Your six Pokémon and their types">.*Team Planner<\/button>/);
+    expect(nav).toMatch(/title="Where and when to find your team">.*Progress Planner<\/button>/);
   });
 });

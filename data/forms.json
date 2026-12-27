@@ -719,5 +719,621 @@
       ],
       "checkedOn": "2026-11-23"
     }
+  },
+  {
+    "id": "meowth-galar",
+    "pokemonId": "meowth",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ponyta-galar",
+    "pokemonId": "ponyta",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rapidash-galar",
+    "pokemonId": "rapidash",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "slowpoke-galar",
+    "pokemonId": "slowpoke",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "slowbro-galar",
+    "pokemonId": "slowbro",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "farfetchd-galar",
+    "pokemonId": "farfetchd",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "weezing-galar",
+    "pokemonId": "weezing",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "mr-mime-galar",
+    "pokemonId": "mr-mime",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "articuno-galar",
+    "pokemonId": "articuno",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "zapdos-galar",
+    "pokemonId": "zapdos",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "moltres-galar",
+    "pokemonId": "moltres",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "slowking-galar",
+    "pokemonId": "slowking",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "corsola-galar",
+    "pokemonId": "corsola",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "zigzagoon-galar",
+    "pokemonId": "zigzagoon",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "linoone-galar",
+    "pokemonId": "linoone",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "darumaka-galar",
+    "pokemonId": "darumaka",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "darmanitan-galar",
+    "pokemonId": "darmanitan",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "yamask-galar",
+    "pokemonId": "yamask",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "stunfisk-galar",
+    "pokemonId": "stunfisk",
+    "name": "Galarian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "toxtricity-low-key",
+    "pokemonId": "toxtricity",
+    "name": "Low Key Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "indeedee-female",
+    "pokemonId": "indeedee",
+    "name": "Female",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "urshifu-rapid-strike",
+    "pokemonId": "urshifu",
+    "name": "Rapid Strike Style",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "calyrex-ice",
+    "pokemonId": "calyrex",
+    "name": "Ice Rider",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "calyrex-shadow",
+    "pokemonId": "calyrex",
+    "name": "Shadow Rider",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "zacian-crowned",
+    "pokemonId": "zacian",
+    "name": "Crowned Sword",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "zamazenta-crowned",
+    "pokemonId": "zamazenta",
+    "name": "Crowned Shield",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "swsh-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "growlithe-hisui",
+    "pokemonId": "growlithe",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "arcanine-hisui",
+    "pokemonId": "arcanine",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "voltorb-hisui",
+    "pokemonId": "voltorb",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "electrode-hisui",
+    "pokemonId": "electrode",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "typhlosion-hisui",
+    "pokemonId": "typhlosion",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "qwilfish-hisui",
+    "pokemonId": "qwilfish",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "sneasel-hisui",
+    "pokemonId": "sneasel",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "samurott-hisui",
+    "pokemonId": "samurott",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "lilligant-hisui",
+    "pokemonId": "lilligant",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "zorua-hisui",
+    "pokemonId": "zorua",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "zoroark-hisui",
+    "pokemonId": "zoroark",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "braviary-hisui",
+    "pokemonId": "braviary",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "sliggoo-hisui",
+    "pokemonId": "sliggoo",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "goodra-hisui",
+    "pokemonId": "goodra",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "avalugg-hisui",
+    "pokemonId": "avalugg",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "decidueye-hisui",
+    "pokemonId": "decidueye",
+    "name": "Hisuian Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "basculin-white-striped",
+    "pokemonId": "basculin",
+    "name": "White-Striped Form",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "basculegion-female",
+    "pokemonId": "basculegion",
+    "name": "Female",
+    "introducedGeneration": 8,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex",
+        "gen8-sprites"
+      ],
+      "checkedOn": "2026-12-09"
+    }
   }
 ]

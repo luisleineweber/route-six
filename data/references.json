@@ -2263,6 +2263,83 @@
     "revision": "c0542f7c51215d9672439012838c99f520596cbd"
   },
   {
+    "id": "gen8-dex",
+    "title": "Generation VIII English species identities and regional Pokédex numbers",
+    "locator": "pokemon_species.csv, pokemon_species_names.csv, pokemon.csv and pokemon_dex_numbers.csv (27 Galar, 28 Isle of Armor, 29 Crown Tundra).",
+    "url": "https://github.com/PokeAPI/pokeapi/tree/de6760be38b60a3024f1d9054330ff265f0dc619/data/v2/csv",
+    "revision": "de6760be38b60a3024f1d9054330ff265f0dc619"
+  },
+  {
+    "id": "gen8-sprites",
+    "title": "Generation VIII species and form sprites",
+    "locator": "sprites/pokemon/<id>.png for National Dex 810–898 and the PokéAPI pokemon ids of Galarian and other Sword/Shield forms.",
+    "url": "https://github.com/PokeAPI/sprites/tree/c0542f7c51215d9672439012838c99f520596cbd/sprites/pokemon",
+    "revision": "c0542f7c51215d9672439012838c99f520596cbd"
+  },
+  {
+    "id": "swsh-personal",
+    "title": "Sword and Shield personal table",
+    "locator": "personal_swsh, 0xB0-byte records; stats 0x00–0x05, types 0x06–0x07, gender 0x12, egg groups 0x16–0x17, form index 0x1E, form count 0x20, present flag bit 6 of 0x21, Galar/Armor/Crown dex at 0x5C/0xAC/0xAE (PersonalInfo8SWSH.cs).",
+    "url": "https://github.com/kwsch/PKHeX/blob/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/byte/personal/personal_swsh",
+    "revision": "cd20cbed02fb817663cd52ee711418a5d4563a4c"
+  },
+  {
+    "id": "swsh-walkthrough",
+    "title": "Bulbapedia Sword and Shield walkthrough",
+    "locator": "Walkthrough:Pokémon Sword and Shield/Part 1–20 (story order, Gym and Champion Cup levels); Badge and Max Raid Battle pages for the catch ceiling and raid star tiers",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Sword_and_Shield",
+    "revision": "walkthrough revids 4633730, 4431033, 4634587, 4649604, 4636320, 4640110, 4640872, 4641764, 4643666, 4647612, 4647358, 4649440, 4640337, 4650351, 4652936, 4431083, 4651171, 4652937, 4651192, 4431091"
+  },
+  {
+    "id": "swsh-access",
+    "title": "Galar, Isle of Armor and Crown Tundra location access",
+    "locator": "First access and Water Mode per location (Bulbapedia location pages; revids in output/gen8-staging/swsh-access/access.json)",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/List_of_locations_in_Galar",
+    "revision": "retrieved 2026-12-08"
+  },
+  {
+    "id": "swsh-locations",
+    "title": "Bulbapedia Galar location pages, Sword and Shield encounter tables",
+    "locator": "Catch/entry8 rows with every weather column on each location page (page revids in output/gen8-staging/swsh-wild/sources.json)",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/List_of_locations_in_Galar",
+    "revision": "retrieved 2026-12-08"
+  },
+  {
+    "id": "swsh-raids",
+    "title": "Sword and Shield Max Raid nest tables",
+    "locator": "encounter_sw_nest.pkl and encounter_sh_nest.pkl (10-byte records); Encounters8Nest.cs GetNestLocations and GetInaccessibleRank12Nests",
+    "url": "https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Legality/Encounters/Data/Gen8",
+    "revision": "cd20cbed02fb817663cd52ee711418a5d4563a4c"
+  },
+  {
+    "id": "swsh-max-lair",
+    "title": "Serebii Dynamax Adventures Pokémon",
+    "locator": "Level 65 rental and encounter list; level 70 Legendary bosses with version labels",
+    "url": "https://www.serebii.net/swordshield/dynamaxadventurespokemon.shtml",
+    "revision": "retrieved 2026-12-08"
+  },
+  {
+    "id": "swsh-special",
+    "title": "Bulbapedia Sword and Shield gifts, trades, fossils and fixed encounters",
+    "locator": "List of in-game event Pokémon in Pokémon Sword and Shield (revid 4674159); List of in-game trades; Fossil; legendary species pages (revids in output/gen8-staging/swsh-special/special.json)",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/List_of_in-game_event_Pok%C3%A9mon_in_Pok%C3%A9mon_Sword_and_Shield",
+    "revision": "4674159"
+  },
+  {
+    "id": "swsh-items",
+    "title": "Bulbapedia item acquisition tables, Sword and Shield",
+    "locator": "Acquisition section of each item page (revids in output/gen8-staging/swsh-items/items.json)",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_by_name",
+    "revision": "retrieved 2026-12-08"
+  },
+  {
+    "id": "swsh-evolutions",
+    "title": "Sword and Shield evolution and learnset tables",
+    "locator": "evos_ss.pkl (8-byte entries: method, argument, species, form, level) and lvlmove_swsh.pkl",
+    "url": "https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/byte",
+    "revision": "cd20cbed02fb817663cd52ee711418a5d4563a4c"
+  },
+  {
     "id": "gen7-type-chart",
     "title": "Generation VII standard type matchups",
     "locator": "Type effectiveness chart, Generation VI onwards",
@@ -2372,5 +2449,103 @@
     "locator": "The Pokémon Company strategy guide for SOS calls, Adrenaline Orbs and weather",
     "url": "https://www.pokemon.com/uk/features/special-pokemon-answer-the-call-for-help-in-sos-battles",
     "revision": "2026-11-23"
+  },
+  {
+    "id": "bdsp-walkthrough",
+    "title": "Bulbapedia Brilliant Diamond and Shining Pearl walkthrough and Gym Leader pages",
+    "locator": "Walkthrough:Pokémon Brilliant Diamond and Shining Pearl/Part 1–30; Gym Leader, Elite Four and Champion pages (all revids in output/gen8-staging/bdsp/sources.json)",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Brilliant_Diamond_and_Shining_Pearl",
+    "revision": "walkthrough revids 4546268, 4546270, 4546274, 4551659, 4552270, 4552993, 4553473, 4560517, 4561710, 4564228, 4564316, 4564471, 4564475, 4565304, 4566823, 4566862, 4566947, 4570151, 4572315, 4576402, 4577642, 4577654, 4578806, 4592281, 4592296, 4592307, 4608783, 4631588, 4649606, 4672563"
+  },
+  {
+    "id": "bdsp-locations",
+    "title": "Bulbapedia Sinnoh location pages, Brilliant Diamond and Shining Pearl encounter tables",
+    "locator": "Catch/entrybdsp rows on each Sinnoh location page (page revids in output/gen8-staging/bdsp-surface/sources.json)",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/List_of_locations_in_Sinnoh",
+    "revision": "retrieved 2026-12-08"
+  },
+  {
+    "id": "bdsp-underground",
+    "title": "Grand Underground hideaway encounter tables",
+    "locator": "UgEncount_*.json, UgPokemonData.json, UgRandMark.json",
+    "url": "https://github.com/SteveCookTU/bdsp_ug_generator/tree/78b0d2e7cd929bded8d20ae2ee8f54d12c53a73f",
+    "revision": "78b0d2e7cd929bded8d20ae2ee8f54d12c53a73f"
+  },
+  {
+    "id": "bdsp-honey-tree",
+    "title": "Bulbapedia Honey Tree, Brilliant Diamond and Shining Pearl tables",
+    "locator": "Honey Tree page, Brilliant Diamond and Shining Pearl section",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Honey_Tree",
+    "revision": "4571069"
+  },
+  {
+    "id": "bdsp-special-encounters",
+    "title": "Bulbapedia BDSP gifts, trades, fossils, fixed encounters and Ramanas Park",
+    "locator": "Walkthrough Parts 1–30, Ramanas Park, Hallowed Tower and location pages (revids in output/gen8-staging/bdsp-surface/sources.json)",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Ramanas_Park",
+    "revision": "retrieved 2026-12-08"
+  },
+  {
+    "id": "bdsp-types",
+    "title": "Brilliant Diamond and Shining Pearl personal table (types and Egg Groups)",
+    "locator": "personal_bdsp type bytes 0x06–0x07 and Egg Group bytes 0x16–0x17 (PKHeX.Core/PersonalInfo/Info/PersonalInfo8BDSP.cs)",
+    "url": "https://github.com/kwsch/PKHeX/blob/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/byte/personal/personal_bdsp",
+    "revision": "cd20cbed02fb817663cd52ee711418a5d4563a4c"
+  },
+  {
+    "id": "bdsp-evolution-rules",
+    "title": "Bulbapedia Methods of evolution and species pages, Brilliant Diamond and Shining Pearl",
+    "locator": "Methods of evolution; species pages (revids in output/gen8-staging/bdsp-extra/sources.json)",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Methods_of_evolution",
+    "revision": "4615409"
+  },
+  {
+    "id": "la-personal",
+    "title": "Legends: Arceus personal table",
+    "locator": "personal_la, 0xB0-byte records; stats 0x00–0x05, types 0x06–0x07, gender 0x12, form index 0x1E, form count 0x20, present flag bit 6 of 0x21, Hisui dex at 0x60 (PersonalInfo8LA.cs).",
+    "url": "https://github.com/kwsch/PKHeX/blob/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/byte/personal/personal_la",
+    "revision": "cd20cbed02fb817663cd52ee711418a5d4563a4c"
+  },
+  {
+    "id": "la-evolutions",
+    "title": "Legends: Arceus evolution and learnset tables",
+    "locator": "evos_la.pkl (8-byte entries: method, argument, species, form, level; methods 48/49 use an item by day or night, 90–92 are full moon, Agile Style and Strong Style) and lvlmove_la.pkl",
+    "url": "https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/byte",
+    "revision": "cd20cbed02fb817663cd52ee711418a5d4563a4c"
+  },
+  {
+    "id": "la-encounters",
+    "title": "Legends: Arceus encounter slots",
+    "locator": "encounter_la.pkl read with EncounterArea8a.cs (slot types: standard, space-time distortion, landmark, mass outbreak, massive mass outbreak); area names from text_la_00000_en.txt",
+    "url": "https://github.com/kwsch/PKHeX/blob/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild/Gen8/encounter_la.pkl",
+    "revision": "cd20cbed02fb817663cd52ee711418a5d4563a4c"
+  },
+  {
+    "id": "la-statics",
+    "title": "Legends: Arceus gifts and fixed encounters",
+    "locator": "Encounters8a.cs StaticLA (species, form, level, location); unlock conditions from Bulbapedia Task (Legends: Arceus) requests 19, 20, 22, 66, 83, 91–94",
+    "url": "https://github.com/kwsch/PKHeX/blob/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Legality/Encounters/Data/Gen8/Encounters8a.cs",
+    "revision": "cd20cbed02fb817663cd52ee711418a5d4563a4c"
+  },
+  {
+    "id": "la-items",
+    "title": "Bulbapedia Jubilife Village trading post",
+    "locator": "Trading post section: opens at First Star rank; Merit Point stock of evolution stones, trade items and the Linking Cord. Peat Block and Black Augurite from Ursaluna digging; Griseous Core from Request 91.",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Jubilife_Village",
+    "revision": "4673670"
+  },
+  {
+    "id": "la-tasks",
+    "title": "Bulbapedia Task (Legends: Arceus)",
+    "locator": "Missions 1–27 in story order; request unlock conditions",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Task_(Legends:_Arceus)",
+    "revision": "4675580"
+  },
+  {
+    "id": "la-walkthrough",
+    "title": "Bulbapedia Legends: Arceus walkthrough",
+    "locator": "Walkthrough:Pokémon Legends: Arceus/Part 3–13 (First Star, Noble levels 18/30/36/46/56, lake trials 58, Kamado 62, Dialga and Palkia 65); Part 12–13 and the Volo page for Volo 68, Giratina 70 and Arceus 75",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Legends:_Arceus",
+    "revision": "walkthrough revids 4558223, 4676266, 4431399, 4431402, 4558226, 4431406, 4431408, 4629824, 4315766, 4321859, 4431410, 4431413, 4431418"
   }
 ]
