@@ -155,15 +155,21 @@ describe.each(ids)('Reviewed %s Progress Planner', id => {
     expect(paths.some(path => path.sourceIds.some(sourceId => game.sources.find(row => row.id === sourceId)?.pokemonId === 'scraggy'))).toBe(true);
   });
 
-  it('keeps Frost Cavern Cryogonal native and waits for Goodra level 50', () => {
+  it('allows Cryogonal but not Goodra or Weavile at Frost Cavern', () => {
     const frost = at(game, 'frost-cavern');
     expect(frost.limit).toBe(48);
     expect(frost.paths.has('cryogonal')).toBe(true);
     expect(frost.paths.has('goodra')).toBe(false);
     expect(frost.paths.has('weavile')).toBe(false);
+  });
+
+  it('keeps Goodra above the level limit at Anistar Gym', () => {
     const olympia = at(game, 'anistar-gym');
     expect(olympia.limit).toBe(48);
     expect(olympia.paths.has('goodra')).toBe(false);
+  });
+
+  it('allows Goodra at Lysandre Labs', () => {
     expect(at(game, 'lysandre-labs').paths.has('goodra')).toBe(true);
   });
 

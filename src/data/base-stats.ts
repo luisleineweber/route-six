@@ -22,7 +22,7 @@ const gameTables: Readonly<Record<string, string>> = {
   'brilliant-diamond': 'bdsp', 'shining-pearl': 'bdsp', sword: 'swsh', shield: 'swsh',
   'legends-arceus': 'la',
 };
-interface StatRecord {
+export interface StatRecord {
   id: string;
   stats: { tables: string[]; values: BaseStats }[];
   review: { referenceIds: string[]; checkedOn: string };
