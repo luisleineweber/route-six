@@ -5,13 +5,13 @@
     "sources": [
       {
         "id": "leaf-stone-bills-grandfather",
-        "locationId": "goldenrod-city",
+        "locationId": "route-25",
         "requirements": {
           "kind": "all",
           "requirements": [
             {
               "kind": "milestone",
-              "id": "goldenrod-city"
+              "id": "kanto-open"
             },
             {
               "kind": "pokemon",
@@ -61,13 +61,13 @@
     "sources": [
       {
         "id": "water-stone-bills-grandfather",
-        "locationId": "goldenrod-city",
+        "locationId": "route-25",
         "requirements": {
           "kind": "all",
           "requirements": [
             {
               "kind": "milestone",
-              "id": "goldenrod-city"
+              "id": "kanto-open"
             },
             {
               "kind": "pokemon",
@@ -117,13 +117,13 @@
     "sources": [
       {
         "id": "fire-stone-bills-grandfather",
-        "locationId": "goldenrod-city",
+        "locationId": "route-25",
         "requirements": {
           "kind": "all",
           "requirements": [
             {
               "kind": "milestone",
-              "id": "goldenrod-city"
+              "id": "kanto-open"
             },
             {
               "kind": "pokemon",
@@ -173,13 +173,13 @@
     "sources": [
       {
         "id": "thunder-stone-bills-grandfather",
-        "locationId": "goldenrod-city",
+        "locationId": "route-25",
         "requirements": {
           "kind": "all",
           "requirements": [
             {
               "kind": "milestone",
-              "id": "goldenrod-city"
+              "id": "kanto-open"
             },
             {
               "kind": "pokemon",
@@ -635,13 +635,13 @@
     "sources": [
       {
         "id": "everstone-bills-grandfather",
-        "locationId": "goldenrod-city",
+        "locationId": "route-25",
         "requirements": {
           "kind": "all",
           "requirements": [
             {
               "kind": "milestone",
-              "id": "goldenrod-city"
+              "id": "kanto-open"
             },
             {
               "kind": "pokemon",

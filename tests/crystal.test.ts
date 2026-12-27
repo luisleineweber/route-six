@@ -59,6 +59,14 @@ describe('Pokémon Crystal reviewed data layer', () => {
     expect(result.ok, result.ok ? '' : JSON.stringify(result.error, null, 2)).toBe(true);
   });
 
+  it('offers the gifts of Bill\'s grandfather only on Route 25 in Kanto', () => {
+    const gifts = readJson<Array<{ sources: Array<{ id: string; locationId: string; requirements: unknown }> }>>(
+      'data/games/crystal/items.json').flatMap(item => item.sources).filter(source => source.id.includes('-bills-grand'));
+    expect(gifts).toHaveLength(5);
+    expect(gifts.every(source => source.locationId === 'route-25'
+      && JSON.stringify(source.requirements).includes('"kanto-open"'))).toBe(true);
+  });
+
   it('keeps exclusions limited to source-confirmed no-native paths', () => {
     expect(exclusions.map(record => record.pokemonId).sort()).toEqual([
       'articuno', 'bulbasaur', 'celebi', 'charmander', 'girafarig', 'kabuto', 'mankey',
