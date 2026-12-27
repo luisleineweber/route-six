@@ -9,7 +9,7 @@ describe('development dependency preparation', () => {
     const sourceRoot = fileURLToPath(new URL('../src/', import.meta.url));
     const imports = new Set(['react/jsx-runtime', 'react/jsx-dev-runtime']);
     for (const file of readdirSync(sourceRoot, { recursive: true, withFileTypes: true })) {
-      if (!file.isFile() || !/\.(tsx?|mjs)$/.test(file.name)) continue;
+      if (!file.isFile() || file.name.endsWith('.d.ts') || !/\.(tsx?|mjs)$/.test(file.name)) continue;
       const source = readFileSync(join(file.parentPath, file.name), 'utf8');
       // The generated validator embeds schema strings, so only its leading import lines count.
       const pattern = file.name.endsWith('.mjs')
