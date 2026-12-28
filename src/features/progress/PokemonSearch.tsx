@@ -1,5 +1,5 @@
 import { cardLabels, type CatalogueAccess } from './catalogue-access';
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, memo, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { useGameData } from '../planner/GameContext';
 import { defaultCatalogueStatus, matchingCataloguePokemon, matchingCatalogueSelection, type CatalogueStatus } from './catalogue-filter';
@@ -11,7 +11,7 @@ import { PokemonCatalogueCard } from './PokemonCatalogueCard';
 import { useProgressiveCount } from './use-progressive-count';
 import { statusIcons, statusNames } from '../../components/StatusLabel';
 import { LoadingNote, SkeletonLine } from '../../components/Loading';
-import type { PlanningTarget } from '../../domain/types';
+import type { PlanningTarget, PokemonProfile } from '../../domain/types';
 import { regionalDexName } from '../planner/pokedex-order';
 
 const catalogueStatuses = ['obtainable', 'available', 'later', 'blocked', 'unavailable'] as const;
@@ -21,6 +21,26 @@ function SourceParts({ parts }: { parts: string[] }) {
   if (parts.length < 2) return <>{parts[0]}</>;
   return <>{parts.map((part, index) => <Fragment key={index}>{index > 0 && ' ·\u00a0'}{part}</Fragment>)}</>;
 }
+
+/** Memoized: opening details or a dialog renders the planner, but does not change the cards. */
+const CatalogueCard = memo(function CatalogueCard({ id, profile, access, compact, ...card }: {
+  id: string; profile: PokemonProfile; access: CatalogueAccess | null; compact: boolean; progressPage: boolean; activeSlot: number | null;
+  canAdd: boolean; onAdd: (id: string) => void; onSwap: (id: string) => void; onDetails: (id: string) => void;
+}) {
+  const game = useGameData();
+  const entry = access?.entries[id];
+  const labels = entry && access ? cardLabels(game, access, id) : null;
+  const StatusIcon = entry ? statusIcons[entry.status] : null;
+  const accessLabel = entry ? { available: 'Now', later: 'Later', blocked: 'Blocked', unavailable: 'Unavailable' }[entry.status] : '';
+  const compactLabel = labels?.compact ?? accessLabel;
+  return <PokemonCatalogueCard {...card} selectionId={id} regionalDex={profile.regionalDex} regionalDexSectionId={profile.regionalDexSectionId}>
+    {entry && <>
+      <p className={`source-summary access-summary access-full status-label status-${entry.status}`}>{StatusIcon && <StatusIcon size={15} aria-hidden="true" />}<span>{accessLabel}: <SourceParts parts={labels!.parts} /></span></p>
+      {compact && <p className={`access-compact status-label status-${entry.status}`} title={`${statusNames[entry.status]}: ${compactLabel}`}>{StatusIcon && <StatusIcon size={12} aria-hidden="true" />}<span>{compactLabel}</span></p>}
+      {entry.status === 'later' && labels?.earliest && <p className="source-summary access-full">Available from {labels.earliest}</p>}
+    </>}
+  </PokemonCatalogueCard>;
+});
 
 export function PokemonSearch({ snapshot, target, progressPage, team, activeSlot, onAdd, onSwap, onDetails, onCancel }: {
   snapshot: CatalogueAccess | null; target: PlanningTarget; progressPage: boolean; team: (string|null)[];
@@ -89,27 +109,16 @@ export function PokemonSearch({ snapshot, target, progressPage, team, activeSlot
       </>
       : !visible.length ? <div className="empty-results"><Search size={26} aria-hidden="true" /><h3>No Pokémon match these filters.</h3><p>{progressPage ? 'Change your search, type, or status filters.' : 'Change the name or type.'}</p><button className="secondary-button" onClick={clearFilters}>Clear filters</button></div>
       : <div className={`pokemon-grid${showCompactStatus ? ' mixed-access' : ''}`}>{visible.slice(0, renderedCount).map(({ id, profile }, index) => {
-        const entry = access?.entries[id];
-        const labels = entry && access ? cardLabels(game, access, id) : null;
         const isNational = profile.regionalDex === undefined;
         const startsRegionalGroup = !isNational && (index === 0 || profile.regionalDexSectionId !== visible[index - 1].profile.regionalDexSectionId);
         const startsNationalGroup = isNational && (index === 0 || visible[index - 1].profile.regionalDex !== undefined);
-        const StatusIcon = entry ? statusIcons[entry.status] : null;
-        const accessLabel = entry ? { available: 'Now', later: 'Later', blocked: 'Blocked', unavailable: 'Unavailable' }[entry.status] : '';
-        const compactLabel = labels?.compact ?? accessLabel;
         return <Fragment key={profile.pokemonId}>
           {startsRegionalGroup && <div className="dex-grid-heading"><h3>{regionalDexName(game, profile.regionalDexSectionId)} Pokédex</h3><span className="dex-group-count">{regionalCounts.get(profile.regionalDexSectionId)} Pokémon</span></div>}
           {startsNationalGroup && <>
             <div className="dex-grid-heading national-dex-heading"><h3>National Pokédex</h3><span className="dex-group-count">{nationalVisible.length} Pokémon</span></div>
             {game.game.id === 'emerald' && <p className="dex-grid-note">The National Pokédex unlocks after the Hall of Fame. Some species are available earlier.</p>}
           </>}
-          <PokemonCatalogueCard key={id} selectionId={id} regionalDex={profile.regionalDex} regionalDexSectionId={profile.regionalDexSectionId} progressPage={progressPage} activeSlot={activeSlot} canAdd={canAdd} onAdd={onAdd} onSwap={onSwap} onDetails={onDetails}>
-          {progressPage && entry && <>
-            <p className={`source-summary access-summary access-full status-label status-${entry.status}`}>{StatusIcon && <StatusIcon size={15} aria-hidden="true" />}<span>{accessLabel}: <SourceParts parts={labels!.parts} /></span></p>
-            {showCompactStatus && <p className={`access-compact status-label status-${entry.status}`} title={`${statusNames[entry.status]}: ${compactLabel}`}>{StatusIcon && <StatusIcon size={12} aria-hidden="true" />}<span>{compactLabel}</span></p>}
-            {entry.status === 'later' && labels?.earliest && <p className="source-summary access-full">Available from {labels.earliest}</p>}
-          </>}
-          </PokemonCatalogueCard>
+          <CatalogueCard key={id} id={id} profile={profile} access={access} compact={showCompactStatus} progressPage={progressPage} activeSlot={activeSlot} canAdd={canAdd} onAdd={onAdd} onSwap={onSwap} onDetails={onDetails} />
         </Fragment>;
       })}</div>}
     {!showsSkeleton && renderedCount < visible.length &&

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { CircleAlert, Eye, Undo2 } from 'lucide-react';
 import { pokemonIdentity } from './data/dataset';
 import { gameCatalogue } from './data/game-catalogue';
@@ -127,13 +127,14 @@ export default function App({ initialGame }: { initialGame: GameData }) {
     document.getElementById('pokemon-search')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
     document.getElementById('pokemon-query')?.focus({preventScroll:true});
   };
-  const add = (id:string) => {
-    const slot = activeSlot??state.team.indexOf(null);
+  // Stable while the team changes, so an add does not render every catalogue card again.
+  const add = useCallback((id:string) => {
+    const slot = activeSlot??currentState.current.team.indexOf(null);
     if (slot<0) return;
     dispatch({type:'add',pokemonId:id,slot});
     setActiveSlot(null);
     setAnnouncement(`${pokemonIdentity(id).name} added to slot ${slot+1}.`);
-  };
+  }, [activeSlot]);
   // Both dialogs close in their own effects. Child effects run first, so this
   // effect moves focus after the dialogs closed and no longer make the page inert.
   const swappedSlot = useRef<number|null>(null);
