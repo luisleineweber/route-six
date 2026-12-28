@@ -210,6 +210,29 @@ describe('Silver reviewed data layer', () => {
     expect(exclusions).toContainEqual(expect.objectContaining({ pokemonId: 'celebi', reason: 'external-event' }));
   });
 
+  it('offers the stones of Bill\'s grandfather only on Route 25 in Kanto', () => {
+    const gifts = items.flatMap(item => item.sources).filter(source => source.id.includes('-bills-grand'));
+    expect(gifts.map(source => source.id).sort()).toEqual(['fire-stone-bills-grandfather-vulpix', 'leaf-stone-bills-grandfather',
+      'thunder-stone-bills-grandfather', 'water-stone-bills-grandfather']);
+    expect(gifts.every(source => source.locationId === 'wild-route-25'
+      && JSON.stringify(source.requirements).includes('"kanto-open"'))).toBe(true);
+  });
+
+  it('shows slot shares that add up to 100% for every grass and Surf table', () => {
+    const totals = new Map<string, number>();
+    for (const source of sources) {
+      if (source.details.method !== 'grass' && source.details.method !== 'surf') continue;
+      const time = /-(morn|day|nite)-/.exec(source.id)?.[1] ?? '';
+      const table = [source.details.method, source.locationId, source.id.includes('-swarm-'), time].join(' ');
+      totals.set(table, (totals.get(table) ?? 0) + source.details.ratePercent!);
+    }
+    expect([...totals].filter(([, total]) => total !== 100)).toEqual([]);
+  });
+
+  it('has Lugia at level 40', () => {
+    expect(sources.find(source => source.id === 'static-lugia')?.level).toEqual({ kind: 'fixed', value: 40 });
+  });
+
   it('keeps Silver versions, time windows, swarms and roaming levels', () => {
     const headbutt = sources.filter(source => source.details.method === 'headbutt');
     expect(headbutt.some(source => source.id.startsWith('headbutt-route-26-common')
@@ -218,7 +241,7 @@ describe('Silver reviewed data layer', () => {
       && source.pokemonId === 'caterpie')).toBe(false);
     expect(sources.some(source => source.id === 'grass-route-38-swarm-nite-meowth-l16-s2-4')).toBe(true);
     expect(sources.some(source => source.id === 'surf-slowpoke-well-b2f-water-slowpoke-l15-s1'
-      && source.details.ratePercent === 1.2)).toBe(true);
+      && source.details.ratePercent === 60)).toBe(true);
     expect(sources.filter(source => source.details.method === 'bug-contest').map(source => source.id)).toEqual(
       Array.from({ length: 10 }, (_, index) => `bug-contest-national-park-slot${index + 1}`).sort());
     expect(sources.some(source => source.details.method === 'bug-contest' && source.pokemonId === 'venomoth')).toBe(false);

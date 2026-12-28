@@ -261,6 +261,16 @@ describe('plan save rule', () => {
     expect(view.notice).toContain('The planner kept your changes.');
   });
 
+  it('keeps the saved team when a failed game switch blocks its restore and the player edits', async () => {
+    localStorage.setItem(planStorageKey, writePlan(letsGoPlan));
+    const game = slowLetsGo();
+    const view = mountPlanner(game.load);
+    act(() => view.noteEdit());
+    await game.loaded();
+    act(() => view.setState(edited));
+    expect(readLibrary()!.teams.map(team => team.text)).toEqual([writePlan({ state: edited, page: 'team' }), writePlan(letsGoPlan)]);
+  });
+
   it('R6-4: saves a page change when storage had no plan', async () => {
     const view = mountPlanner(slowLetsGo().load);
     await settle();
