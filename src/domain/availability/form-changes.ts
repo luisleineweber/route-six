@@ -2,7 +2,7 @@ import type { ProofPath } from '../proofs';
 import type { FormChange, Requirement } from '../types';
 import { claimsFor, mergeChoices, unique } from '../proofs';
 import { selectionId, selectionProfile } from '../pokemon-selection';
-import { requirementWitnesses, witnessKey, type AccessContext } from './context';
+import { requirementWitnesses, type AccessContext } from './context';
 
 export function formChangeRequirements(change: FormChange): Requirement {
   return { kind: 'all', requirements: [change.requirements,
@@ -27,7 +27,7 @@ export function formChangePaths(ctx: AccessContext): ProofPath[] {
     if (!parents.some(changes)) continue;
     const witnesses = requirementWitnesses(ctx, requirements);
     const rule = `form:${change.id}`;
-    const key = witnessKey(witnesses);
+    const key = ctx.facts.witnesses(witnesses);
     const start = ctx.attempts.done(rule, key, ctx.limit);
     ctx.attempts.finish(rule, parents.length, key, ctx.limit);
     for (const parent of parents.slice(start)) {

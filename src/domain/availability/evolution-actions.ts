@@ -1,7 +1,7 @@
 import type { Evolution, EvolutionCondition, GameData, Requirement } from '../types';
 import type { ProofPath } from '../proofs';
 import { pokemonSelections, selectionId } from '../pokemon-selection';
-import { emptyWitness, mergeWitness, requirementWitnesses, witnessKey, type AccessContext, type Witness } from './context';
+import { emptyWitness, mergeWitness, requirementWitnesses, type AccessContext, type Witness } from './context';
 
 export function conditionRequirement(condition: EvolutionCondition, game: GameData, parentSpeciesId: string): Requirement | null {
   switch (condition.kind) {
@@ -42,9 +42,9 @@ export function moveLearningOptions(
 
 /** Everything outside the parent that decides which evolutions are possible. */
 export function evolutionAccessKey(ctx: AccessContext, evolution: Evolution): string {
-  let key = witnessKey(requirementWitnesses(ctx, evolutionRequirements(evolution, ctx.game)));
+  let key = String(ctx.facts.witnesses(requirementWitnesses(ctx, evolutionRequirements(evolution, ctx.game))));
   for (const condition of evolution.conditions) if (condition.kind === 'known-move') {
-    for (const route of condition.learning) if (route.kind === 'teach') key += witnessKey(requirementWitnesses(ctx, route.requirements));
+    for (const route of condition.learning) if (route.kind === 'teach') key += `,${ctx.facts.witnesses(requirementWitnesses(ctx, route.requirements))}`;
   }
   return key;
 }

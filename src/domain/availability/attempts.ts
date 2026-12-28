@@ -1,9 +1,5 @@
-import type { PathInfo } from './path-info';
-
-interface Progress { count: number; witnesses: string; limit: number }
-interface Pairing { witnesses: string; partners: Map<PathInfo, number[]> }
-/** Contexts that grow from the same first context share one table. Each entry names the contexts that tried the pair. */
-interface Pairings { contexts: number; rules: Map<string, Map<PathInfo, Pairing>> }
+interface Progress { count: number; access: string | number; limit: number }
+let contexts = 0;
 
 /**
  * Remembers which rule already ran on which proof. A repeated attempt gives a known proof or fails for the
@@ -14,37 +10,29 @@ interface Pairings { contexts: number; rules: Map<string, Map<PathInfo, Pairing>
  */
 export class Attempts {
   private readonly progress: Map<string, Progress>;
-  private readonly pairings: Pairings;
-  private readonly context: number;
+  private readonly context = contexts++;
   /** This context and the smaller contexts whose proofs it contains. */
   private readonly lineage: Set<number>;
 
   constructor(earlier?: Attempts) {
     this.progress = new Map(earlier?.progress);
-    this.pairings = earlier?.pairings ?? { contexts: 0, rules: new Map() };
-    this.context = this.pairings.contexts++;
     this.lineage = new Set([...(earlier?.lineage ?? []), this.context]);
   }
 
   /** How many leading proofs already ran with the same access and at least this level limit. */
-  done(rule: string, witnesses: string, limit: number): number {
+  done(rule: string, access: string | number, limit: number): number {
     const previous = this.progress.get(rule);
-    return previous && previous.witnesses === witnesses && limit <= previous.limit ? previous.count : 0;
+    return previous && previous.access === access && limit <= previous.limit ? previous.count : 0;
   }
 
-  finish(rule: string, count: number, witnesses: string, limit: number): void {
-    this.progress.set(rule, { count, witnesses, limit });
+  finish(rule: string, count: number, access: string | number, limit: number): void {
+    this.progress.set(rule, { count, access, limit });
   }
 
-  /** The result is true when these breeding parents are new. The level of an egg never depends on its parents. */
-  pair(rule: string, parent: PathInfo, partner: PathInfo, witnesses: string): boolean {
-    let parents = this.pairings.rules.get(rule);
-    if (!parents) { parents = new Map(); this.pairings.rules.set(rule, parents); }
-    let pairing = parents.get(parent);
-    if (pairing?.witnesses !== witnesses) { pairing = { witnesses, partners: new Map() }; parents.set(parent, pairing); }
-    const contexts = pairing.partners.get(partner);
-    if (contexts?.some(context => this.lineage.has(context))) return false;
-    if (contexts) contexts.push(this.context); else pairing.partners.set(partner, [this.context]);
+  /** True when neither this context nor a smaller one inside it is in the list yet. Adds this context. */
+  first(tried: Set<number>): boolean {
+    for (const context of this.lineage) if (tried.has(context)) return false;
+    tried.add(this.context);
     return true;
   }
 }
