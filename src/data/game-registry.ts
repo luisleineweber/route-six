@@ -1,5 +1,9 @@
+import type { SupportedGameId } from './game-ids';
+
+type GameLoader = () => Promise<unknown>;
+
 /** Register a game only after its local data and rules have been reviewed. */
-export const progressGameLoaders: Readonly<Record<string, () => Promise<unknown>>> = {
+export const progressGameLoaders: Readonly<Record<string, GameLoader>> = {
   emerald: () => import('./games/emerald').then(module => module.rawGame),
   ruby: () => import('./games/ruby').then(module => module.rawGame),
   red: () => import('./games/red').then(module => module.rawGame),
@@ -35,8 +39,8 @@ export const progressGameLoaders: Readonly<Record<string, () => Promise<unknown>
   sword: () => import('./games/sword').then(module => module.rawGame),
   shield: () => import('./games/shield').then(module => module.rawGame),
   'legends-arceus': () => import('./games/legends-arceus').then(module => module.rawGame),
-};
+} satisfies Record<SupportedGameId, GameLoader>;
 
 export const gameLoaders = progressGameLoaders;
 
-export const defaultGameId = 'emerald';
+export { defaultGameId } from './game-ids';

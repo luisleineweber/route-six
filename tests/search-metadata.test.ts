@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { build, createServer } from 'vite';
 import { crawlFiles, missingReleaseUrls, publicSiteUrl, searchVerification } from '../scripts/search-assets';
 import { searchPlugin } from '../scripts/search-plugin';
 import { siteDescription, siteTitle } from '../src/content/site-copy';
 import { gameCatalogue } from '../src/data/game-catalogue';
-import { progressGameLoaders } from '../src/data/game-registry';
+import { defaultGameId, progressGameLoaders } from '../src/data/game-registry';
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -22,6 +23,26 @@ async function pageHtml(url: string, path = '/', verification = '') {
 }
 
 describe('search page output', () => {
+  it('serves the generated agent summary from the development base path', async () => {
+    vi.stubEnv('SITE_URL', 'https://example.com/route-six/');
+    const server = await createServer({ configFile: false, plugins: [searchPlugin()],
+      optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } });
+    try {
+      expect(server.config.base).toBe('/route-six/');
+      const request = { url: '/route-six/llms.txt?probe=1', headers: {}, method: 'GET' } as IncomingMessage;
+      const setHeader = vi.fn();
+      const summary = await new Promise<string>((resolve, reject) => {
+        const response = { getHeader: vi.fn(), setHeader, end: resolve };
+        server.middlewares.handle(request, response as unknown as ServerResponse,
+          (error: unknown) => reject(error ?? new Error('Agent summary middleware did not respond')));
+      });
+      expect(setHeader).toHaveBeenCalledWith('Content-Type', 'text/plain; charset=utf-8');
+      expect(summary).toContain('# Route Six');
+    } finally {
+      await server.close();
+    }
+  });
+
   it('leaves other HTML reports outside the home page search setup', async () => {
     const html = await pageHtml('', '/report.html');
     expect(html).toContain('<div id="root"></div>');
@@ -59,20 +80,14 @@ describe('search page output', () => {
     const graph = JSON.parse(json!)['@graph'];
     expect(graph).toEqual(expect.arrayContaining([
       expect.objectContaining({ '@type': 'WebSite', name: 'Route Six', url: origin }),
-      expect.objectContaining({ '@type': 'WebApplication', url: origin, isAccessibleForFree: true }),
+      expect.objectContaining({ '@type': 'WebApplication', url: origin, isAccessibleForFree: true,
+        featureList: expect.arrayContaining([
+          `Encounter locations and evolution requirements in ${Object.keys(progressGameLoaders).length} supported games`,
+        ]) }),
     ]));
     expect(crawlFiles(origin).robots).toContain(`Sitemap: ${origin}sitemap.xml`);
     expect(crawlFiles(origin).sitemap).toContain(`<loc>${origin}</loc>`);
     expect(crawlFiles(origin).sitemap?.match(/<loc>/g)).toHaveLength(1);
-  });
-
-  it('keeps the separate agent summary in line with the registered planners', () => {
-    const summary = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
-    const names = gameCatalogue.filter(game => Object.hasOwn(progressGameLoaders, game.id))
-      .map(game => game.name.replace('Pokémon ', ''));
-    expect(summary.split(/\r?\n/)).toContain(`- Both planners: ${names.join(', ')}`);
-    expect(summary).toContain('The browser keeps the plan between visits.');
-    expect(summary).toContain('unofficial fan project');
   });
 
   it('emits the configured public URLs in a production build without writing files', async () => {
@@ -99,6 +114,14 @@ describe('search page output', () => {
     expect(html).not.toContain('planner-guide');
     expect(source('robots.txt')).toContain('Sitemap: https://example.com/sitemap.xml');
     expect(source('sitemap.xml')).toContain('<loc>https://example.com/</loc>');
+    const summary = source('llms.txt');
+    const names = gameCatalogue.filter(game => Object.hasOwn(progressGameLoaders, game.id))
+      .map(game => game.name.replace('Pokémon ', ''));
+    expect(summary.split('\n')).toContain(`- Both planners: ${names.join(', ')}`);
+    expect(summary).toContain(`Both planners support ${names.length} games`);
+    expect(summary).toContain(`${gameCatalogue.find(game => game.id === defaultGameId)?.name.replace('Pokémon ', '')} is the default game.`);
+    expect(summary).toContain('The browser keeps the plan between visits.');
+    expect(summary).toContain('unofficial fan project');
   }, 20_000);
 
   it('does not invent a domain when the release URL is unset', () => {

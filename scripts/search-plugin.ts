@@ -1,5 +1,5 @@
 import { loadEnv, type Plugin } from 'vite';
-import { crawlFiles, missingReleaseUrls, publicSiteUrl, searchTags, searchVerification } from './search-assets.ts';
+import { agentSummary, crawlFiles, missingReleaseUrls, publicSiteUrl, searchTags, searchVerification } from './search-assets.ts';
 
 export function searchPlugin(): Plugin {
   let siteUrl: string | null = null;
@@ -26,6 +26,13 @@ export function searchPlugin(): Plugin {
     buildStart() {
       if (clientBuild) for (const warning of missingUrls) this.warn(warning);
     },
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        if (request.url?.split('?')[0] !== `${server.config.base}llms.txt`) return next();
+        response.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        response.end(agentSummary());
+      });
+    },
     transformIndexHtml(html, context) {
       if (context.path !== '/' && context.path !== '/index.html') return html;
       return { html, tags: searchTags(siteUrl, verification) };
@@ -33,6 +40,7 @@ export function searchPlugin(): Plugin {
     generateBundle() {
       if (!clientBuild) return;
       const files = crawlFiles(siteUrl);
+      this.emitFile({ type: 'asset', fileName: 'llms.txt', source: agentSummary() });
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: files.robots });
       if (files.sitemap) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: files.sitemap });
     },
