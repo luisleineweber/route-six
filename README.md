@@ -68,7 +68,7 @@ Found a wrong location or a missing requirement? [Open an issue](https://github.
 Include the game, your selected progress point and the Pokémon involved.
 Screenshots help too.
 
-For setup, tests and data changes, read the [development guide](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, test and build commands.
 
 ## Credits and licence
 
