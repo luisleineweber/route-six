@@ -1,115 +1,75 @@
-.acquisition-dialog { width: min(42rem, calc(100% - 1rem)); max-width: calc(100% - 1rem); max-height: min(90dvh, 56rem); padding: 0; border: 0; border-radius: 1.25rem; overflow: hidden; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px var(--dialog-shadow), var(--shadow-ring); }
+/* Both dialogs share one surface. */
+:is(.acquisition-dialog, .swap-dialog) { max-width: none; padding: 0; border: 0; border-radius: var(--radius-overlay); overflow: hidden; background: var(--surface); color: var(--ink); box-shadow: var(--elevation-3); }
+:is(.acquisition-dialog, .swap-dialog)::backdrop { background: var(--backdrop); }
+.acquisition-dialog { width: min(42rem, calc(100% - 2 * var(--space-8))); max-height: min(90dvh, 56rem); }
 .acquisition-dialog[open] { display: flex; flex-direction: column; }
-.acquisition-dialog::backdrop { background: var(--backdrop); }
-.dialog-head { display: flex; flex-shrink: 0; align-items: center; gap: 1.25rem; padding: 1.5rem; background: var(--tile); background-image: linear-gradient(135deg, var(--well-a), var(--well-b)); }
+.dialog-head { display: flex; flex-shrink: 0; align-items: center; gap: var(--space-16); padding: var(--space-16) var(--space-24); background: linear-gradient(135deg, var(--well-a), var(--well-b)); }
 .dialog-head .pokemon-sprite { flex-shrink: 0; }
-.dialog-head > .icon-button { align-self: flex-start; background: var(--glass-strong); color: var(--ink); box-shadow: var(--shadow-ring); }
+.dialog-head > .icon-button { align-self: flex-start; margin-inline-end: calc(-1 * var(--space-8)); background: var(--glass); }
 .dialog-head > .icon-button:hover:not(:disabled) { background: var(--surface); }
-.dialog-title .dex-number { color: var(--ink); opacity: var(--secondary-text-opacity); }
-.dialog-title { display: grid; flex: 1; gap: 0.375rem; justify-items: start; min-width: 0; }
-.dialog-title h2 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.02em; }
-.dialog-title .dex-number { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.25rem; }
-.dialog-title .type-badge { padding: 0.375rem 0.625rem; border-radius: 999px; background: var(--glass-strong); }
-.dialog-title .type-list { justify-content: flex-start; margin-top: 0.25rem; }
+.dialog-title { display: grid; flex: 1; gap: var(--space-4); justify-items: start; min-width: 0; }
+.dialog-title h2 { font: var(--type-heading); }
+.dialog-title h2:focus-visible { outline: none; }
+.dialog-title .dex-number { display: flex; flex-wrap: wrap; gap: 0 var(--space-16); color: var(--ink); opacity: var(--secondary-text-opacity); }
+.dialog-title .type-list { margin-block-start: var(--space-4); }
+.dialog-title .type-badge { padding: var(--space-4) var(--space-8) var(--space-4) var(--space-4); border-radius: var(--radius-full); background: var(--glass); }
 
-.dialog-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem 1.5rem 1.25rem; scroll-padding-block-end: 1.25rem; scrollbar-width: thin; scrollbar-color: var(--control-line) transparent; scrollbar-gutter: stable; }
-.dialog-content::-webkit-scrollbar { width: 0.5rem; }
-.dialog-content::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-.dialog-content::-webkit-scrollbar-track { background: transparent; margin-block: 0.75rem; }
-.dialog-content::-webkit-scrollbar-thumb { background: var(--control-line); border: 2px solid var(--surface); border-radius: 999px; }
-.dialog-content::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-@supports selector(::-webkit-scrollbar) {
-  .dialog-content { scrollbar-width: auto; scrollbar-color: auto; }
-}
-.dialog-content > * + * { margin-top: 1.75rem; }
-.dialog-content > h3 + * { margin-top: 0.75rem; }
-.form-selector { display: grid; gap: 0.375rem; font-weight: 600; }
-.form-selector select { width: 100%; }
-.dialog-content > .section-heading { margin-bottom: 0; }
-/* A heading row with a control is 2.5rem tall; a smaller top gap keeps the visible rhythm. */
-.dialog-content > * + .section-heading { margin-top: 1.25rem; }
-.dialog-content > .path-details + .progress-details { margin-top: 1rem; }
-.dialog-content > .progress-details + * { margin-top: 0.25rem; }
-/* Sources uses the same quiet row style as the availability row above it. */
-.dialog-content > .data-references > summary { display: flex; min-height: 2.75rem; padding-inline: 1rem; color: var(--muted); font-weight: 400; }
-.dialog-content > .data-references > summary > .chevron { margin-inline-start: auto; }
-/* Headings with a control are 2.5rem tall, so less margin gives the same visible gap as h3 + content. */
-.dialog-content > .section-heading + * { margin-top: 0.25rem; }
-.dialog-content > .path-details + .path-details { margin-top: 0.5rem; }
-.detail-blockers { padding: 1rem 1.25rem; border-radius: var(--radius-control); background: var(--warning-bg); color: var(--warning-ink); }
-.detail-blockers h3 { font-size: 0.9375rem; }
-.detail-blockers ul { margin-top: 0.5rem; color: var(--ink); font-size: 0.875rem; }
-.detail-blockers li + li, .path-body li + li, .data-references li + li { margin-top: 0.375rem; }
-/* A plain line with a marker, so it does not read as another collapsed path. */
-.first-access { display: flex; align-items: center; gap: 0.625rem; padding: 0; }
-.first-access > svg { flex-shrink: 0; color: var(--muted); }
-.first-access p { margin: 0; font-size: 0.9375rem; }
-/* The first access line opens the acquisition section; its paths follow closely. */
-.dialog-content > .first-access + * { margin-top: 0.75rem; }
-.pokemon-weaknesses .type-counts { margin-top: 0.75rem; }
+/* Sections are 24 pixels apart. A heading and its content are 8 pixels apart. */
+.dialog-content { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-8); min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-24); scrollbar-width: thin; scrollbar-color: var(--control-line) transparent; scrollbar-gutter: stable; }
+.dialog-content > section:not(.first-access) { display: grid; gap: var(--space-8); margin-block-end: var(--space-16); }
+.dialog-content > .form-selector { display: grid; gap: var(--space-4); margin-block-end: var(--space-16); }
+.first-access { display: flex; align-items: start; gap: var(--space-8); }
+.first-access > svg { margin-block-start: var(--space-4); color: var(--muted); }
+.detail-blockers { padding: var(--space-12) var(--space-16); border-radius: var(--radius-control); background: var(--warning-bg); }
+.detail-blockers h4 { color: var(--warning-ink); }
+.detail-blockers ul { color: var(--ink); }
+:is(.detail-blockers, .progress-details, .path-body, .data-references) li + li { margin-block-start: var(--space-4); }
 
-.path-details { border-radius: var(--radius-control); background: var(--tile); }
-.path-details > summary { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0.5rem 1rem; border-radius: var(--radius-control); font-weight: 600; list-style: none; cursor: pointer; }
-.path-details > summary::-webkit-details-marker { display: none; }
+/* Ways to get the Pokémon: filled rows. Secondary facts below them: plain rows on the same edges. */
+:is(.path-details, .path-option, .progress-details, .data-references) > summary { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-8) var(--space-16); border-radius: var(--radius-card); }
+:is(.path-details, .path-option, .progress-details, .data-references) > summary > .chevron { margin-inline-start: auto; }
+.path-details { border-radius: var(--radius-card); background: var(--tile); }
+.path-details > summary { min-height: var(--control-xl); font: var(--type-body-strong); }
 .path-details > summary:hover { background: var(--tile-hover); }
 .path-title { flex: 1; min-width: 0; }
-.path-subtitle { display: block; margin-top: 0.125rem; color: var(--muted); font-size: 0.8125rem; font-weight: 400; }
-.path-method { display: flex; align-items: center; gap: 0.375rem; }
-.method-icon { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; }
+.path-subtitle { display: block; color: var(--muted); font: var(--type-caption); }
+.path-method { display: flex; align-items: center; gap: var(--space-4); }
+.method-icon { flex-shrink: 0; width: 1.5rem; height: 1.5rem; }
 .method-icon[src$=".png"] { image-rendering: pixelated; }
-.path-meta { color: var(--muted); font-size: 0.8125rem; font-weight: 400; font-variant-numeric: tabular-nums; }
-.path-body { padding: 1rem; font-size: 0.875rem; overflow-wrap: anywhere; }
-.source-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.875rem 1.25rem; }
-.source-facts dt { color: var(--muted); font-size: 0.8125rem; }
-.source-facts dd { font-weight: 600; }
-.source-facts + p { margin-top: 1rem; }
-.path-requirements { margin-top: 1rem; }
-.path-requirements h4 { margin-top: 0; }
-.path-options { display: grid; gap: 0.5rem; padding: 0.5rem 0.75rem 0.75rem; }
-.path-option { background: var(--surface); border-radius: var(--radius-control); }
-.path-option > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 3rem; padding: 0.75rem 1rem; border-radius: var(--radius-control); cursor: pointer; list-style: none; font-weight: 600; }
-.path-option > summary::-webkit-details-marker { display: none; }
+.path-meta { color: var(--muted); font: var(--type-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.path-body { display: grid; gap: var(--space-8); padding: var(--space-8) var(--space-16) var(--space-16); overflow-wrap: anywhere; }
+.path-body h4 { margin-block-start: var(--space-8); }
+.path-body li > :is(span, p) { display: block; color: var(--muted); font: var(--type-caption); }
+.source-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12) var(--space-16); }
+.source-facts dt { color: var(--muted); font: var(--type-caption); }
+.source-facts dd { font: var(--type-body-strong); }
+.path-options { display: grid; gap: var(--space-8); padding: 0 var(--space-8) var(--space-8); }
+.path-option { border-radius: var(--radius-control); background: var(--surface); }
+.path-option > summary { min-height: var(--control-lg); padding: var(--space-8); border-radius: var(--radius-control); font: var(--type-body-strong); }
 .path-option > summary:hover { background: var(--bg); }
-.progress-details { color: var(--muted); font-size: 0.8125rem; }
-.progress-details > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; min-height: 2.75rem; padding-inline: 1rem; border-radius: var(--radius-control); cursor: pointer; list-style: none; user-select: none; }
-.progress-details > summary:hover { background: var(--tile); }
-.progress-details > summary::-webkit-details-marker { display: none; }
-.progress-details .status-label { color: var(--muted); }
-/* Label left, status and chevron right, like the path rows above. */
-.progress-details > summary .status-label { margin-inline-start: auto; }
-.progress-details > div, .progress-details > p { margin-top: 0.75rem; }
-.progress-details ul { margin-top: 0.5rem; }
-.path-body p + p { margin-top: 0.625rem; }
-.path-body h4 { margin-block: 1rem 0.375rem; }
-.path-body li > span { display: block; margin-top: 0.125rem; color: var(--muted); }
-.path-body li > p { margin-top: 0.25rem; color: var(--muted); }
+.path-option > .path-body { padding-inline: var(--space-8); }
 
-.data-references { font-size: 0.8125rem; }
-.dialog-footer { position: relative; display: flex; flex-wrap: wrap; flex-shrink: 0; align-items: center; justify-content: flex-end; gap: 0.5rem 1rem; padding: 1.25rem 1.5rem; background: var(--surface); box-shadow: var(--shadow-footer); }
-.dialog-footer-note { color: var(--muted); font-size: 0.875rem; }
+.progress-details, .data-references { color: var(--muted); font: var(--type-caption); }
+:is(.progress-details, .data-references) > summary { min-height: var(--control); padding-block: 0; }
+:is(.progress-details, .data-references) > summary:hover { background: var(--tile); }
+.progress-details > summary > .status-label { margin-inline-start: auto; }
+.progress-details > summary > .status-label + .chevron { margin-inline-start: 0; }
+:is(.progress-details, .data-references) > :not(summary) { margin: var(--space-8) var(--space-16) 0; }
+.data-references > ul { padding-inline-start: var(--space-16); }
+
+.dialog-footer { position: relative; flex-shrink: 0; display: flex; justify-content: flex-end; padding: var(--space-16) var(--space-24); background: var(--surface); box-shadow: var(--elevation-edge-up); }
+/* Weakness multipliers reuse the defense chart marks, so 4× stands out the same way. */
+.type-count { padding-inline: var(--space-4); border-radius: var(--radius-mark); background: var(--defense-weak); color: var(--defense-weak-ink); font: var(--type-caption-strong); font-variant-numeric: tabular-nums; }
+.type-count-double { background: var(--defense-double); color: var(--defense-double-ink); }
 
 @media (max-height: 32rem) {
   .acquisition-dialog[open] { display: block; overflow-y: auto; overscroll-behavior: contain; }
   .acquisition-dialog .dialog-content { overflow: visible; scrollbar-gutter: auto; }
 }
-
-@media (max-width: 30rem) {
-  .dialog-head { position: relative; display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0.75rem; padding: 1rem; }
-  .dialog-head > .icon-button { position: absolute; inset-block-start: 0.5rem; inset-inline-end: 0.5rem; }
+@media (max-width: 40rem) {
+  .dialog-head, .dialog-content, .dialog-footer { padding: var(--space-16); }
+  .dialog-head { gap: var(--space-12); }
   .dialog-head .pokemon-sprite { width: 5rem; height: 5rem; }
-  .dialog-title h2 { font-size: 1.375rem; padding-inline-end: 1.5rem; }
-  .dialog-content { padding-inline: 1rem; }
-  .dialog-footer { padding-inline: 1rem; }
-  .dialog-footer .primary-button { flex: 1; }
-  .dialog-footer { flex-wrap: wrap; padding-block: 1rem; }
-  .path-details > summary { flex-wrap: wrap; }
-  .path-meta { white-space: nowrap; }
-  .dialog-title .dex-number { display: grid; }
-  .dialog-title .dex-number span { white-space: nowrap; }
+  .dialog-footer > .primary-button { flex: 1; min-width: 0; white-space: normal; }
 }
-@media (max-width: 24rem) {
-  .source-facts { grid-template-columns: 1fr; }
-}
-/* Weakness multipliers reuse the defense chart marks, so 4× stands out the same way. */
-.pokemon-weaknesses .type-count { padding: 0.0625rem 0.375rem; border-radius: 0.3125rem; background: var(--defense-weak); color: var(--defense-weak-ink); font-weight: 700; }
-.pokemon-weaknesses .type-count-double { background: var(--defense-double); color: var(--defense-double-ink); }
+@media (max-width: 22.5rem) { .source-facts { grid-template-columns: 1fr; } }

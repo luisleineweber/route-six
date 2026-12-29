@@ -43,7 +43,7 @@ describe('prerendered start page', () => {
     expect(body).toContain('aria-label="Planner pages"');
     expect(body).toContain('title="Your six Pokémon and their types"');
     expect(body).toContain('title="Where and when to find your team"');
-    expect(body).toContain('<h1>Team Planner</h1>');
+    expect(body).toContain('<h1 class="sr-only">Team Planner</h1><div class="page-heading"><p class="team-title"><span>New team</span></p></div>');
     // Both layouts of the empty team are in the markup; CSS selects one, so hydration does not shift the page.
     expect(body.match(/class="team-slot empty /g)).toHaveLength(6);
     expect(body.match(/class="strip-slot empty"/g)).toHaveLength(6);

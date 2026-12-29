@@ -26,13 +26,13 @@ export function TeamTimeline({ snapshot, team, onDetails }: {
   const game = useGameData();
   const timeline = useMemo(() => snapshot && buildTeamTimeline(game, snapshot, team), [game, snapshot, team]);
   if (!team.some(id => id !== null)) return null;
-  return <details className="team-timeline">
+  return <details className="panel team-timeline">
     <summary>
       <h2>Team timeline</h2>
-      {timeline && <span className="timeline-summary">{summaryText(timeline)}</span>}
-      <ChevronDown className="chevron" size={20} aria-hidden="true" />
+      {timeline && <span className="panel-summary">{summaryText(timeline)}</span>}
+      <ChevronDown className="chevron" size={16} aria-hidden="true" />
     </summary>
-    {!timeline ? <LoadingNote title="Building the team timeline…" /> : <>
+    <div className="panel-body">{!timeline ? <LoadingNote title="Building the team timeline…" /> : <>
       <ol className={`timeline-steps ${timeline.steps.length > maxRowSteps ? 'timeline-long' : 'timeline-row'}`}>
         {timeline.steps.map(step => <Step key={step.id} step={step} members={timeline.members} onDetails={onDetails} />)}
       </ol>
@@ -42,24 +42,23 @@ export function TeamTimeline({ snapshot, team, onDetails }: {
           <button type="button" className="timeline-member" aria-haspopup="dialog" onClick={() => onDetails(memberId)}>
             <Sprite id={memberId} />
             <span className="timeline-copy"><strong>{pokemonIdentity(memberId).name}</strong>
-              <span className="timeline-flag timeline-blocked"><CircleMinus size={14} aria-hidden="true" />{reason}</span></span>
+              <span className="timeline-flag timeline-blocked"><CircleMinus size={16} aria-hidden="true" />{reason}</span></span>
           </button>
         </li>)}</ul>
       </div>}
-      <p className="timeline-note">Each member appears at its earliest proven point.{timeline.steps.some(step => step.events.some(event => event.kind === 'joins' && event.optional)) && ' A detour is a stop that the main route does not require.'}</p>
-    </>}
+      <p className="panel-note">Each member appears at its earliest proven point.{timeline.steps.some(step => step.events.some(event => event.kind === 'joins' && event.optional)) && ' A detour is a stop that the main route does not require.'}</p>
+    </>}</div>
   </details>;
 }
 
 function Step({ step, members, onDetails }: { step: TimelineStep; members: number; onDetails: (id: string) => void }) {
-  return <li className={`timeline-step${step.events.length ? '' : ' timeline-quiet'}${step.selected ? ' timeline-selected' : ''}`} aria-current={step.selected ? 'step' : undefined}>
-    <span className="timeline-node" aria-hidden="true">{step.typeId ? <TypeIcon type={step.typeId} size={28} /> : <Route size={16} />}</span>
+  return <li className={`timeline-step${step.selected ? ' timeline-selected' : ''}`} aria-current={step.selected ? 'step' : undefined}>
+    <span className="timeline-node" aria-hidden="true">{step.typeId ? <TypeIcon type={step.typeId} size={24} /> : <Route size={16} />}</span>
     <div className="timeline-head">
       <h3 title={step.label}>{step.title}</h3>
       {step.selected && <span className="timeline-here">Your point</span>}
       <span className="timeline-size">
-        <span className="timeline-pips" aria-hidden="true">{Array.from({ length: members }, (_, index) => <span key={index} className={index < step.teamSize ? 'filled' : undefined} />)}</span>
-        <span aria-hidden="true">{step.teamSize}/{members}</span>
+        <span aria-hidden="true">{step.teamSize} / {members}</span>
         <span className="sr-only">Team size: {step.teamSize} of {members}</span>
       </span>
     </div>
@@ -75,8 +74,8 @@ function Member({ event, onDetails }: { event: TimelineEvent; onDetails: (id: st
     <span className="timeline-copy">
       <strong>{pokemonIdentity(event.shownId).name}</strong>
       <span>{event.fromId ? [`From ${pokemonIdentity(event.fromId).name}`, event.requirement?.replace('Lv. ', 'Lv.\u00a0')].filter(Boolean).join(' · ') : event.milestone.name}</span>
-      {event.late && <span className="timeline-flag timeline-late"><Clock3 size={14} aria-hidden="true" />Joins late</span>}
-      {event.kind === 'joins' && event.optional && <span className="timeline-flag"><Signpost size={14} aria-hidden="true" />Detour</span>}
+      {event.late && <span className="timeline-flag timeline-late"><Clock3 size={16} aria-hidden="true" />Joins late</span>}
+      {event.kind === 'joins' && event.optional && <span className="timeline-flag"><Signpost size={16} aria-hidden="true" />Detour</span>}
     </span>
   </button>;
 }

@@ -1,0 +1,9 @@
+/* A closed panel is one row: name, summary, chevron. Type analysis and Team timeline share it. */
+.panel { min-width: 0; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--elevation-1); }
+.panel > summary { display: flex; align-items: center; gap: var(--space-4) var(--space-16); min-height: var(--control-lg); padding: var(--space-8) var(--space-16); border-radius: var(--radius-card); }
+.panel > summary:hover { background: var(--tile); }
+.panel > summary > h2 { font: var(--type-body-strong); white-space: nowrap; }
+.panel > summary > .chevron { margin-inline-start: auto; }
+.panel-summary { display: flex; align-items: center; gap: var(--space-4) var(--space-16); min-width: 0; color: var(--muted); font: var(--type-caption); font-variant-numeric: tabular-nums; }
+.panel-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); padding: var(--space-8) var(--space-16) var(--space-16); }
+.panel-note { color: var(--muted); font: var(--type-caption); }

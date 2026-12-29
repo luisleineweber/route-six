@@ -25,7 +25,7 @@ export function TeamSlots({ team, issues, snapshot, progressPage, activeSlot, on
     return <article key={index} className={`team-slot ${id ? 'filled' : 'empty'} ${activeSlot === index ? 'active-slot' : ''}${issue ? ` issue-${issue}` : ''}`} aria-label={`Team slot ${index + 1}${name ? ': ' + name : ': empty'}${issue ? `, ${slotIssueNames[issue]}` : ''}`}>
       <span className="slot-number" aria-hidden="true">{index + 1}</span>
       {id ? <>
-        <button className="icon-button remove-button" aria-label={`Remove ${name} from slot ${index + 1}`} onClick={() => {
+        <button className="icon-button card-action remove-button" aria-label={`Remove ${name} from slot ${index + 1}`} onClick={() => {
           removedSlot.current = index;
           onRemove(index);
         }}><X size={16} aria-hidden="true" /></button>
@@ -33,12 +33,12 @@ export function TeamSlots({ team, issues, snapshot, progressPage, activeSlot, on
         <h3><button className="card-link" aria-label={`View ${name} details`} onClick={() => onDetails(id)}>{name}</button></h3>
         <PokemonTypes id={id} compact />
         {progressPage && <div className="slot-status">
-          {issue === 'conflict' && <span className="status-label status-conflict"><TriangleAlert size={15} aria-hidden="true" />{slotIssueNames.conflict}</span>}
+          {issue === 'conflict' && <span className="status-label status-conflict"><TriangleAlert size={16} aria-hidden="true" />{slotIssueNames.conflict}</span>}
           {/* "Available now" beside a conflict reads as a contradiction, so the conflict replaces it. */}
           {!snapshot ? <span className="status-label status-pending"><SkeletonLine /><span className="sr-only">Checking access…</span></span>
             : !(issue === 'conflict' && snapshot.entries[id].status === 'available') && <StatusLabel status={snapshot.entries[id].status} />}
         </div>}
-      </> : <button ref={element => { emptyControls.current[index] = element; }} className="empty-slot-button" onClick={() => onChoose(index)}><span className="empty-plus"><Plus size={22} aria-hidden="true" /></span>Add Pokémon<span className="sr-only"> to slot {index + 1}</span></button>}
+      </> : <button ref={element => { emptyControls.current[index] = element; }} className="empty-slot-button" onClick={() => onChoose(index)}><span className="empty-plus"><Plus size={20} aria-hidden="true" /></span>Add Pokémon<span className="sr-only"> to slot {index + 1}</span></button>}
     </article>;
   })}</div>;
 }

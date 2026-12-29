@@ -11,13 +11,11 @@ export function AppFooter() {
     <div className="footer-inner">
       <div className="footer-top">
         <p className="footer-brand"><RouteSixMark />Route Six</p>
-        <p className="footer-session">This browser keeps your plan. Copy a link to open it elsewhere.</p>
-        <div className="footer-links">
-          <a className="footer-github" href={repositoryUrl} target="_blank" rel="noopener noreferrer"><GithubMark /><span className="footer-github-label">View on GitHub</span>{newTab}</a>
-          <a className="footer-link" href="#main">Back to planner<ArrowUp size={16} aria-hidden="true" /></a>
-        </div>
+        <a className="text-button" href="#main">Back to planner<ArrowUp size={16} aria-hidden="true" /></a>
+        <a className="secondary-button" href={repositoryUrl} target="_blank" rel="noopener noreferrer"><GithubMark />GitHub{newTab}</a>
       </div>
       <div className="footer-meta">
+        <p>This browser keeps your plan. Copy a link to open it elsewhere.</p>
         <p className="footer-credits">
           Sprites from <a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener noreferrer">PokeAPI{newTab}</a>
           {' · '}Type icons by <a href="https://github.com/partywhale/pokemon-type-icons" target="_blank" rel="noopener noreferrer">partywhale{newTab}</a>

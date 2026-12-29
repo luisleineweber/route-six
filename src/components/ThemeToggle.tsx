@@ -10,7 +10,7 @@ export function ThemeToggle() {
   const [theme, toggle] = useTheme();
   return <button type="button" className="theme-toggle" aria-label="Dark theme"
     aria-pressed={theme === 'dark'} title={theme === 'dark' ? 'Use light theme' : 'Use dark theme'} onClick={toggle}>
-    <Moon className="theme-toggle-moon" size={22} aria-hidden="true" />
-    <Sun className="theme-toggle-sun" size={22} aria-hidden="true" />
+    <Moon className="theme-toggle-moon" size={20} aria-hidden="true" />
+    <Sun className="theme-toggle-sun" size={20} aria-hidden="true" />
   </button>;
 }

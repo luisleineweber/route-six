@@ -15,25 +15,26 @@ export function TypeAnalysis({ team }: { team: (string | null)[] }) {
   const covered = new Set(analysis.coveredTypes);
   const risks = game.typeChart.typeIds.filter(type => analysis.weaknesses[type] >= 2
     && analysis.weaknesses[type] > analysis.resistances[type] + analysis.immunities[type]);
-  return <details className="analysis">
+  return <details className="panel">
     <summary>
       <h2>Type analysis</h2>
-      <span className="analysis-glance">
+      <span className="panel-summary">
         {risks.length > 0 && <span className="glance-risks" title={`Shared weaknesses: ${risks.map(typeName).join(', ')}`}>
           <span className="glance-label">Shared weaknesses</span>
           <span className="sr-only">: {risks.map(typeName).join(', ')}. </span>
-          {risks.map(type => <TypeIcon key={type} type={type} size={22} />)}
+          {risks.map(type => <TypeIcon key={type} type={type} size={20} />)}
         </span>}
-        <span className="glance-coverage"><span className="glance-label">Coverage </span>{covered.size} / {analysis.totalTypes}</span>
+        <span><span className="glance-label">Coverage </span>{covered.size} / {analysis.totalTypes}</span>
       </span>
-      <ChevronDown size={20} aria-hidden="true" />
+      <ChevronDown className="chevron" size={16} aria-hidden="true" />
     </summary>
+    <div className="panel-body">
     <div className="defense-chart">
       <h3>Team defense</h3>
       <ul className="defense-grid" aria-label="Defense against each attack type">{game.typeChart.typeIds.map(type => {
         const summary = `${typeName(type)}: ${analysis.weaknesses[type]} weak, ${analysis.resistances[type]} resist, ${analysis.immunities[type]} immune`;
         return <li key={type} className={`defense-type${risks.includes(type) ? ' defense-risk' : ''}`}>
-          <TypeIcon type={type} size={28} />
+          <TypeIcon type={type} size={24} />
           <span className="sr-only">{summary}.</span>
           <span className="sr-only">{team.map((id, index) => id ? `Slot ${index + 1}, ${pokemonIdentity(id).name}: ${damageMultiplier(game, type, id)} times damage. ` : `Slot ${index + 1}: empty. `).join('')}</span>
           <span className="defense-marks" aria-hidden="true" title={summary}>{Array.from({length:6}, (_, index) => {
@@ -50,14 +51,15 @@ export function TypeAnalysis({ team }: { team: (string | null)[] }) {
         <li><span className="defense-mark defense-resist">½</span>Resists</li>
         <li><span className="defense-mark defense-immune">0</span>Immune</li>
         <li><span className="defense-mark defense-neutral" />Neutral</li>
-        <li className="defense-hint">Slots 1–6, left to right</li>
+        <li>Slots 1–6, left to right</li>
       </ul>
     </div>
-    <div className="attack-chart"><h3>Attack coverage <span className="count">{covered.size} / {analysis.totalTypes}</span></h3>
+    <div className="attack-chart"><h3>Attack coverage</h3>
       <ul className="coverage-strip">{game.typeChart.typeIds.map(type => <li key={type} className={covered.has(type) ? 'covered' : 'uncovered'} title={`${typeName(type)}: ${covered.has(type) ? 'covered' : 'not covered'}`}>
-        <TypeIcon type={type} size={28} /><span className="sr-only">{typeName(type)}: {covered.has(type) ? 'covered' : 'not covered'}</span></li>)}</ul>
-      {covered.size < analysis.totalTypes && <p className="coverage-gaps" aria-hidden="true">Not covered: {game.typeChart.typeIds.filter(type => !covered.has(type)).map(typeName).join(', ')}</p>}
+        <TypeIcon type={type} size={24} /><span className="sr-only">{typeName(type)}: {covered.has(type) ? 'covered' : 'not covered'}</span></li>)}</ul>
+      {covered.size < analysis.totalTypes && <p className="panel-note" aria-hidden="true">Not covered: {game.typeChart.typeIds.filter(type => !covered.has(type)).map(typeName).join(', ')}</p>}
     </div>
-    <p className="analysis-note">Types only. Abilities, items, and moves are not included.</p>
+    <p className="panel-note">Types only. Abilities, items, and moves are not included.</p>
+    </div>
   </details>;
 }

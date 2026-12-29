@@ -46,7 +46,8 @@ export function PokemonSearch({ snapshot, target, progressPage, team, activeSlot
     const id = matchingCatalogueSelection(ids, access, status);
     return id ? [{ id, profile }] : [];
   }), [matching, access, status]);
-  const showCompactStatus = progressPage && snapshot !== null && status === 'obtainable';
+  // One status chip already names the status of every card. Only a mixed list repeats it on each card.
+  const mixedStatus = progressPage && snapshot !== null && status === 'obtainable';
   const regionalCounts = new Map<string | undefined, number>();
   for (const { profile } of visible) {
     if (profile.regionalDex !== undefined) regionalCounts.set(profile.regionalDexSectionId, (regionalCounts.get(profile.regionalDexSectionId) ?? 0) + 1);
@@ -60,26 +61,18 @@ export function PokemonSearch({ snapshot, target, progressPage, team, activeSlot
     id, name: id === 'obtainable' ? 'Available now or later' : statusNames[id],
     count: counts?.[id] ?? 0, Icon: id === 'obtainable' ? null : statusIcons[id],
   }));
-  const catalogueTitle = progressPage
-    ? target === 'whole-game' ? 'Pokémon you can get in this game' : 'Pokémon available at this point'
-    : 'All Pokémon';
   return <section className={`catalogue ${progressPage ? 'progress-catalogue' : 'team-catalogue'}`} id="pokemon-search" aria-labelledby="catalogue-title">
-    <div className="section-heading"><h2 id="catalogue-title">{catalogueTitle}</h2></div>
-    {!canAdd && <p className="full-team-hint">Your team is full. Use the swap button on a Pokémon to replace a team member.</p>}
+    <h2 id="catalogue-title" className="sr-only">Pokémon catalogue</h2>
+    {!canAdd && <p className="sr-only">Your team is full. Use the swap button on a Pokémon to replace a team member.</p>}
     {activeSlot !== null && <div className="slot-prompt" role="status"><span>Choose a Pokémon for slot {activeSlot+1}.</span><button className="text-button" onClick={onCancel}><X size={16} aria-hidden="true" /> Cancel</button></div>}
     <CatalogueFilters resetKey={JSON.stringify([query, selectedTypes, status, filters])} statusFilters={progressPage && <div className="chip-row" role="group" aria-label="Filter by status">{statusChips.map(({id,name,count,Icon}) => <button key={id} className={`chip status-${id}`} aria-pressed={status===id} onClick={() => setStatusChoice(id)}>
-        {Icon && <Icon size={15} aria-hidden="true" />}{name}{counts && <span className="chip-count">{count}</span>}</button>)}</div>}>
-      <div className="filter-row catalogue-search">
-        <div className="field"><label className="search-label" htmlFor="pokemon-query">Search Pokémon</label><div className="input-icon"><Search size={18} aria-hidden="true" /><input id="pokemon-query" type="search" value={query} placeholder="Name, type, or Dex number" onChange={e => setQuery(e.target.value)} /></div></div>
+        {Icon && <Icon size={16} aria-hidden="true" />}{name}{counts && <span className="chip-count">{count}</span>}</button>)}</div>}>
+      <div className="filter-row">
+        <div><label className="sr-only" htmlFor="pokemon-query">Search Pokémon</label><div className="input-icon"><Search size={16} aria-hidden="true" /><input id="pokemon-query" type="search" value={query} placeholder="Name, type, or Dex number" onChange={e => setQuery(e.target.value)} /></div></div>
         <CatalogueOptionsButton filters={filters} open={optionsOpen} onToggle={() => setOptionsOpen(open => !open)} />
       </div>
-      <div className="type-filter-controls">
-        <div className="type-filter" role="group" aria-label="Filter by type" aria-describedby="type-filter-hint">{game.typeChart.typeIds.map(id => <button type="button" key={id} className={`type-toggle ${selectedTypes.length && !selectedTypes.includes(id) ? 'dimmed' : ''}`} aria-pressed={selectedTypes.includes(id)} aria-label={typeName(id)} title={typeName(id)} onClick={() => setSelectedTypes(current => current.includes(id) ? current.filter(type => type !== id) : [...current, id])}><TypeIcon type={id} size={32} /></button>)}</div>
-        <div className="type-filter-summary">
-          <p id="type-filter-hint" role="status">{selectedTypes.length ? `Types: ${selectedTypes.map(typeName).join(' or ')}.` : 'All types. Select one or more types.'}</p>
-          {selectedTypes.length > 0 && <button type="button" className="text-button" onClick={() => setSelectedTypes([])}><X size={16} aria-hidden="true" />Clear types</button>}
-        </div>
-      </div>
+      <div className="type-filter" role="group" aria-label="Filter by type" aria-describedby="type-filter-hint">{game.typeChart.typeIds.map(id => <button type="button" key={id} className={`type-toggle ${selectedTypes.length && !selectedTypes.includes(id) ? 'dimmed' : ''}`} aria-pressed={selectedTypes.includes(id)} aria-label={typeName(id)} title={typeName(id)} onClick={() => setSelectedTypes(current => current.includes(id) ? current.filter(type => type !== id) : [...current, id])}><TypeIcon type={id} size={32} /></button>)}</div>
+      <p id="type-filter-hint" className="sr-only" role="status">{selectedTypes.length ? `Types: ${selectedTypes.map(typeName).join(' or ')}.` : 'All types. Select one or more types.'}</p>
       <CatalogueOptions filters={filters} change={setFilters} generations={catalogueIndex(game).generations} gym={gym?.name} progress={progressPage} open={optionsOpen} />
     </CatalogueFilters>
 
@@ -87,8 +80,8 @@ export function PokemonSearch({ snapshot, target, progressPage, team, activeSlot
         <LoadingNote title="Checking which Pokémon are available…" detail="Checking each way to catch, evolve, trade, or breed them." />
         <div className="pokemon-grid skeleton-grid" aria-hidden="true">{Array.from({length:18},(_,i) => <div className="pokemon-card skeleton" key={i}><span className="skeleton-sprite" /><SkeletonLine width="70%" /><SkeletonLine width="45%" /></div>)}</div>
       </>
-      : !visible.length ? <div className="empty-results"><Search size={26} aria-hidden="true" /><h3>No Pokémon match these filters.</h3><p>{progressPage ? 'Change your search, type, or status filters.' : 'Change the name or type.'}</p><button className="secondary-button" onClick={clearFilters}>Clear filters</button></div>
-      : <div className={`pokemon-grid${showCompactStatus ? ' mixed-access' : ''}`}>{visible.slice(0, renderedCount).map(({ id, profile }, index) => {
+      : !visible.length ? <div className="empty-results"><Search size={24} aria-hidden="true" /><h3>No Pokémon match these filters.</h3><p>{progressPage ? 'Change your search, type, or status filters.' : 'Change the name or type.'}</p><button className="secondary-button" onClick={clearFilters}>Clear filters</button></div>
+      : <div className="pokemon-grid">{visible.slice(0, renderedCount).map(({ id, profile }, index) => {
         const entry = access?.entries[id];
         const labels = entry && access ? cardLabels(game, access, id) : null;
         const isNational = profile.regionalDex === undefined;
@@ -100,13 +93,13 @@ export function PokemonSearch({ snapshot, target, progressPage, team, activeSlot
         return <Fragment key={profile.pokemonId}>
           {startsRegionalGroup && <div className="dex-grid-heading"><h3>{regionalDexName(game, profile.regionalDexSectionId)} Pokédex</h3><span className="dex-group-count">{regionalCounts.get(profile.regionalDexSectionId)} Pokémon</span></div>}
           {startsNationalGroup && <>
-            <div className="dex-grid-heading national-dex-heading"><h3>National Pokédex</h3><span className="dex-group-count">{nationalVisible.length} Pokémon</span></div>
-            {game.game.id === 'emerald' && <p className="dex-grid-note">The National Pokédex unlocks after the Hall of Fame. Some species are available earlier.</p>}
+            <div className="dex-grid-heading"><h3>National Pokédex</h3><span className="dex-group-count">{nationalVisible.length} Pokémon</span>
+              {game.game.id === 'emerald' && <p className="dex-grid-note">The National Pokédex unlocks after the Hall of Fame. Some species are available earlier.</p>}</div>
           </>}
-          <PokemonCatalogueCard key={id} selectionId={id} regionalDex={profile.regionalDex} regionalDexSectionId={profile.regionalDexSectionId} progressPage={progressPage} activeSlot={activeSlot} canAdd={canAdd} onAdd={onAdd} onSwap={onSwap} onDetails={onDetails}>
+          <PokemonCatalogueCard key={id} selectionId={id} regionalDex={profile.regionalDex} regionalDexSectionId={profile.regionalDexSectionId} activeSlot={activeSlot} canAdd={canAdd} onAdd={onAdd} onSwap={onSwap} onDetails={onDetails}>
           {progressPage && entry && <>
-            <p className={`source-summary access-summary access-full status-label status-${entry.status}`}>{StatusIcon && <StatusIcon size={15} aria-hidden="true" />}<span>{accessLabel}: <SourceParts parts={labels!.parts} /></span></p>
-            {showCompactStatus && <p className={`access-compact status-label status-${entry.status}`} title={`${statusNames[entry.status]}: ${compactLabel}`}>{StatusIcon && <StatusIcon size={12} aria-hidden="true" />}<span>{compactLabel}</span></p>}
+            <p className={`source-summary access-summary access-full status-label status-${entry.status}`}>{mixedStatus && StatusIcon && <StatusIcon size={16} aria-hidden="true" />}<span>{mixedStatus && `${accessLabel}: `}<SourceParts parts={labels!.parts} /></span></p>
+            {mixedStatus && <p className={`access-compact status-label status-${entry.status}`} title={`${statusNames[entry.status]}: ${compactLabel}`}>{StatusIcon && <StatusIcon size={16} aria-hidden="true" />}<span>{compactLabel}</span></p>}
             {entry.status === 'later' && labels?.earliest && <p className="source-summary access-full">Available from {labels.earliest}</p>}
           </>}
           </PokemonCatalogueCard>

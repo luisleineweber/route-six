@@ -7,7 +7,7 @@ const panelId = 'more-catalogue-filters';
 export function CatalogueOptionsButton({ filters, open, onToggle }: { filters: Filters; open: boolean; onToggle: () => void }) {
   const count = Object.values(filters).filter(Boolean).length;
   return <button type="button" className={`secondary-button options-button${count ? ' has-filters' : ''}`} aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
-    <SlidersHorizontal size={18} aria-hidden="true" />Filters{count > 0 && <span className="options-count">{count}<span className="sr-only"> active</span></span>}
+    <SlidersHorizontal size={16} aria-hidden="true" />Filters{count > 0 && <span className="options-count">{count}<span className="sr-only"> active</span></span>}
   </button>;
 }
 

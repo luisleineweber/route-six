@@ -1,203 +1,117 @@
-.catalogue { container: catalogue / inline-size; scroll-margin-top: 1.5rem; }
-.filters { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
-.filter-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
-.options-button { padding-inline: 0.875rem; }
-.options-button[aria-expanded='true'] { background: var(--tile); }
-.options-button.has-filters { color: var(--accent-ink); }
-.options-count { display: grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding-inline: 0.25rem; border-radius: 999px; background: var(--selected-fill); color: var(--on-selected); font-size: 0.8125rem; line-height: 1; font-variant-numeric: tabular-nums; }
-.catalogue-options { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.catalogue { container: catalogue / inline-size; margin-block-start: var(--space-8); scroll-margin-top: var(--space-24); }
+.filters { display: grid; gap: var(--space-8); }
+.filter-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-8); }
+.options-button[aria-expanded='true'] { background: var(--tile-hover); }
+.options-count { display: grid; place-items: center; min-width: 1.25rem; height: 1.25rem; border-radius: var(--radius-full); background: var(--selected-fill); color: var(--on-selected); font: var(--type-caption-strong); font-variant-numeric: tabular-nums; }
+.catalogue-options { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
 .catalogue-options[hidden] { display: none; }
-.generation-filter { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
-.generation-filter > select { width: auto; min-height: 2.5rem; }
-.full-team-hint { margin: -0.5rem 0 1rem; color: var(--muted); font-size: 0.875rem; }
-.slot-prompt { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; padding: 0.25rem 0.5rem 0.25rem 1rem; border-radius: var(--radius-control); background: var(--accent-tint); color: var(--accent-ink); font-weight: 600; }
+.generation-filter { display: flex; align-items: center; gap: var(--space-8); }
+.generation-filter > select { width: auto; height: var(--control-sm); font: var(--type-caption-strong); }
+.slot-prompt { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin-block-end: var(--space-8); padding: var(--space-4) var(--space-8) var(--space-4) var(--space-16); border-radius: var(--radius-card); background: var(--accent-tint); color: var(--accent-ink); font: var(--type-body-strong); }
 
 .team-catalogue { --grid-columns: 9; }
 .progress-catalogue { --grid-columns: 6; }
-.dex-grid-heading { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 0.75rem; margin-top: 0.75rem; }
-.dex-grid-heading.national-dex-heading { margin-top: 1.25rem; }
-.pokemon-grid > .dex-grid-heading:first-child { margin-top: 0; }
-.dex-group-count { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
-.dex-grid-note { grid-column: 1 / -1; margin-top: -0.5rem; color: var(--muted); font-size: 0.875rem; }
-.pokemon-grid { --screen-columns: 2; display: grid; grid-template-columns: repeat(min(var(--grid-columns), var(--screen-columns)), minmax(0, 1fr)); gap: 0.75rem; }
-@container (min-width: 30rem) { .pokemon-grid { --screen-columns: 4; } }
-@container (min-width: 40rem) { .pokemon-grid { --screen-columns: 6; } }
-@container (min-width: 54rem) { .pokemon-grid { --screen-columns: 9; } }
+.pokemon-grid { --screen-columns: 3; display: grid; grid-template-columns: repeat(min(var(--grid-columns), var(--screen-columns)), minmax(0, 1fr)); gap: var(--space-8); }
+/* A column is added only when a name like Combusken still fits beside the type logo. */
+@container catalogue (min-width: 40rem) { .pokemon-grid { --screen-columns: 4; gap: var(--space-12); } }
+@container catalogue (min-width: 48rem) { .pokemon-grid { --screen-columns: 6; } }
+@container catalogue (min-width: 74rem) { .pokemon-grid { --screen-columns: 9; } }
+.dex-grid-heading { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-8); }
+.dex-grid-heading:not(:first-child) { margin-block-start: var(--space-16); }
+.dex-grid-heading h3 { font: var(--type-title); }
+.dex-group-count, .dex-grid-note { color: var(--muted); font: var(--type-caption); font-variant-numeric: tabular-nums; }
+.dex-grid-note { width: 100%; }
 
-.pokemon-card { container: pokemon-card / inline-size; position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; min-width: 0; padding: 2.5rem 0.625rem 1rem; border-radius: var(--radius-tile); background: var(--surface); box-shadow: var(--shadow-ring); text-align: center; transition: box-shadow 150ms ease-out; }
-.pokemon-card:not(.skeleton):hover { box-shadow: var(--shadow-raised); }
-/* Section headings name the Pokédex, so cards show only the number. */
-.dex-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.card-identity { width: 100%; }
-.catalogue-card-identity { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; min-width: 0; }
-.pokemon-card .card-link { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; width: 100%; min-height: 2.75rem; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--ink); font: inherit; }
-.pokemon-card .card-link:hover .card-name { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.2em; }
+/* A card is a sprite, a name with its types, and at most one line of facts. */
+.pokemon-card { container: pokemon-card / inline-size; position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--space-12); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--elevation-1); }
+/* Small cards use the smaller inset. */
+.team-catalogue .pokemon-card { padding: var(--space-8); }
+.team-catalogue .pokemon-card > .dex-number { inset-block-start: var(--space-4); inset-inline-start: var(--space-8); }
+.pokemon-card:not(.skeleton):hover { box-shadow: var(--elevation-2); }
+.dex-number { color: var(--muted); font: var(--type-caption); font-variant-numeric: tabular-nums; }
+.pokemon-card > .dex-number { position: absolute; inset-block-start: var(--space-8); inset-inline-start: var(--space-12); }
+.catalogue-card-identity { position: relative; min-width: 0; margin-block-start: var(--space-16); }
+.pokemon-card .card-link { display: grid; justify-items: center; gap: var(--space-4); width: 100%; }
 /* --sprite-box keeps the card layout; a larger --sprite-size overflows into transparent sprite padding. */
 .pokemon-card .card-sprite { --sprite-box: 6rem; --sprite-size: min(6rem, 100%); inline-size: var(--sprite-size); margin-block: min(0px, (var(--sprite-box) - var(--sprite-size)) / 2); }
 .pokemon-card .pokemon-sprite { inline-size: 100%; }
-.card-name { max-width: 100%; overflow-wrap: anywhere; }
-.card-details-cue { display: none; align-items: center; color: var(--accent-ink); font-size: 0.8125rem; font-weight: 400; }
-.dex-number { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
-.pokemon-card .dex-number { position: absolute; inset-block-start: 0.75rem; inset-inline-start: 0.875rem; max-inline-size: calc(100% - 4rem); text-align: start; line-height: 1.25; }
-/* Card actions share one look: a small circle over the top right corner, as Remove on the team slots. */
-.add-button { position: absolute; inset-block-start: -0.5rem; inset-inline-end: -0.5rem; z-index: 2; width: 2rem; height: 2rem; background: var(--surface); box-shadow: var(--shadow-ring); color: var(--accent-ink); }
-.add-button:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
+/* The types sit on the name's row, so the name ends before them. */
+.card-name { justify-self: stretch; padding-inline-end: calc(24px + var(--space-4)); overflow: hidden; text-overflow: ellipsis; }
+.catalogue-card-identity > .type-list { position: absolute; inset-block-end: 0; inset-inline-end: 0; flex-wrap: nowrap; }
 /* Facts break at their spaces only when a card is too narrow; a long name breaks last, so text never runs past the card.
    "anywhere" (not "break-word") lowers the min-content width, so the flex text can shrink to the card. */
-.source-summary { min-width: 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.4; text-wrap: balance; overflow-wrap: anywhere; }
-.source-summary > span { min-width: 0; }
-.access-summary { align-items: flex-start; justify-content: center; font-weight: 400; }
-.access-summary > svg { flex-shrink: 0; margin-top: 0.125rem; }
-.access-summary.access-full > span { color: var(--muted); }
+.source-summary { min-width: 0; color: var(--muted); font: var(--type-caption); overflow-wrap: anywhere; }
+.access-summary { align-items: start; }
+/* The icon is as tall as one line, so it stays on the first line of wrapped facts. */
+.access-summary > svg { height: 1.25rem; }
+.access-summary > span { min-width: 0; color: var(--muted); }
+.access-compact { display: none; }
 
-.team-catalogue .pokemon-card { padding: 1.75rem 0.5rem 1rem; }
-.team-catalogue .pokemon-card .card-link { gap: 0.25rem; }
-.team-catalogue .card-identity { margin-top: 0; }
-.team-catalogue .card-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-tile); }
-.team-catalogue .pokemon-card:has(.card-link:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
-/* The search field has a placeholder and a visible icon; its label stays for assistive technology at every width. */
-.filters .search-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.team-catalogue .catalogue-card-identity > .type-list { position: absolute; inset-block-end: 0.875rem; inset-inline-end: 0.5rem; }
-.team-catalogue .catalogue-card-identity > .type-list.joined-types { gap: 0; }
-.team-catalogue .joined-types .type-badge { width: 12px; height: 24px; overflow: hidden; }
-.team-catalogue .joined-types .type-badge:first-child { border-radius: 50% 0 0 50%; }
-.team-catalogue .joined-types .type-badge:last-child { border-radius: 0 50% 50% 0; }
-.team-catalogue .joined-types .type-badge:last-child .type-icon { translate: -12px 0; }
-@media (hover: hover) and (pointer: fine) {
-  .pokemon-card .add-button { opacity: 0; transition: opacity 150ms ease-out, background-color 150ms ease-out; }
-  .pokemon-card:hover .add-button,
-  .pokemon-card:has(:focus-visible) .add-button { opacity: 1; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .team-catalogue .pokemon-sprite { transition: translate 150ms ease-out; }
-  .team-catalogue .pokemon-card:is(:hover, :has(:focus-visible)) .pokemon-sprite { translate: 0 -3px; }
-}
-
+/* A card with room for the name beside them shows two separate type logos. */
+.pokemon-card:has(.type-badge:nth-child(2)) .card-name { padding-inline-end: calc(2 * (24px + var(--space-4))); }
+/* Narrow cards: a smaller sprite and name, and one split logo for two types. */
 @container pokemon-card (max-width: 10rem) {
-  .pokemon-card .dex-number { inset-block-start: 0.625rem; inset-inline-start: 0.5rem; max-inline-size: none; }
   .pokemon-card .card-sprite { --sprite-box: 4rem; --sprite-size: min(5rem, 100%); }
-  .card-name { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; }
-  .card-details-cue { display: inline-flex; }
-  .card-identity { margin-top: 1rem; }
+  .card-name { font: var(--type-caption-strong); line-height: 1.5rem; }
+  .pokemon-card:has(.type-badge:nth-child(2)) .card-name { padding-inline-end: calc(24px + var(--space-4)); }
+  .type-list:has(.type-badge:nth-child(2)) { gap: 0; }
+  .type-list > .type-badge:not(:only-child) { width: 12px; height: 24px; overflow: hidden; }
+  .type-list > .type-badge:first-child:not(:only-child) { border-radius: 12px 0 0 12px; }
+  .type-list > .type-badge:nth-child(2) { border-radius: 0 12px 12px 0; }
+  .type-list > .type-badge:nth-child(2) .type-icon { translate: -12px 0; }
+}
+/* The narrowest cards give the name the full width and center the types below it. */
+@container pokemon-card (max-width: 5.5rem) {
+  .pokemon-card .card-name, .pokemon-card:has(.type-badge:nth-child(2)) .card-name { padding-inline-end: 0; text-align: center; }
+  .catalogue-card-identity > .type-list { position: static; justify-content: center; }
 }
 
-.empty-results { display: grid; justify-items: center; gap: 0.5rem; padding: 3rem 1.5rem; border-radius: var(--radius-tile); background: var(--tile); text-align: center; }
+.empty-results { display: grid; justify-items: center; gap: var(--space-8); padding: var(--space-48) var(--space-24); border-radius: var(--radius-card); background: var(--tile); text-align: center; }
 .empty-results > svg { color: var(--muted); }
-.empty-results p { margin-bottom: 0.5rem; color: var(--muted); }
-@media (max-width: 30rem) {
-  .section-heading { flex-wrap: wrap; }
-  .slot-prompt { flex-wrap: wrap; }
-}
+.empty-results p { color: var(--muted); }
+.catalogue-more { display: flex; margin: var(--space-24) auto 0; }
 
+@container catalogue (max-width: 53.999rem) {
+  .pokemon-card { padding: var(--space-8); }
+  .pokemon-card > .dex-number { inset-block-start: var(--space-4); inset-inline-start: var(--space-8); }
+}
+/* Phones: square cards with the sprite first; acquisition facts stay in details. */
 @container catalogue (max-width: 39.999rem) {
-  .pokemon-grid { --screen-columns: 3; gap: 0.5rem; }
+  .access-full { display: none; }
+  .access-compact { display: flex; min-width: 0; }
+  .access-compact > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
 @media (max-width: 40rem) {
-  .type-filter { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); justify-items: center; gap: 0.25rem; }
-  .type-filter .type-toggle { width: 100%; max-width: 2.75rem; }
+  .catalogue-filter-group { display: grid; gap: var(--space-12); margin-block-end: var(--space-12); }
+  .catalogue-filter-marker { display: none; }
+  .filters { gap: var(--space-12); }
+  .type-filter { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--space-4); }
+  .type-toggle { padding: var(--space-4); }
   .type-filter .type-icon { width: 100%; height: auto; aspect-ratio: 1; }
-  .filters .catalogue-search { order: 0; }
-  /* Same order as on wide screens: search, types, then status. */
-  .filters .type-filter-controls { order: 1; }
-  .filters .catalogue-options { order: 1; }
-  .filters > .chip-row { order: 2; }
 }
 
-.access-compact { display: none; }
-
-/* Mobile progress cards put the sprite first; acquisition facts stay in details. */
-@container catalogue (max-width: 39.999rem) {
-  .catalogue .pokemon-card:not(.skeleton) { aspect-ratio: 1; justify-content: center; padding: 1.5rem 0.375rem 0.5rem; gap: 0.125rem; }
-  .catalogue .card-identity { margin-top: 0; }
-  .catalogue .card-link { gap: 0.125rem; }
-  .progress-catalogue .card-details-cue { display: none; }
-  .catalogue .pokemon-card .card-sprite { --sprite-box: 4rem; --sprite-size: min(5rem, 100%); }
-  .progress-catalogue .access-full { display: none; }
-  .progress-catalogue .access-compact { display: inline-flex; position: absolute; inset-block-end: 0.375rem; inset-inline-start: 0.375rem; max-width: calc(100% - 0.75rem); gap: 0.125rem; margin: 0; font-weight: 400; white-space: nowrap; }
-  .progress-catalogue .mixed-access .pokemon-card { padding-block-end: 2rem; }
-  .progress-catalogue .access-compact > svg { flex-shrink: 0; }
-  .progress-catalogue .access-compact > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .catalogue-card-identity { position: relative; gap: 0; }
-  .catalogue-card-identity .card-name { align-self: start; width: calc(100% - 1.75rem); line-height: 1.25rem; text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; }
-  .catalogue .catalogue-card-identity > .type-list { position: absolute; inset-block-end: 0; inset-inline-end: 0; gap: 0; flex-wrap: nowrap; }
-  .catalogue .catalogue-card-identity .type-icon { width: 1.375rem; height: 1.375rem; }
-  .catalogue-card-identity .type-list:has(.type-badge:nth-child(2)) .type-badge { width: 0.6875rem; height: 1.375rem; overflow: hidden; }
-  .catalogue-card-identity .type-list:has(.type-badge:nth-child(2)) .type-badge:first-child { border-radius: 50% 0 0 50%; }
-  .catalogue-card-identity .type-list:has(.type-badge:nth-child(2)) .type-badge:last-child { border-radius: 0 50% 50% 0; }
-  .catalogue .catalogue-card-identity .type-list:has(.type-badge:nth-child(2)) .type-badge:last-child .type-icon { translate: -0.6875rem 0; }
-  /* Very narrow cards need the full line for readable names. */
-  @container pokemon-card (max-width: 4rem) {
-    .catalogue-card-identity .card-name { width: 100%; }
-    .catalogue .catalogue-card-identity > .type-list { position: static; align-self: flex-end; }
-  }
-}
-
-/* Desktop catalogue controls remain below the shared team overview. */
+/* On wide screens the controls stay pinned below the team bar for the whole catalogue. */
 @media (min-width: 40.001rem) {
-  .filters { grid-template-columns: minmax(20rem, 1fr) minmax(0, auto); align-items: center; gap: 0.75rem; padding-block: 0.75rem; background: var(--bg); }
+  .filters { gap: var(--space-8) var(--space-16); padding-block: var(--space-8); background: var(--bg); }
   /* The group has no box, so the sticky controls stay pinned for the whole catalogue. */
   .catalogue-filter-group { display: contents; }
   /* The pinned controls follow the team overview with its motion, so no gap opens above them. */
-  .catalogue-filter-anchor { position: sticky; top: 0; z-index: 11; display: flow-root; transition: top 200ms cubic-bezier(0.2, 0, 0, 1); }
+  .catalogue-filter-anchor { position: sticky; top: 0; z-index: 11; display: flow-root; margin-block-end: var(--space-8); transition: top var(--motion-move); }
   html:has(.team-bar.visible) .catalogue-filter-anchor { top: var(--team-bar-height, 0px); }
-  .catalogue-filter-anchor > .filters { transition: box-shadow 150ms ease-out; }
   /* While pinned, the controls extend the team overview across the viewport and take over its shadow. */
-  .catalogue-filter-anchor[data-stuck] > .filters { box-shadow: 0 -100vmax 0 100vmax var(--bg), var(--shadow-sticky); clip-path: inset(0 -100vmax -1.5rem); }
+  .catalogue-filter-anchor[data-stuck] > .filters { box-shadow: 0 -100vmax 0 100vmax var(--bg), var(--elevation-edge); clip-path: inset(0 -100vmax -1.5rem); }
   html:has(.catalogue-filter-anchor[data-stuck]) .team-bar.visible { box-shadow: none; }
   /* The page scroll padding covers the team overview; catalogue content also clears the pinned controls. */
   .catalogue :not(.catalogue-filter-anchor, .catalogue-filter-anchor *) { scroll-margin-top: var(--catalogue-filter-height, 0px); }
-  .filters .catalogue-search, .filters .type-filter-controls { min-width: 0; }
-  .filters .catalogue-search { grid-column: 1; grid-row: 1; }
-  .filters .catalogue-options { grid-column: 1 / -1; }
-  .filters .type-filter-controls { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: flex-end; }
-  .filters .type-filter-summary { display: contents; }
-  .filters .type-filter-summary .text-button { flex-shrink: 0; }
-  .filters .type-filter { min-width: 0; flex-wrap: nowrap; overflow-x: auto; padding: 0.375rem 0.25rem; }
-  .filters .type-toggle { flex-shrink: 0; }
-  .catalogue-filter-group > .chip-row { margin-bottom: 1.5rem; }
-  .filters .type-filter-summary p { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .catalogue-filter-group > .chip-row { margin-block-end: var(--space-16); }
+  /* The types stay in one row; the logos shrink before one could wrap or leave the screen. */
+  .type-filter { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+  .type-toggle { flex: 0 1 2.5rem; min-width: 0; }
+  .type-toggle > .type-icon { width: 100%; height: auto; aspect-ratio: 1; }
 }
-
-@media (max-width: 40rem) {
-  .catalogue-filter-group { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
-  .catalogue-filter-marker { display: none; }
-  .catalogue-filter-group .catalogue-filter-anchor, .catalogue-filter-group .filters { display: contents; }
-  .catalogue-filter-group > .chip-row { order: 2; }
+/* One row holds the search and up to 18 types. Narrower screens give the types their own row. */
+@media (min-width: 76rem) {
+  .filters { grid-template-columns: minmax(20rem, 1fr) auto; align-items: center; }
+  .catalogue-options { grid-column: 1 / -1; }
 }
-@media (pointer: coarse) {
-  .add-button { inset-block-start: 0.25rem; inset-inline-end: 0.25rem; width: 2.5rem; height: 2.5rem; }
-}
-/* Small cards keep the full touch area. Only the visible circle shrinks, so it stays off the sprite. */
-@media (max-width: 40rem) and (pointer: coarse) {
-  .catalogue .add-button, .catalogue .add-button:hover:not(:disabled), .catalogue .pokemon-added .add-button { inset-block-start: 0; inset-inline-end: 0; width: 2.75rem; height: 2.75rem; padding: 0.3125rem; place-items: start end; background: transparent; box-shadow: none; color: var(--accent-ink); }
-  .catalogue .add-button::before { content: ''; position: absolute; inset-block-start: 0.3125rem; inset-inline-end: 0.3125rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-ring); }
-  .catalogue .add-button > svg { position: relative; width: 1rem; height: 1rem; margin: 0.375rem; }
-  .catalogue .add-button > .added-icon { position: absolute; inset-block-start: 0.3125rem; inset-inline-end: 0.3125rem; }
-  .catalogue .pokemon-added .add-button { color: var(--on-accent); }
-  .catalogue .pokemon-added .add-button::before { background: var(--accent); }
-}
-@media (max-width: 40rem) {
-  .filters { gap: 0.75rem; }
-  .type-filter-summary { min-height: 0; }
-  .type-filter-summary:has(.text-button) { min-height: 2.5rem; }
-}
-@container catalogue (max-width: 39.999rem) {
-  .team-catalogue .pokemon-card { padding-inline: 0.375rem; }
-}
-
-/* Wide progress cards share the team card anatomy: name and types on one row, status below.
-   The card must also be wide enough, or the types leave no room for the name. */
-@container catalogue (min-width: 40rem) {
-  .progress-catalogue .card-name { text-align: center; }
-  @container pokemon-card (min-width: 8rem) {
-    .progress-catalogue .catalogue-card-identity { position: relative; }
-    .progress-catalogue .pokemon-card .card-link { align-items: stretch; }
-    .progress-catalogue .card-sprite { align-self: center; }
-    .progress-catalogue .card-name { min-height: 1.5rem; padding-inline-end: 3.75rem; text-align: start; line-height: 1.5rem; }
-    .progress-catalogue .catalogue-card-identity > .type-list { position: absolute; inset-block-end: 0; inset-inline-end: 0; gap: 0.25rem; }
-    .progress-catalogue .access-summary, .progress-catalogue .source-summary { align-self: stretch; justify-content: flex-start; text-align: start; }
-  }
-}
-
-.catalogue-more { display: block; margin: 1rem auto; }

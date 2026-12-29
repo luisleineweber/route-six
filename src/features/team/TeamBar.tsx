@@ -17,17 +17,14 @@ function TeamBarCard({ id, index, activeSlot, onChoose, onDetails, onRemove }: T
   const name = id ? pokemonIdentity(id).name : null;
   const control = useRef<HTMLButtonElement>(null);
   return <article className={`team-bar-card ${id ? 'filled' : 'empty'} ${activeSlot === index ? 'active-slot' : ''}`} aria-label={`Team slot ${index + 1}${name ? ': ' + name : ': empty'}`}>
-    <span className="team-bar-number" aria-hidden="true">{index + 1}</span>
-    <div className="team-bar-identity">
-      {id ? <><PokemonSprite id={id} /><PokemonTypes id={id} compact /></> : <>
-        <span className="team-bar-question" aria-hidden="true">?</span>
-        <Plus className="team-bar-plus" size={20} aria-hidden="true" />
-      </>}
+    {id && <PokemonSprite id={id} />}
+    <div className="team-bar-copy">
+      <button ref={control} className="card-link team-bar-name" title={name ?? undefined} aria-label={name ? `View ${name} details from team slot ${index + 1}` : `Add Pokémon to slot ${index + 1}`} onClick={() => id ? onDetails(id) : onChoose(index)}>
+        {name ?? <Plus size={20} aria-hidden="true" />}
+      </button>
+      {id && <PokemonTypes id={id} compact />}
     </div>
-    <button ref={control} className="card-link team-bar-name" aria-label={name ? `View ${name} details from team slot ${index + 1}` : `Add Pokémon to slot ${index + 1}`} onClick={() => id ? onDetails(id) : onChoose(index)}>
-      {name ?? <span className="team-bar-add-label">Add</span>}
-    </button>
-    {id && <button className="icon-button team-bar-remove" title={`Remove ${name}`} aria-label={`Remove ${name} from slot ${index + 1}`} onClick={() => {
+    {id && <button className="icon-button card-action" title={`Remove ${name}`} aria-label={`Remove ${name} from slot ${index + 1}`} onClick={() => {
       onRemove(index);
       control.current?.focus({ preventScroll: true });
     }}><X size={16} aria-hidden="true" /></button>}

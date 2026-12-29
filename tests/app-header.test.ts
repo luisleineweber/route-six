@@ -14,7 +14,7 @@ describe('Header', () => {
     expect(html.indexOf('class="game-selector"')).toBeLessThan(html.indexOf('class="planner-nav"'));
     expect(html.indexOf('class="planner-nav"')).toBeLessThan(html.indexOf('class="theme-toggle"'));
     expect(html).toContain('<strong>Route Six</strong>');
-    expect(html).toContain('<strong>Pokémon Emerald</strong><span>Change game</span>');
+    expect(html).toContain('<span class="selected-game">Pokémon Emerald<span class="sr-only">. Change game</span></span>');
   });
 
   it.each(['team', 'progress'] as const)('kennzeichnet nur den aktiven Planer: %s', page => {

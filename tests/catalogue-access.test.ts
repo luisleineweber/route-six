@@ -74,11 +74,11 @@ describe('catalogue access summaries', () => {
     expect(labels.join('')).not.toContain('Available from');
   });
 
-  it('matches the catalogue title to the planning target and uses a short loading message', () => {
+  it('keeps one catalogue title for every filter and uses a short loading message', () => {
     const wholeGame = loadingCatalogue('whole-game');
     const selectedPoint = loadingCatalogue('current-progress');
-    expect(wholeGame).toContain('<h2 id="catalogue-title">Pokémon you can get in this game</h2>');
-    expect(selectedPoint).toContain('<h2 id="catalogue-title">Pokémon available at this point</h2>');
+    expect(wholeGame).toContain('<h2 id="catalogue-title" class="sr-only">Pokémon catalogue</h2>');
+    expect(selectedPoint).toContain('<h2 id="catalogue-title" class="sr-only">Pokémon catalogue</h2>');
     expect(wholeGame).toContain('Checking which Pokémon are available…');
     expect(wholeGame).not.toContain('Checking the local guide');
   });

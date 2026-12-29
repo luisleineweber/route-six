@@ -10,7 +10,7 @@ export type ThemePreference = 'system' | Theme;
 export const themeStorageKey = 'route-six-theme';
 export const darkSchemeQuery = '(prefers-color-scheme: dark)';
 /** Browser UI colours for each theme. The values match the page backgrounds. */
-export const themeColors: Record<Theme, string> = { light: '#fbfcfb', dark: '#0f0f0f' };
+export const themeColors: Record<Theme, string> = { light: '#f7f7f7', dark: '#0f0f0f' };
 
 export type ThemeStorage = Pick<Storage, 'getItem' | 'setItem'>;
 export type StorageResult = { ok: true } | { ok: false; error: unknown };

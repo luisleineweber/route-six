@@ -1,18 +1,13 @@
-import { CheckCircle2, Clock3, Info, TriangleAlert } from 'lucide-react';
+import { Clock3, TriangleAlert } from 'lucide-react';
 import { pokemonNames, pokemonIdentity } from '../../data/dataset';
 import type { AvailabilitySnapshot, PlanningTarget, TeamCheck } from '../../domain/types';
 import { groupTeamWarnings } from './team-warning-summary';
 
-export function TeamWarnings({ snapshot, check, team, target, onDetails }: {
-  snapshot: AvailabilitySnapshot; check: TeamCheck; team: string[]; target: PlanningTarget; onDetails: (id: string) => void;
+export function TeamWarnings({ snapshot, check, target, onDetails }: {
+  snapshot: AvailabilitySnapshot; check: TeamCheck; target: PlanningTarget; onDetails: (id: string) => void;
 }) {
-  if (!team.length) return <div className="team-access team-access-summary" role="status"><Info size={18} aria-hidden="true" /><p>Add a Pokémon to check team access.</p></div>;
-  const later = team.filter(id => snapshot.entries[id].status === 'later');
-  if (check.feasible) return <div className="team-access team-access-summary team-access-success" role="status">
-    <CheckCircle2 size={18} aria-hidden="true" />
-    <p>{target === 'whole-game' ? 'Team available over the whole game.' : 'Team available at this point in the game.'}
-      {later.length > 0 && <> <span>{later.map(id => pokemonIdentity(id).name).join(', ')} {later.length === 1 ? 'is' : 'are'} available later.</span></>}</p>
-  </div>;
+  // The slots show each member's access, so a team without a problem needs no visible message.
+  if (check.feasible) return <p className="sr-only" role="status">{target === 'whole-game' ? 'Team available over the whole game.' : 'Team available at this point in the game.'}</p>;
   const groups = groupTeamWarnings(snapshot, check.warnings);
   const affected = new Set(check.warnings.flatMap(warning => warning.slotIndexes)).size;
   const heading = check.warnings.every(warning => warning.code === 'later')
@@ -22,29 +17,25 @@ export function TeamWarnings({ snapshot, check, team, target, onDetails }: {
       : 'This team needs a change';
   const laterOnly = check.warnings.every(warning => warning.code === 'later');
   const readable = (message: string) => message.replace(/\b[a-z]+(?:-[a-z]+)*\b/g, word => pokemonNames.get(word) ?? word);
-  const members = (ids: string[]) => ids.length > 0 && <div className="team-issue-members">{ids.map(id => <button key={id} type="button" className="team-issue-details" onClick={() => onDetails(id)} aria-label={`View ${pokemonIdentity(id).name} access details`} aria-haspopup="dialog">
+  const members = (ids: string[]) => ids.length > 0 && <div className="team-issue-members">{ids.map(id => <button key={id} type="button" className="chip" onClick={() => onDetails(id)} aria-label={`View ${pokemonIdentity(id).name} access details`} aria-haspopup="dialog">
     {pokemonIdentity(id).name}
   </button>)}</div>;
   const StatusIcon = laterOnly ? Clock3 : TriangleAlert;
   // One group whose title the heading already says, such as "Available later", fits in one row.
   if (groups.length === 1 && heading.toLowerCase().endsWith(groups[0].title.toLowerCase())) {
     const [group] = groups;
-    return <div className={`team-access team-access-issues team-access-compact${laterOnly ? ' team-access-later' : ''}`}>
+    return <div className={`team-access team-access-compact${laterOnly ? ' team-access-later' : ''}`}>
       <div className="team-access-status" role="status">
-        <StatusIcon size={18} aria-hidden="true" />
+        <StatusIcon size={16} aria-hidden="true" />
         <div><h3>{heading}</h3>{group.message && <p>{readable(group.message)}</p>}</div>
       </div>
       {members(group.pokemonIds)}
     </div>;
   }
-  const hasDetails = groups.some(group => group.pokemonIds.length > 0);
-  return <div className={`team-access team-access-issues${laterOnly ? ' team-access-later' : ''}`}>
-    <div className="team-access-heading">
-      <div className="team-access-status" role="status">
-        <StatusIcon size={18} aria-hidden="true" />
-        <h3>{heading}</h3>
-      </div>
-      {hasDetails && <p className="team-access-hint">Select a Pokémon for access details.</p>}
+  return <div className={`team-access${laterOnly ? ' team-access-later' : ''}`}>
+    <div className="team-access-status" role="status">
+      <StatusIcon size={16} aria-hidden="true" />
+      <h3>{heading}</h3>
     </div>
     <ul className="team-issue-list">{groups.map(group => <li key={JSON.stringify([group.title, group.message])}>
       <div className="team-issue-reason">

@@ -20,13 +20,13 @@ export function TeamStrip({ team, issues, activeSlot, open, editorId, onToggle, 
           style={id ? typeTint(game, id) : undefined}
           aria-label={id ? `Edit slot ${index + 1}: ${pokemonIdentity(id).name}${issue ? `, ${slotIssueNames[issue]}` : ''}` : `Choose Pokémon for slot ${index + 1}`}
           onClick={() => id ? onEdit(index) : onChoose(index)}>
-          {id ? <PokemonSprite id={id} /> : <Plus size={18} aria-hidden="true" />}
-          {issue && <span className="strip-issue"><IssueIcon size={12} aria-hidden="true" /></span>}
+          {id ? <PokemonSprite id={id} /> : <Plus size={20} aria-hidden="true" />}
+          {issue && <span className="strip-issue"><IssueIcon size={16} aria-hidden="true" /></span>}
         </button>
       </li>;
     })}</ul>
-    <button type="button" className="strip-toggle" aria-label="Edit team" aria-expanded={open} aria-controls={editorId} onClick={onToggle}>
-      <ChevronDown size={20} aria-hidden="true" />
+    <button type="button" className="icon-button strip-toggle" aria-label="Edit team" aria-expanded={open} aria-controls={editorId} onClick={onToggle}>
+      <ChevronDown className="chevron" size={20} aria-hidden="true" />
     </button>
     <p className="sr-only" role="status">{affected.length > 0 && `Team ${affected.length === 1 ? 'slot' : 'slots'} ${affected.join(', ')} ${affected.length === 1 ? 'needs' : 'need'} a change.`}</p>
   </div>;

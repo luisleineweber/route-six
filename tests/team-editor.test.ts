@@ -39,7 +39,7 @@ describe('slot issues', () => {
 it('shows shared weaknesses and coverage while the analysis is closed', () => {
   const html = renderToStaticMarkup(createElement(GameContext, { value: emerald },
     createElement(TypeAnalysis, { team: ['charizard', 'moltres', null, null, null, null] })));
-  expect(html).toContain('<details class="analysis"><summary>');
+  expect(html).toContain('<details class="panel"><summary>');
   const summary = html.slice(0, html.indexOf('</summary>'));
   expect(summary).toContain('Shared weaknesses: Water, Electric, Rock');
   expect(summary).toMatch(/Coverage <\/span>\d+ \/ 17/);
