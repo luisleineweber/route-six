@@ -1,0 +1,5730 @@
+[
+  {
+    "pokemonId": "pikachu",
+    "regionalDex": 56,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/25.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "raichu",
+    "regionalDex": 57,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/26.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "clefairy",
+    "regionalDex": 200,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fairy"
+    ],
+    "spriteSrc": "/pokemon/35.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "clefable",
+    "regionalDex": 201,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fairy"
+    ],
+    "spriteSrc": "/pokemon/36.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "vulpix",
+    "regionalDex": 168,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/37.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "vulpix-alola",
+        "types": [
+          "ice"
+        ],
+        "spriteSrc": "/pokemon/vulpix-alola.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "ninetales",
+    "regionalDex": 169,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/38.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "ninetales-alola",
+        "types": [
+          "ice",
+          "fairy"
+        ],
+        "spriteSrc": "/pokemon/ninetales-alola.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "zubat",
+    "regionalDex": 34,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "poison",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/41.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "golbat",
+    "regionalDex": 35,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "poison",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/42.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "paras",
+    "regionalDex": 53,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/46.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "parasect",
+    "regionalDex": 54,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/47.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "psyduck",
+    "regionalDex": 68,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/54.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "golduck",
+    "regionalDex": 69,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/55.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "growlithe",
+    "regionalDex": 150,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/58.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "growlithe-hisui",
+        "types": [
+          "fire",
+          "rock"
+        ],
+        "spriteSrc": "/pokemon/growlithe-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "arcanine",
+    "regionalDex": 151,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/59.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "arcanine-hisui",
+        "types": [
+          "fire",
+          "rock"
+        ],
+        "spriteSrc": "/pokemon/arcanine-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "abra",
+    "regionalDex": 58,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/63.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "kadabra",
+    "regionalDex": 59,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/64.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "alakazam",
+    "regionalDex": 60,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/65.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "machop",
+    "regionalDex": 154,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fighting"
+    ],
+    "spriteSrc": "/pokemon/66.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "machoke",
+    "regionalDex": 155,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fighting"
+    ],
+    "spriteSrc": "/pokemon/67.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "machamp",
+    "regionalDex": 156,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fighting"
+    ],
+    "spriteSrc": "/pokemon/68.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "tentacool",
+    "regionalDex": 170,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/72.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "tentacruel",
+    "regionalDex": 171,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/73.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "geodude",
+    "regionalDex": 46,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/74.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "graveler",
+    "regionalDex": 47,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/75.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "golem",
+    "regionalDex": 48,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/76.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "ponyta",
+    "regionalDex": 23,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/77.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "rapidash",
+    "regionalDex": 24,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/78.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "magnemite",
+    "regionalDex": 177,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric",
+      "steel"
+    ],
+    "spriteSrc": "/pokemon/81.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "magneton",
+    "regionalDex": 178,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric",
+      "steel"
+    ],
+    "spriteSrc": "/pokemon/82.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "gastly",
+    "regionalDex": 136,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/92.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "haunter",
+    "regionalDex": 137,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/93.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "gengar",
+    "regionalDex": 138,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/94.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "onix",
+    "regionalDex": 118,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/95.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "voltorb",
+    "regionalDex": 192,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/100.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "voltorb-hisui",
+        "types": [
+          "electric",
+          "grass"
+        ],
+        "spriteSrc": "/pokemon/voltorb-hisui.png",
+        "genders": [
+          "genderless"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "electrode",
+    "regionalDex": 193,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/101.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "electrode-hisui",
+        "types": [
+          "electric",
+          "grass"
+        ],
+        "spriteSrc": "/pokemon/electrode-hisui.png",
+        "genders": [
+          "genderless"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "lickitung",
+    "regionalDex": 125,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/108.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "rhyhorn",
+    "regionalDex": 120,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ground",
+      "rock"
+    ],
+    "spriteSrc": "/pokemon/111.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "rhydon",
+    "regionalDex": 121,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ground",
+      "rock"
+    ],
+    "spriteSrc": "/pokemon/112.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "chansey",
+    "regionalDex": 87,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/113.png",
+    "genders": [
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "tangela",
+    "regionalDex": 95,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/114.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "mr-mime",
+    "regionalDex": 77,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic",
+      "fairy"
+    ],
+    "spriteSrc": "/pokemon/122.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "scyther",
+    "regionalDex": 72,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/123.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "electabuzz",
+    "regionalDex": 183,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/125.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "magmar",
+    "regionalDex": 175,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/126.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "magikarp",
+    "regionalDex": 80,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/129.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "gyarados",
+    "regionalDex": 81,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/130.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "eevee",
+    "regionalDex": 25,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/133.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "vaporeon",
+    "regionalDex": 26,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/134.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "jolteon",
+    "regionalDex": 27,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/135.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "flareon",
+    "regionalDex": 28,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/136.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "porygon",
+    "regionalDex": 133,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/137.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "snorlax",
+    "regionalDex": 52,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/143.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "cyndaquil",
+    "regionalDex": 4,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/155.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "quilava",
+    "regionalDex": 5,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/156.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "typhlosion",
+    "regionalDex": 6,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/157.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "typhlosion-hisui",
+        "types": [
+          "fire",
+          "ghost"
+        ],
+        "spriteSrc": "/pokemon/typhlosion-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "crobat",
+    "regionalDex": 36,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "poison",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/169.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "pichu",
+    "regionalDex": 55,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/172.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "cleffa",
+    "regionalDex": 199,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fairy"
+    ],
+    "spriteSrc": "/pokemon/173.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "togepi",
+    "regionalDex": 127,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fairy"
+    ],
+    "spriteSrc": "/pokemon/175.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "togetic",
+    "regionalDex": 128,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fairy",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/176.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "sudowoodo",
+    "regionalDex": 124,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock"
+    ],
+    "spriteSrc": "/pokemon/185.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "aipom",
+    "regionalDex": 78,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/190.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "yanma",
+    "regionalDex": 105,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/193.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "espeon",
+    "regionalDex": 29,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/196.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "umbreon",
+    "regionalDex": 30,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dark"
+    ],
+    "spriteSrc": "/pokemon/197.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "murkrow",
+    "regionalDex": 140,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dark",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/198.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "misdreavus",
+    "regionalDex": 197,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost"
+    ],
+    "spriteSrc": "/pokemon/200.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "unown",
+    "regionalDex": 142,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/201.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "gligar",
+    "regionalDex": 185,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ground",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/207.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "steelix",
+    "regionalDex": 119,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "steel",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/208.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "qwilfish",
+    "regionalDex": 84,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/211.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "qwilfish-hisui",
+        "types": [
+          "dark",
+          "poison"
+        ],
+        "spriteSrc": "/pokemon/qwilfish-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "scizor",
+    "regionalDex": 74,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "steel"
+    ],
+    "spriteSrc": "/pokemon/212.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "heracross",
+    "regionalDex": 75,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "fighting"
+    ],
+    "spriteSrc": "/pokemon/214.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "sneasel",
+    "regionalDex": 202,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dark",
+      "ice"
+    ],
+    "spriteSrc": "/pokemon/215.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "sneasel-hisui",
+        "types": [
+          "fighting",
+          "poison"
+        ],
+        "spriteSrc": "/pokemon/sneasel-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "teddiursa",
+    "regionalDex": 112,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/216.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "ursaring",
+    "regionalDex": 113,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/217.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "swinub",
+    "regionalDex": 212,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/220.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "piloswine",
+    "regionalDex": 213,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/221.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "remoraid",
+    "regionalDex": 146,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/223.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "octillery",
+    "regionalDex": 147,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/224.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "mantine",
+    "regionalDex": 165,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/226.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "porygon2",
+    "regionalDex": 134,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/233.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "stantler",
+    "regionalDex": 49,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/234.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "elekid",
+    "regionalDex": 182,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/239.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "magby",
+    "regionalDex": 174,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/240.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "blissey",
+    "regionalDex": 88,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/242.png",
+    "genders": [
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "wurmple",
+    "regionalDex": 18,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug"
+    ],
+    "spriteSrc": "/pokemon/265.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "silcoon",
+    "regionalDex": 19,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug"
+    ],
+    "spriteSrc": "/pokemon/266.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "beautifly",
+    "regionalDex": 20,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/267.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "cascoon",
+    "regionalDex": 21,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug"
+    ],
+    "spriteSrc": "/pokemon/268.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "dustox",
+    "regionalDex": 22,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/269.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "ralts",
+    "regionalDex": 101,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic",
+      "fairy"
+    ],
+    "spriteSrc": "/pokemon/280.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "kirlia",
+    "regionalDex": 102,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic",
+      "fairy"
+    ],
+    "spriteSrc": "/pokemon/281.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "gardevoir",
+    "regionalDex": 103,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic",
+      "fairy"
+    ],
+    "spriteSrc": "/pokemon/282.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "nosepass",
+    "regionalDex": 190,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock"
+    ],
+    "spriteSrc": "/pokemon/299.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "roselia",
+    "regionalDex": 90,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/315.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "barboach",
+    "regionalDex": 97,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/339.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "whiscash",
+    "regionalDex": 98,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/340.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "duskull",
+    "regionalDex": 158,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost"
+    ],
+    "spriteSrc": "/pokemon/355.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "dusclops",
+    "regionalDex": 159,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost"
+    ],
+    "spriteSrc": "/pokemon/356.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "chimecho",
+    "regionalDex": 196,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/358.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "snorunt",
+    "regionalDex": 205,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice"
+    ],
+    "spriteSrc": "/pokemon/361.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "glalie",
+    "regionalDex": 206,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice"
+    ],
+    "spriteSrc": "/pokemon/362.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "spheal",
+    "regionalDex": 143,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice",
+      "water"
+    ],
+    "spriteSrc": "/pokemon/363.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "sealeo",
+    "regionalDex": 144,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice",
+      "water"
+    ],
+    "spriteSrc": "/pokemon/364.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "walrein",
+    "regionalDex": 145,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice",
+      "water"
+    ],
+    "spriteSrc": "/pokemon/365.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "turtwig",
+    "regionalDex": 130,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/387.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "grotle",
+    "regionalDex": 131,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/388.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "torterra",
+    "regionalDex": 132,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/389.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "chimchar",
+    "regionalDex": 61,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/390.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "monferno",
+    "regionalDex": 62,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire",
+      "fighting"
+    ],
+    "spriteSrc": "/pokemon/391.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "infernape",
+    "regionalDex": 63,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire",
+      "fighting"
+    ],
+    "spriteSrc": "/pokemon/392.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "piplup",
+    "regionalDex": 161,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/393.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "prinplup",
+    "regionalDex": 162,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/394.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "empoleon",
+    "regionalDex": 163,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "steel"
+    ],
+    "spriteSrc": "/pokemon/395.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "starly",
+    "regionalDex": 12,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/396.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "staravia",
+    "regionalDex": 13,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/397.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "staraptor",
+    "regionalDex": 14,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/398.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "bidoof",
+    "regionalDex": 10,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/399.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "bibarel",
+    "regionalDex": 11,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal",
+      "water"
+    ],
+    "spriteSrc": "/pokemon/400.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "kricketot",
+    "regionalDex": 39,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug"
+    ],
+    "spriteSrc": "/pokemon/401.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "kricketune",
+    "regionalDex": 40,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug"
+    ],
+    "spriteSrc": "/pokemon/402.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "shinx",
+    "regionalDex": 15,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/403.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "luxio",
+    "regionalDex": 16,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/404.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "luxray",
+    "regionalDex": 17,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/405.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "budew",
+    "regionalDex": 89,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/406.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "roserade",
+    "regionalDex": 91,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/407.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "cranidos",
+    "regionalDex": 208,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock"
+    ],
+    "spriteSrc": "/pokemon/408.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "rampardos",
+    "regionalDex": 209,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock"
+    ],
+    "spriteSrc": "/pokemon/409.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "shieldon",
+    "regionalDex": 210,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock",
+      "steel"
+    ],
+    "spriteSrc": "/pokemon/410.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "bastiodon",
+    "regionalDex": 211,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock",
+      "steel"
+    ],
+    "spriteSrc": "/pokemon/411.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "burmy",
+    "regionalDex": 43,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug"
+    ],
+    "spriteSrc": "/pokemon/412.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "burmy-sandy",
+        "types": [
+          "bug"
+        ],
+        "spriteSrc": "/pokemon/burmy-sandy.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      },
+      {
+        "formId": "burmy-trash",
+        "types": [
+          "bug"
+        ],
+        "spriteSrc": "/pokemon/burmy-trash.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "wormadam",
+    "regionalDex": 44,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/413.png",
+    "genders": [
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "wormadam-sandy",
+        "types": [
+          "bug",
+          "ground"
+        ],
+        "spriteSrc": "/pokemon/wormadam-sandy.png",
+        "genders": [
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      },
+      {
+        "formId": "wormadam-trash",
+        "types": [
+          "bug",
+          "steel"
+        ],
+        "spriteSrc": "/pokemon/wormadam-trash.png",
+        "genders": [
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "mothim",
+    "regionalDex": 45,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/414.png",
+    "genders": [
+      "male"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "combee",
+    "regionalDex": 70,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/415.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "vespiquen",
+    "regionalDex": 71,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/416.png",
+    "genders": [
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "pachirisu",
+    "regionalDex": 109,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/417.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "buizel",
+    "regionalDex": 41,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/418.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "floatzel",
+    "regionalDex": 42,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/419.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "cherubi",
+    "regionalDex": 66,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/420.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "cherrim",
+    "regionalDex": 67,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/421.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "shellos",
+    "regionalDex": 82,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/422.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "shellos-east",
+        "types": [
+          "water"
+        ],
+        "spriteSrc": "/pokemon/shellos-east.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "gastrodon",
+    "regionalDex": 83,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/423.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "gastrodon-east",
+        "types": [
+          "water",
+          "ground"
+        ],
+        "spriteSrc": "/pokemon/gastrodon-east.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "ambipom",
+    "regionalDex": 79,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/424.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "drifloon",
+    "regionalDex": 37,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/425.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "drifblim",
+    "regionalDex": 38,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/426.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "buneary",
+    "regionalDex": 64,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/427.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "lopunny",
+    "regionalDex": 65,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/428.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "mismagius",
+    "regionalDex": 198,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost"
+    ],
+    "spriteSrc": "/pokemon/429.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "honchkrow",
+    "regionalDex": 141,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dark",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/430.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "glameow",
+    "regionalDex": 152,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/431.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "purugly",
+    "regionalDex": 153,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/432.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "chingling",
+    "regionalDex": 195,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/433.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "stunky",
+    "regionalDex": 110,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "poison",
+      "dark"
+    ],
+    "spriteSrc": "/pokemon/434.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "skuntank",
+    "regionalDex": 111,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "poison",
+      "dark"
+    ],
+    "spriteSrc": "/pokemon/435.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "bronzor",
+    "regionalDex": 180,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "steel",
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/436.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "bronzong",
+    "regionalDex": 181,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "steel",
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/437.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "bonsly",
+    "regionalDex": 123,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock"
+    ],
+    "spriteSrc": "/pokemon/438.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "mime-jr",
+    "regionalDex": 76,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic",
+      "fairy"
+    ],
+    "spriteSrc": "/pokemon/439.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "happiny",
+    "regionalDex": 86,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/440.png",
+    "genders": [
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "chatot",
+    "regionalDex": 157,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/441.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "spiritomb",
+    "regionalDex": 139,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost",
+      "dark"
+    ],
+    "spriteSrc": "/pokemon/442.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "gible",
+    "regionalDex": 187,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dragon",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/443.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "gabite",
+    "regionalDex": 188,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dragon",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/444.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "garchomp",
+    "regionalDex": 189,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dragon",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/445.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "munchlax",
+    "regionalDex": 51,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/446.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "riolu",
+    "regionalDex": 223,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fighting"
+    ],
+    "spriteSrc": "/pokemon/447.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "lucario",
+    "regionalDex": 224,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fighting",
+      "steel"
+    ],
+    "spriteSrc": "/pokemon/448.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "hippopotas",
+    "regionalDex": 107,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/449.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "hippowdon",
+    "regionalDex": 108,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/450.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "skorupi",
+    "regionalDex": 148,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "poison",
+      "bug"
+    ],
+    "spriteSrc": "/pokemon/451.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "drapion",
+    "regionalDex": 149,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "poison",
+      "dark"
+    ],
+    "spriteSrc": "/pokemon/452.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "croagunk",
+    "regionalDex": 99,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "poison",
+      "fighting"
+    ],
+    "spriteSrc": "/pokemon/453.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "toxicroak",
+    "regionalDex": 100,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "poison",
+      "fighting"
+    ],
+    "spriteSrc": "/pokemon/454.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "carnivine",
+    "regionalDex": 92,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/455.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "finneon",
+    "regionalDex": 172,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/456.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "lumineon",
+    "regionalDex": 173,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/457.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "mantyke",
+    "regionalDex": 164,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/458.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "snover",
+    "regionalDex": 217,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass",
+      "ice"
+    ],
+    "spriteSrc": "/pokemon/459.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "abomasnow",
+    "regionalDex": 218,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass",
+      "ice"
+    ],
+    "spriteSrc": "/pokemon/460.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "weavile",
+    "regionalDex": 204,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dark",
+      "ice"
+    ],
+    "spriteSrc": "/pokemon/461.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "magnezone",
+    "regionalDex": 179,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric",
+      "steel"
+    ],
+    "spriteSrc": "/pokemon/462.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "lickilicky",
+    "regionalDex": 126,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/463.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "rhyperior",
+    "regionalDex": 122,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ground",
+      "rock"
+    ],
+    "spriteSrc": "/pokemon/464.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "tangrowth",
+    "regionalDex": 96,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/465.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "electivire",
+    "regionalDex": 184,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric"
+    ],
+    "spriteSrc": "/pokemon/466.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "magmortar",
+    "regionalDex": 176,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire"
+    ],
+    "spriteSrc": "/pokemon/467.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "togekiss",
+    "regionalDex": 129,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fairy",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/468.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "yanmega",
+    "regionalDex": 106,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/469.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "leafeon",
+    "regionalDex": 31,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/470.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "glaceon",
+    "regionalDex": 32,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice"
+    ],
+    "spriteSrc": "/pokemon/471.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "gliscor",
+    "regionalDex": 186,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ground",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/472.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "mamoswine",
+    "regionalDex": 214,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice",
+      "ground"
+    ],
+    "spriteSrc": "/pokemon/473.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "porygon-z",
+    "regionalDex": 135,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/474.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "gallade",
+    "regionalDex": 104,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic",
+      "fighting"
+    ],
+    "spriteSrc": "/pokemon/475.png",
+    "genders": [
+      "male"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "probopass",
+    "regionalDex": 191,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "rock",
+      "steel"
+    ],
+    "spriteSrc": "/pokemon/476.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "dusknoir",
+    "regionalDex": 160,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost"
+    ],
+    "spriteSrc": "/pokemon/477.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "froslass",
+    "regionalDex": 207,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice",
+      "ghost"
+    ],
+    "spriteSrc": "/pokemon/478.png",
+    "genders": [
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "rotom",
+    "regionalDex": 194,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric",
+      "ghost"
+    ],
+    "spriteSrc": "/pokemon/479.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "uxie",
+    "regionalDex": 225,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/480.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "mesprit",
+    "regionalDex": 226,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/481.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "azelf",
+    "regionalDex": 227,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/482.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "dialga",
+    "regionalDex": 235,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "steel",
+      "dragon"
+    ],
+    "spriteSrc": "/pokemon/483.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "palkia",
+    "regionalDex": 236,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "dragon"
+    ],
+    "spriteSrc": "/pokemon/484.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "heatran",
+    "regionalDex": 228,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fire",
+      "steel"
+    ],
+    "spriteSrc": "/pokemon/485.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "regigigas",
+    "regionalDex": 229,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/486.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "giratina",
+    "regionalDex": 237,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ghost",
+      "dragon"
+    ],
+    "spriteSrc": "/pokemon/487.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "giratina-origin",
+        "types": [
+          "ghost",
+          "dragon"
+        ],
+        "spriteSrc": "/pokemon/giratina-origin.png",
+        "genders": [
+          "genderless"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "cresselia",
+    "regionalDex": 230,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/488.png",
+    "genders": [
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "phione",
+    "regionalDex": 239,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/489.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "manaphy",
+    "regionalDex": 240,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/490.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "darkrai",
+    "regionalDex": 242,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dark"
+    ],
+    "spriteSrc": "/pokemon/491.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "shaymin",
+    "regionalDex": 241,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/492.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "arceus",
+    "regionalDex": 238,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/493.png",
+    "genders": [
+      "genderless"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "oshawott",
+    "regionalDex": 7,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/501.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "dewott",
+    "regionalDex": 8,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/502.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "samurott",
+    "regionalDex": 9,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/503.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "samurott-hisui",
+        "types": [
+          "water",
+          "dark"
+        ],
+        "spriteSrc": "/pokemon/samurott-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "petilil",
+    "regionalDex": 93,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/548.png",
+    "genders": [
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "lilligant",
+    "regionalDex": 94,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass"
+    ],
+    "spriteSrc": "/pokemon/549.png",
+    "genders": [
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "lilligant-hisui",
+        "types": [
+          "grass",
+          "fighting"
+        ],
+        "spriteSrc": "/pokemon/lilligant-hisui.png",
+        "genders": [
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "basculin",
+    "regionalDex": 166,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water"
+    ],
+    "spriteSrc": "/pokemon/550.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "basculin-white-striped",
+        "types": [
+          "water"
+        ],
+        "spriteSrc": "/pokemon/basculin-white-striped.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "zorua",
+    "regionalDex": 219,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dark"
+    ],
+    "spriteSrc": "/pokemon/570.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "zorua-hisui",
+        "types": [
+          "normal",
+          "ghost"
+        ],
+        "spriteSrc": "/pokemon/zorua-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "zoroark",
+    "regionalDex": 220,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dark"
+    ],
+    "spriteSrc": "/pokemon/571.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "zoroark-hisui",
+        "types": [
+          "normal",
+          "ghost"
+        ],
+        "spriteSrc": "/pokemon/zoroark-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "rufflet",
+    "regionalDex": 221,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/627.png",
+    "genders": [
+      "male"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "braviary",
+    "regionalDex": 222,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/628.png",
+    "genders": [
+      "male"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "braviary-hisui",
+        "types": [
+          "psychic",
+          "flying"
+        ],
+        "spriteSrc": "/pokemon/braviary-hisui.png",
+        "genders": [
+          "male"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "tornadus",
+    "regionalDex": 231,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/641.png",
+    "genders": [
+      "male"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "thundurus",
+    "regionalDex": 232,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "electric",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/642.png",
+    "genders": [
+      "male"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "landorus",
+    "regionalDex": 233,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ground",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/645.png",
+    "genders": [
+      "male"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "sylveon",
+    "regionalDex": 33,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fairy"
+    ],
+    "spriteSrc": "/pokemon/700.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "goomy",
+    "regionalDex": 115,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dragon"
+    ],
+    "spriteSrc": "/pokemon/704.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "sliggoo",
+    "regionalDex": 116,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dragon"
+    ],
+    "spriteSrc": "/pokemon/705.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "sliggoo-hisui",
+        "types": [
+          "steel",
+          "dragon"
+        ],
+        "spriteSrc": "/pokemon/sliggoo-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "goodra",
+    "regionalDex": 117,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dragon"
+    ],
+    "spriteSrc": "/pokemon/706.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "goodra-hisui",
+        "types": [
+          "steel",
+          "dragon"
+        ],
+        "spriteSrc": "/pokemon/goodra-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "bergmite",
+    "regionalDex": 215,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice"
+    ],
+    "spriteSrc": "/pokemon/712.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "avalugg",
+    "regionalDex": 216,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ice"
+    ],
+    "spriteSrc": "/pokemon/713.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "avalugg-hisui",
+        "types": [
+          "ice",
+          "rock"
+        ],
+        "spriteSrc": "/pokemon/avalugg-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "rowlet",
+    "regionalDex": 1,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/722.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "dartrix",
+    "regionalDex": 2,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/723.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "decidueye",
+    "regionalDex": 3,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "grass",
+      "ghost"
+    ],
+    "spriteSrc": "/pokemon/724.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "decidueye-hisui",
+        "types": [
+          "grass",
+          "fighting"
+        ],
+        "spriteSrc": "/pokemon/decidueye-hisui.png",
+        "genders": [
+          "male",
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "wyrdeer",
+    "regionalDex": 50,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "normal",
+      "psychic"
+    ],
+    "spriteSrc": "/pokemon/899.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "kleavor",
+    "regionalDex": 73,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "bug",
+      "rock"
+    ],
+    "spriteSrc": "/pokemon/900.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "ursaluna",
+    "regionalDex": 114,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "ground",
+      "normal"
+    ],
+    "spriteSrc": "/pokemon/901.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "basculegion",
+    "regionalDex": 167,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "water",
+      "ghost"
+    ],
+    "spriteSrc": "/pokemon/902.png",
+    "genders": [
+      "male"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    },
+    "forms": [
+      {
+        "formId": "basculegion-female",
+        "types": [
+          "water",
+          "ghost"
+        ],
+        "spriteSrc": "/pokemon/basculegion-female.png",
+        "genders": [
+          "female"
+        ],
+        "breeding": null,
+        "review": {
+          "referenceIds": [
+            "la-personal",
+            "gen8-sprites"
+          ],
+          "checkedOn": "2026-12-09"
+        }
+      }
+    ]
+  },
+  {
+    "pokemonId": "sneasler",
+    "regionalDex": 203,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fighting",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/903.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "overqwil",
+    "regionalDex": 85,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "dark",
+      "poison"
+    ],
+    "spriteSrc": "/pokemon/904.png",
+    "genders": [
+      "male",
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "pokemonId": "enamorus",
+    "regionalDex": 234,
+    "regionalDexSectionId": "hisui",
+    "types": [
+      "fairy",
+      "flying"
+    ],
+    "spriteSrc": "/pokemon/905.png",
+    "genders": [
+      "female"
+    ],
+    "breeding": null,
+    "review": {
+      "referenceIds": [
+        "la-personal",
+        "gen8-dex"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  }
+]

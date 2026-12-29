@@ -84,7 +84,7 @@ describe('Pokémon Gold reviewed data', () => {
     expect(exclusions.some((exclusion) => exclusion.pokemonId === 'lugia')).toBe(false);
     expect(sources.filter((source) => source.details.kind === 'breeding')).toHaveLength(119);
     expect(breedingRules.some(rule => rule.offspringPokemonIds.includes('ditto'))).toBe(false);
-    expect(exclusions).toHaveLength(42);
+    expect(exclusions).toHaveLength(41);
     const covered = new Set(sources.filter((source) => source.details.kind !== 'breeding')
       .map((source) => source.pokemonId));
     let changed = true;
@@ -126,7 +126,7 @@ describe('Pokémon Gold reviewed data', () => {
     const locationIds = new Set(locations.map((location) => location.id));
     const bossIds = new Set(bosses.map((boss) => boss.id));
     expect(game.firstMilestoneId).toBe('new-bark-town');
-    expect(game.planner.defaultMilestoneId).toBe('clair-defeated');
+    expect(game.planner!.defaultMilestoneId).toBe('clair-defeated');
     expect(milestoneById.get('route-29')?.previousIds).toContain('new-bark-town');
     expect(milestoneById.get('kanto-open')?.previousIds).toContain('indigo-plateau');
     expect(milestoneById.get('red-defeated')?.previousIds).toContain('blue-defeated');
@@ -164,6 +164,21 @@ describe('Pokémon Gold reviewed data', () => {
       new Set(profiles.map((profile) => profile.pokemonId)),
     );
     expect(exclusions.every((entry) => !covered.has(entry.pokemonId))).toBe(true);
+  });
+
+  it('offers the stones of Bill\'s grandfather only on Route 25 in Kanto', () => {
+    const gifts = items.flatMap(item => item.sources).filter(source => source.id.includes('-bills-grand'));
+    expect(gifts.map(source => source.id).sort()).toEqual(['fire-stone', 'leaf-stone', 'thunder-stone', 'water-stone'].map(id => `${id}-bills-grandpa`));
+    expect(gifts.every(source => source.locationId === 'route-25'
+      && JSON.stringify(source.requirements).includes('"kanto-open"'))).toBe(true);
+  });
+
+  it('offers Shuckle by Rock Smash at the four smashable-rock maps', () => {
+    const smash = sources.filter(source => source.details.kind === 'wild' && source.details.method === 'rock-smash');
+    expect(smash.filter(source => source.pokemonId === 'shuckle').map(source => source.locationId))
+      .toEqual(['cianwood-city', 'dark-cave-violet-entrance', 'route-40', 'slowpoke-well-b1f']);
+    expect(smash).toHaveLength(8);
+    expect(exclusions.some(exclusion => exclusion.pokemonId === 'shuckle')).toBe(false);
   });
 
   it('records the ten weighted Bug-Catching Contest encounters and omits the sentinel row', () => {

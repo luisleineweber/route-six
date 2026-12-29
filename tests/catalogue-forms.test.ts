@@ -36,7 +36,7 @@ const kanto = fixture('lets-go-pikachu', 'Kanto');
 
 const path: AcquisitionPath = {
   id: 'field-catch', pokemonId: 'rattata', formId: 'rattata-alola', sourceIds: ['local-rattata'],
-  evolutionIds: [], breedingSteps: [], genders: ['male', 'female'], minimumLevel: 3,
+  evolutionIds: [], breedingSteps: [], genders: ['male', 'female'], minimumLevel: 3, requiredLevel: 3,
   firstMilestoneIds: [], choices: [], claims: [], coProductIds: [],
 };
 
@@ -69,6 +69,15 @@ describe('Catalogue forms', () => {
     expect(html.indexOf('#015')).toBeLessThan(html.indexOf('#025'));
   });
 
+  it('shows the regional form first when the game excludes the base form', () => {
+    const hisui: GameData = { ...fixture('legends-arceus', 'Hisui'), exclusions: [{ pokemonId: 'rattata', formId: null,
+      reason: 'external-connection', explanation: 'Only the regional form lives here.', review }] };
+    const html = render(hisui, null);
+    expect(html).toContain('/pokemon/rattata-alola.png');
+    expect(html).not.toContain('/pokemon/19.png');
+    expect(matchingCataloguePokemon(hisui, 'rattata', []).map(row => row.ids)).toEqual([['rattata-alola', 'rattata']]);
+  });
+
   it('keeps the Kanto default in Let’s Go and searches the alternate name and types', () => {
     expect(render(kanto, null)).toContain('/pokemon/19.png');
     expect(render(kanto, null)).not.toContain('/pokemon/rattata-alola.png');
@@ -94,5 +103,48 @@ describe('Catalogue forms', () => {
     expect(matchingCatalogueSelection(item.ids, snapshot, 'later')).toBe('rattata');
     const [alolan] = matchingCataloguePokemon(kanto, 'rattata', ['dark']);
     expect(matchingCatalogueSelection(alolan.ids, snapshot, 'later')).toBeUndefined();
+  });
+});
+
+describe('catalogue search filters', () => {
+  it('indexes once per game and filters the generation of each form', () => {
+    const game = fixture('sun', 'Alola');
+    let reads = 0;
+    Object.defineProperty(game, 'sources', { get() { reads++; return []; } });
+    expect(matchingCataloguePokemon(game, 'rattata', [], { generation: 7 })[0].ids).toEqual(['rattata-alola']);
+    expect(matchingCataloguePokemon(game, 'rattata', ['dark'], { generation: 1 })).toEqual([]);
+    expect(reads).toBe(1);
+  });
+
+  it('uses the game dex, evolution edges and legendary classification independently', () => {
+    const game = fixture('sun', 'Alola');
+    game.profiles.push({ ...pikachu, pokemonId: 'zapdos', regionalDex: undefined });
+    game.evolutions.push({ id: 'evolve', fromPokemonId: 'rattata', toPokemonId: 'raticate',
+      trigger: 'level-up', minimumLevel: 20, itemId: null, conditions: [], genderTransitions: null,
+      requirements: { kind: 'all', requirements: [] }, coProductIds: [], review });
+    expect(matchingCataloguePokemon(game, 'zapdos', [])).toHaveLength(1);
+    expect(matchingCataloguePokemon(game, 'zapdos', [], { regional: true })).toEqual([]);
+    expect(matchingCataloguePokemon(game, 'zapdos', [], { excludeLegendary: true })).toEqual([]);
+    expect(matchingCataloguePokemon(game, 'rattata', [], { fullyEvolved: true })[0].ids).toEqual(['rattata-alola']);
+  });
+
+  it('matches a new type and a resistance to a team weakness on the same form', () => {
+    const game = fixture('sun', 'Alola');
+    game.typeChart.matrix[2] = [2, 0, 1];
+    const filters = { missingType: true, defensive: true };
+    expect(matchingCataloguePokemon(game, '', [], filters, ['rattata', null]).flatMap(row => row.ids))
+      .toEqual(['rattata-alola']);
+    expect(matchingCataloguePokemon(game, '', [], filters, ['rattata', 'rattata-alola'])).toEqual([]);
+    expect(matchingCataloguePokemon(game, 'rattata', [], { missingType: true }, ['rattata-alola'])).toEqual([]);
+  });
+
+  it('applies checkpoint status and trade restrictions to the same form', () => {
+    const access = { query: snapshot.query, levelLimit: null, entries: {
+      rattata: { ...snapshot.entries.rattata, noTrade: true, message: null, path: null, firstPaths: [] },
+      'rattata-alola': { ...snapshot.entries['rattata-alola'], noTrade: false, message: null, path: null, firstPaths: [] },
+    } };
+    expect(matchingCataloguePokemon(kanto, 'rattata', [], { noTrading: true }, [], access)[0].ids).toEqual(['rattata']);
+    expect(matchingCataloguePokemon(kanto, 'rattata', [], { beforeGym: true }, [], access)[0].ids).toEqual(['rattata-alola']);
+    expect(matchingCataloguePokemon(kanto, 'rattata', [], { noTrading: true, beforeGym: true }, [], access)).toEqual([]);
   });
 });

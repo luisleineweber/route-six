@@ -1,9 +1,15 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { nativeJsonPlugin } from './scripts/native-json-plugin.ts';
 import { searchPlugin } from './scripts/search-plugin.ts';
 
-export default defineConfig({
-  plugins: [react(), searchPlugin()],
+export default defineConfig(({ command }) => ({
+  define: {
+    __AVAILABILITY_FINGERPRINTS__: command === 'build'
+      ? readFileSync('public/availability/fingerprints.json', 'utf8') : '{}',
+  },
+  plugins: [react(), searchPlugin(), ...(process.env.VITEST ? [nativeJsonPlugin()] : [])],
   // The game registry imports every game's data. Prepare the known browser
   // dependencies directly instead of scanning all games and report HTML files.
   optimizeDeps: {
@@ -31,4 +37,4 @@ export default defineConfig({
   // Full game fixtures retain proof caches. Run one at a time so concurrent
   // solver work does not exceed the integration setup time limit.
   test: { environment: 'node', include: ['tests/**/*.test.ts'], maxWorkers: 1 },
-});
+}));

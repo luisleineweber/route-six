@@ -8,7 +8,7 @@ import { PokemonSearch } from '../src/features/progress/PokemonSearch';
 
 const path = (pokemonId: string, sourceId: string, firstMilestoneId: string): AcquisitionPath => ({
   id: 'source-path', pokemonId, sourceIds: [sourceId], evolutionIds: [], breedingSteps: [],
-  genders: ['female'], minimumLevel: 25, firstMilestoneIds: [firstMilestoneId],
+  genders: ['female'], minimumLevel: 25, requiredLevel: 25, firstMilestoneIds: [firstMilestoneId],
   choices: [], claims: [], coProductIds: [],
 });
 

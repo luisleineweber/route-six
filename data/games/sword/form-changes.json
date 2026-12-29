@@ -1,0 +1,582 @@
+[
+  {
+    "id": "swsh-rotom-to-rotom-heat",
+    "pokemonId": "rotom",
+    "fromFormId": null,
+    "toFormId": "rotom-heat",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "rotom-catalog",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-rotom-heat-to-rotom",
+    "pokemonId": "rotom",
+    "fromFormId": "rotom-heat",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "rotom-catalog",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-rotom-to-rotom-wash",
+    "pokemonId": "rotom",
+    "fromFormId": null,
+    "toFormId": "rotom-wash",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "rotom-catalog",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-rotom-wash-to-rotom",
+    "pokemonId": "rotom",
+    "fromFormId": "rotom-wash",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "rotom-catalog",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-rotom-to-rotom-frost",
+    "pokemonId": "rotom",
+    "fromFormId": null,
+    "toFormId": "rotom-frost",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "rotom-catalog",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-rotom-frost-to-rotom",
+    "pokemonId": "rotom",
+    "fromFormId": "rotom-frost",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "rotom-catalog",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-rotom-to-rotom-fan",
+    "pokemonId": "rotom",
+    "fromFormId": null,
+    "toFormId": "rotom-fan",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "rotom-catalog",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-rotom-fan-to-rotom",
+    "pokemonId": "rotom",
+    "fromFormId": "rotom-fan",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "rotom-catalog",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-rotom-to-rotom-mow",
+    "pokemonId": "rotom",
+    "fromFormId": null,
+    "toFormId": "rotom-mow",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "rotom-catalog",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-rotom-mow-to-rotom",
+    "pokemonId": "rotom",
+    "fromFormId": "rotom-mow",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "rotom-catalog",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-kyurem-to-kyurem-black",
+    "pokemonId": "kyurem",
+    "fromFormId": null,
+    "toFormId": "kyurem-black",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "dna-splicers",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "fusionPartnerPokemonId": "zekrom"
+  },
+  {
+    "id": "swsh-kyurem-black-to-kyurem",
+    "pokemonId": "kyurem",
+    "fromFormId": "kyurem-black",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "dna-splicers",
+          "quantity": 1,
+          "consumed": false
+        },
+        {
+          "kind": "capability",
+          "id": "party-space"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-kyurem-to-kyurem-white",
+    "pokemonId": "kyurem",
+    "fromFormId": null,
+    "toFormId": "kyurem-white",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "dna-splicers",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "fusionPartnerPokemonId": "reshiram"
+  },
+  {
+    "id": "swsh-kyurem-white-to-kyurem",
+    "pokemonId": "kyurem",
+    "fromFormId": "kyurem-white",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "dna-splicers",
+          "quantity": 1,
+          "consumed": false
+        },
+        {
+          "kind": "capability",
+          "id": "party-space"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-necrozma-to-necrozma-dusk",
+    "pokemonId": "necrozma",
+    "fromFormId": null,
+    "toFormId": "necrozma-dusk",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "n-solarizer",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "fusionPartnerPokemonId": "solgaleo"
+  },
+  {
+    "id": "swsh-necrozma-dusk-to-necrozma",
+    "pokemonId": "necrozma",
+    "fromFormId": "necrozma-dusk",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "n-solarizer",
+          "quantity": 1,
+          "consumed": false
+        },
+        {
+          "kind": "capability",
+          "id": "party-space"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-necrozma-to-necrozma-dawn",
+    "pokemonId": "necrozma",
+    "fromFormId": null,
+    "toFormId": "necrozma-dawn",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "n-lunarizer",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "fusionPartnerPokemonId": "lunala"
+  },
+  {
+    "id": "swsh-necrozma-dawn-to-necrozma",
+    "pokemonId": "necrozma",
+    "fromFormId": "necrozma-dawn",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "n-lunarizer",
+          "quantity": 1,
+          "consumed": false
+        },
+        {
+          "kind": "capability",
+          "id": "party-space"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-calyrex-to-calyrex-ice",
+    "pokemonId": "calyrex",
+    "fromFormId": null,
+    "toFormId": "calyrex-ice",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "reins-of-unity",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "fusionPartnerPokemonId": "glastrier"
+  },
+  {
+    "id": "swsh-calyrex-ice-to-calyrex",
+    "pokemonId": "calyrex",
+    "fromFormId": "calyrex-ice",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "reins-of-unity",
+          "quantity": 1,
+          "consumed": false
+        },
+        {
+          "kind": "capability",
+          "id": "party-space"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-calyrex-to-calyrex-shadow",
+    "pokemonId": "calyrex",
+    "fromFormId": null,
+    "toFormId": "calyrex-shadow",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "item",
+      "id": "reins-of-unity",
+      "quantity": 1,
+      "consumed": false
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    },
+    "fusionPartnerPokemonId": "spectrier"
+  },
+  {
+    "id": "swsh-calyrex-shadow-to-calyrex",
+    "pokemonId": "calyrex",
+    "fromFormId": "calyrex-shadow",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "reins-of-unity",
+          "quantity": 1,
+          "consumed": false
+        },
+        {
+          "kind": "capability",
+          "id": "party-space"
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-giratina-to-giratina-origin",
+    "pokemonId": "giratina",
+    "fromFormId": null,
+    "toFormId": "giratina-origin",
+    "heldItemId": "griseous-orb",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-giratina-origin-to-giratina",
+    "pokemonId": "giratina",
+    "fromFormId": "giratina-origin",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-zacian-to-zacian-crowned",
+    "pokemonId": "zacian",
+    "fromFormId": null,
+    "toFormId": "zacian-crowned",
+    "heldItemId": "rusted-sword",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-zacian-crowned-to-zacian",
+    "pokemonId": "zacian",
+    "fromFormId": "zacian-crowned",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-zamazenta-to-zamazenta-crowned",
+    "pokemonId": "zamazenta",
+    "fromFormId": null,
+    "toFormId": "zamazenta-crowned",
+    "heldItemId": "rusted-shield",
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-zamazenta-crowned-to-zamazenta",
+    "pokemonId": "zamazenta",
+    "fromFormId": "zamazenta-crowned",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

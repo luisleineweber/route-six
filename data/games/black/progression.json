@@ -800,6 +800,7 @@
     ],
     "locationId": "ns-castle",
     "nextBossId": null,
+    "noNextBossReason": "Ghetsis is the last boss of the main story.",
     "review": {
       "referenceIds": [
         "black-native-story"

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "jubilife-village",
+    "name": "Jubilife Village",
+    "requirements": {
+      "kind": "milestone",
+      "id": "jubilife-village"
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "obsidian-fieldlands",
+    "name": "Obsidian Fieldlands",
+    "requirements": {
+      "kind": "milestone",
+      "id": "entry-trial"
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "crimson-mirelands",
+    "name": "Crimson Mirelands",
+    "requirements": {
+      "kind": "milestone",
+      "id": "crimson-mirelands"
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "cobalt-coastlands",
+    "name": "Cobalt Coastlands",
+    "requirements": {
+      "kind": "milestone",
+      "id": "cobalt-coastlands"
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "coronet-highlands",
+    "name": "Coronet Highlands",
+    "requirements": {
+      "kind": "milestone",
+      "id": "coronet-highlands"
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "alabaster-icelands",
+    "name": "Alabaster Icelands",
+    "requirements": {
+      "kind": "milestone",
+      "id": "alabaster-icelands"
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "temple-of-sinnoh",
+    "name": "Temple of Sinnoh",
+    "requirements": {
+      "kind": "milestone",
+      "id": "mount-coronet"
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "moss-rock",
+    "name": "Moss Rock (Obsidian Fieldlands)",
+    "requirements": {
+      "kind": "milestone",
+      "id": "entry-trial"
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "ice-rock",
+    "name": "Ice Rock (Alabaster Icelands)",
+    "requirements": {
+      "kind": "milestone",
+      "id": "alabaster-icelands"
+    },
+    "review": {
+      "referenceIds": [
+        "la-walkthrough"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  }
+]

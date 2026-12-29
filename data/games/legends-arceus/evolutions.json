@@ -1,0 +1,4131 @@
+[
+  {
+    "id": "la-pikachu-to-raichu",
+    "fromPokemonId": "pikachu",
+    "fromFormId": null,
+    "toPokemonId": "raichu",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "thunder-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "thunder-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-clefairy-to-clefable",
+    "fromPokemonId": "clefairy",
+    "fromFormId": null,
+    "toPokemonId": "clefable",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "moon-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "moon-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-vulpix-to-ninetales",
+    "fromPokemonId": "vulpix",
+    "fromFormId": null,
+    "toPokemonId": "ninetales",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "fire-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "fire-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-zubat-to-golbat",
+    "fromPokemonId": "zubat",
+    "fromFormId": null,
+    "toPokemonId": "golbat",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 22,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-golbat-to-crobat",
+    "fromPokemonId": "golbat",
+    "fromFormId": null,
+    "toPokemonId": "crobat",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-paras-to-parasect",
+    "fromPokemonId": "paras",
+    "fromFormId": null,
+    "toPokemonId": "parasect",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 24,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-psyduck-to-golduck",
+    "fromPokemonId": "psyduck",
+    "fromFormId": null,
+    "toPokemonId": "golduck",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 33,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-abra-to-kadabra",
+    "fromPokemonId": "abra",
+    "fromFormId": null,
+    "toPokemonId": "kadabra",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 16,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-kadabra-to-alakazam",
+    "fromPokemonId": "kadabra",
+    "fromFormId": null,
+    "toPokemonId": "alakazam",
+    "toFormId": null,
+    "trigger": "player-trade",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-kadabra-to-alakazam-2",
+    "fromPokemonId": "kadabra",
+    "fromFormId": null,
+    "toPokemonId": "alakazam",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "linking-cord",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "linking-cord",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-machop-to-machoke",
+    "fromPokemonId": "machop",
+    "fromFormId": null,
+    "toPokemonId": "machoke",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 28,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-machoke-to-machamp",
+    "fromPokemonId": "machoke",
+    "fromFormId": null,
+    "toPokemonId": "machamp",
+    "toFormId": null,
+    "trigger": "player-trade",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-machoke-to-machamp-2",
+    "fromPokemonId": "machoke",
+    "fromFormId": null,
+    "toPokemonId": "machamp",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "linking-cord",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "linking-cord",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-tentacool-to-tentacruel",
+    "fromPokemonId": "tentacool",
+    "fromFormId": null,
+    "toPokemonId": "tentacruel",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-geodude-to-graveler",
+    "fromPokemonId": "geodude",
+    "fromFormId": null,
+    "toPokemonId": "graveler",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 25,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-graveler-to-golem",
+    "fromPokemonId": "graveler",
+    "fromFormId": null,
+    "toPokemonId": "golem",
+    "toFormId": null,
+    "trigger": "player-trade",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-graveler-to-golem-2",
+    "fromPokemonId": "graveler",
+    "fromFormId": null,
+    "toPokemonId": "golem",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "linking-cord",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "linking-cord",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-ponyta-to-rapidash",
+    "fromPokemonId": "ponyta",
+    "fromFormId": null,
+    "toPokemonId": "rapidash",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 40,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-magnemite-to-magneton",
+    "fromPokemonId": "magnemite",
+    "fromFormId": null,
+    "toPokemonId": "magneton",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-magneton-to-magnezone",
+    "fromPokemonId": "magneton",
+    "fromFormId": null,
+    "toPokemonId": "magnezone",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "location",
+        "locationId": "coronet-highlands"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-magneton-to-magnezone-2",
+    "fromPokemonId": "magneton",
+    "fromFormId": null,
+    "toPokemonId": "magnezone",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "thunder-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "thunder-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-gastly-to-haunter",
+    "fromPokemonId": "gastly",
+    "fromFormId": null,
+    "toPokemonId": "haunter",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 25,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-haunter-to-gengar",
+    "fromPokemonId": "haunter",
+    "fromFormId": null,
+    "toPokemonId": "gengar",
+    "toFormId": null,
+    "trigger": "player-trade",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-haunter-to-gengar-2",
+    "fromPokemonId": "haunter",
+    "fromFormId": null,
+    "toPokemonId": "gengar",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "linking-cord",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "linking-cord",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-onix-to-steelix",
+    "fromPokemonId": "onix",
+    "fromFormId": null,
+    "toPokemonId": "steelix",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "metal-coat",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "metal-coat",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-lickitung-to-lickilicky",
+    "fromPokemonId": "lickitung",
+    "fromFormId": null,
+    "toPokemonId": "lickilicky",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "known-move",
+        "moveId": "rollout",
+        "moveName": "Rollout",
+        "learning": [
+          {
+            "kind": "level-up",
+            "level": 34
+          },
+          {
+            "kind": "teach",
+            "minimumLevel": 34,
+            "requirements": {
+              "kind": "capability",
+              "id": "move-reminder"
+            }
+          }
+        ]
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-rhyhorn-to-rhydon",
+    "fromPokemonId": "rhyhorn",
+    "fromFormId": null,
+    "toPokemonId": "rhydon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 42,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-rhydon-to-rhyperior",
+    "fromPokemonId": "rhydon",
+    "fromFormId": null,
+    "toPokemonId": "rhyperior",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "protector",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "protector",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-chansey-to-blissey",
+    "fromPokemonId": "chansey",
+    "fromFormId": null,
+    "toPokemonId": "blissey",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-tangela-to-tangrowth",
+    "fromPokemonId": "tangela",
+    "fromFormId": null,
+    "toPokemonId": "tangrowth",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "known-move",
+        "moveId": "ancient-power",
+        "moveName": "Ancient Power",
+        "learning": [
+          {
+            "kind": "level-up",
+            "level": 34
+          },
+          {
+            "kind": "teach",
+            "minimumLevel": 34,
+            "requirements": {
+              "kind": "capability",
+              "id": "move-reminder"
+            }
+          }
+        ]
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-scyther-to-scizor",
+    "fromPokemonId": "scyther",
+    "fromFormId": null,
+    "toPokemonId": "scizor",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "metal-coat",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "metal-coat",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-scyther-to-kleavor",
+    "fromPokemonId": "scyther",
+    "fromFormId": null,
+    "toPokemonId": "kleavor",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "black-augurite",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "black-augurite",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-electabuzz-to-electivire",
+    "fromPokemonId": "electabuzz",
+    "fromFormId": null,
+    "toPokemonId": "electivire",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "electirizer",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "electirizer",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-magmar-to-magmortar",
+    "fromPokemonId": "magmar",
+    "fromFormId": null,
+    "toPokemonId": "magmortar",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "magmarizer",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "magmarizer",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-magikarp-to-gyarados",
+    "fromPokemonId": "magikarp",
+    "fromFormId": null,
+    "toPokemonId": "gyarados",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 20,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-eevee-to-leafeon",
+    "fromPokemonId": "eevee",
+    "fromFormId": null,
+    "toPokemonId": "leafeon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "location",
+        "locationId": "moss-rock"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-eevee-to-glaceon",
+    "fromPokemonId": "eevee",
+    "fromFormId": null,
+    "toPokemonId": "glaceon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "location",
+        "locationId": "ice-rock"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-eevee-to-jolteon",
+    "fromPokemonId": "eevee",
+    "fromFormId": null,
+    "toPokemonId": "jolteon",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "thunder-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "thunder-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-eevee-to-vaporeon",
+    "fromPokemonId": "eevee",
+    "fromFormId": null,
+    "toPokemonId": "vaporeon",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "water-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "water-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-eevee-to-flareon",
+    "fromPokemonId": "eevee",
+    "fromFormId": null,
+    "toPokemonId": "flareon",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "fire-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "fire-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-eevee-to-leafeon-2",
+    "fromPokemonId": "eevee",
+    "fromFormId": null,
+    "toPokemonId": "leafeon",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "leaf-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "leaf-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-eevee-to-glaceon-2",
+    "fromPokemonId": "eevee",
+    "fromFormId": null,
+    "toPokemonId": "glaceon",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "ice-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "ice-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-eevee-to-sylveon",
+    "fromPokemonId": "eevee",
+    "fromFormId": null,
+    "toPokemonId": "sylveon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      },
+      {
+        "kind": "known-move",
+        "moveId": "baby-doll-eyes",
+        "moveName": "Baby-Doll Eyes",
+        "learning": [
+          {
+            "kind": "level-up",
+            "level": 18
+          },
+          {
+            "kind": "teach",
+            "minimumLevel": 18,
+            "requirements": {
+              "kind": "capability",
+              "id": "move-reminder"
+            }
+          }
+        ]
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-eevee-to-espeon",
+    "fromPokemonId": "eevee",
+    "fromFormId": null,
+    "toPokemonId": "espeon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      },
+      {
+        "kind": "time",
+        "period": "day"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        },
+        {
+          "kind": "capability",
+          "id": "day"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-eevee-to-umbreon",
+    "fromPokemonId": "eevee",
+    "fromFormId": null,
+    "toPokemonId": "umbreon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      },
+      {
+        "kind": "time",
+        "period": "night"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        },
+        {
+          "kind": "capability",
+          "id": "night"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-porygon-to-porygon2",
+    "fromPokemonId": "porygon",
+    "fromFormId": null,
+    "toPokemonId": "porygon2",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "up-grade",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "up-grade",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-cyndaquil-to-quilava",
+    "fromPokemonId": "cyndaquil",
+    "fromFormId": null,
+    "toPokemonId": "quilava",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 17,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-quilava-to-typhlosion-hisui",
+    "fromPokemonId": "quilava",
+    "fromFormId": null,
+    "toPokemonId": "typhlosion",
+    "toFormId": "typhlosion-hisui",
+    "trigger": "level-up",
+    "minimumLevel": 36,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-pichu-to-pikachu",
+    "fromPokemonId": "pichu",
+    "fromFormId": null,
+    "toPokemonId": "pikachu",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-cleffa-to-clefairy",
+    "fromPokemonId": "cleffa",
+    "fromFormId": null,
+    "toPokemonId": "clefairy",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-togepi-to-togetic",
+    "fromPokemonId": "togepi",
+    "fromFormId": null,
+    "toPokemonId": "togetic",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-togetic-to-togekiss",
+    "fromPokemonId": "togetic",
+    "fromFormId": null,
+    "toPokemonId": "togekiss",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "shiny-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "shiny-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-aipom-to-ambipom",
+    "fromPokemonId": "aipom",
+    "fromFormId": null,
+    "toPokemonId": "ambipom",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "known-move",
+        "moveId": "double-hit",
+        "moveName": "Double Hit",
+        "learning": [
+          {
+            "kind": "level-up",
+            "level": 25
+          },
+          {
+            "kind": "teach",
+            "minimumLevel": 25,
+            "requirements": {
+              "kind": "capability",
+              "id": "move-reminder"
+            }
+          }
+        ]
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-yanma-to-yanmega",
+    "fromPokemonId": "yanma",
+    "fromFormId": null,
+    "toPokemonId": "yanmega",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "known-move",
+        "moveId": "ancient-power",
+        "moveName": "Ancient Power",
+        "learning": [
+          {
+            "kind": "level-up",
+            "level": 34
+          },
+          {
+            "kind": "teach",
+            "minimumLevel": 34,
+            "requirements": {
+              "kind": "capability",
+              "id": "move-reminder"
+            }
+          }
+        ]
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-murkrow-to-honchkrow",
+    "fromPokemonId": "murkrow",
+    "fromFormId": null,
+    "toPokemonId": "honchkrow",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "dusk-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "dusk-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-misdreavus-to-mismagius",
+    "fromPokemonId": "misdreavus",
+    "fromFormId": null,
+    "toPokemonId": "mismagius",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "dusk-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "dusk-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-gligar-to-gliscor",
+    "fromPokemonId": "gligar",
+    "fromFormId": null,
+    "toPokemonId": "gliscor",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "razor-fang",
+    "conditions": [
+      {
+        "kind": "time",
+        "period": "night"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "night"
+        },
+        {
+          "kind": "item",
+          "id": "razor-fang",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-sneasel-to-weavile",
+    "fromPokemonId": "sneasel",
+    "fromFormId": null,
+    "toPokemonId": "weavile",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "razor-claw",
+    "conditions": [
+      {
+        "kind": "time",
+        "period": "night"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "night"
+        },
+        {
+          "kind": "item",
+          "id": "razor-claw",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-teddiursa-to-ursaring",
+    "fromPokemonId": "teddiursa",
+    "fromFormId": null,
+    "toPokemonId": "ursaring",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-ursaring-to-ursaluna",
+    "fromPokemonId": "ursaring",
+    "fromFormId": null,
+    "toPokemonId": "ursaluna",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "peat-block",
+    "conditions": [
+      {
+        "kind": "full-moon"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "peat-block",
+          "quantity": 1,
+          "consumed": true
+        },
+        {
+          "kind": "capability",
+          "id": "full-moon"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-swinub-to-piloswine",
+    "fromPokemonId": "swinub",
+    "fromFormId": null,
+    "toPokemonId": "piloswine",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 33,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-piloswine-to-mamoswine",
+    "fromPokemonId": "piloswine",
+    "fromFormId": null,
+    "toPokemonId": "mamoswine",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "known-move",
+        "moveId": "ancient-power",
+        "moveName": "Ancient Power",
+        "learning": [
+          {
+            "kind": "level-up",
+            "level": 34
+          },
+          {
+            "kind": "teach",
+            "minimumLevel": 34,
+            "requirements": {
+              "kind": "capability",
+              "id": "move-reminder"
+            }
+          }
+        ]
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-remoraid-to-octillery",
+    "fromPokemonId": "remoraid",
+    "fromFormId": null,
+    "toPokemonId": "octillery",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 25,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-porygon2-to-porygon-z",
+    "fromPokemonId": "porygon2",
+    "fromFormId": null,
+    "toPokemonId": "porygon-z",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "dubious-disc",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "dubious-disc",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-stantler-to-wyrdeer",
+    "fromPokemonId": "stantler",
+    "fromFormId": null,
+    "toPokemonId": "wyrdeer",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "known-move",
+        "moveId": "psyshield-bash",
+        "moveName": "Psyshield Bash",
+        "learning": [
+          {
+            "kind": "level-up",
+            "level": 21
+          },
+          {
+            "kind": "teach",
+            "minimumLevel": 21,
+            "requirements": {
+              "kind": "capability",
+              "id": "move-reminder"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "move-style",
+        "moveId": "psyshield-bash",
+        "moveName": "Psyshield Bash",
+        "style": "agile",
+        "count": 20
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "move-styles"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-elekid-to-electabuzz",
+    "fromPokemonId": "elekid",
+    "fromFormId": null,
+    "toPokemonId": "electabuzz",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-magby-to-magmar",
+    "fromPokemonId": "magby",
+    "fromFormId": null,
+    "toPokemonId": "magmar",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-wurmple-to-silcoon",
+    "fromPokemonId": "wurmple",
+    "fromFormId": null,
+    "toPokemonId": "silcoon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 7,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "personality",
+        "modulus": 10,
+        "minimum": 0,
+        "maximum": 4
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "personality"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-wurmple-to-cascoon",
+    "fromPokemonId": "wurmple",
+    "fromFormId": null,
+    "toPokemonId": "cascoon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 7,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "personality",
+        "modulus": 10,
+        "minimum": 5,
+        "maximum": 9
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "personality"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-silcoon-to-beautifly",
+    "fromPokemonId": "silcoon",
+    "fromFormId": null,
+    "toPokemonId": "beautifly",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 10,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-cascoon-to-dustox",
+    "fromPokemonId": "cascoon",
+    "fromFormId": null,
+    "toPokemonId": "dustox",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 10,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-ralts-to-kirlia",
+    "fromPokemonId": "ralts",
+    "fromFormId": null,
+    "toPokemonId": "kirlia",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 20,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-kirlia-to-gardevoir",
+    "fromPokemonId": "kirlia",
+    "fromFormId": null,
+    "toPokemonId": "gardevoir",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-kirlia-to-gallade",
+    "fromPokemonId": "kirlia",
+    "fromFormId": null,
+    "toPokemonId": "gallade",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "dawn-stone",
+    "conditions": [],
+    "genderTransitions": [
+      {
+        "from": "male",
+        "to": "male"
+      }
+    ],
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "dawn-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-nosepass-to-probopass",
+    "fromPokemonId": "nosepass",
+    "fromFormId": null,
+    "toPokemonId": "probopass",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "location",
+        "locationId": "coronet-highlands"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-nosepass-to-probopass-2",
+    "fromPokemonId": "nosepass",
+    "fromFormId": null,
+    "toPokemonId": "probopass",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "thunder-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "thunder-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-roselia-to-roserade",
+    "fromPokemonId": "roselia",
+    "fromFormId": null,
+    "toPokemonId": "roserade",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "shiny-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "shiny-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-barboach-to-whiscash",
+    "fromPokemonId": "barboach",
+    "fromFormId": null,
+    "toPokemonId": "whiscash",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-duskull-to-dusclops",
+    "fromPokemonId": "duskull",
+    "fromFormId": null,
+    "toPokemonId": "dusclops",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 37,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-dusclops-to-dusknoir",
+    "fromPokemonId": "dusclops",
+    "fromFormId": null,
+    "toPokemonId": "dusknoir",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "reaper-cloth",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "reaper-cloth",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-snorunt-to-glalie",
+    "fromPokemonId": "snorunt",
+    "fromFormId": null,
+    "toPokemonId": "glalie",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 42,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-snorunt-to-froslass",
+    "fromPokemonId": "snorunt",
+    "fromFormId": null,
+    "toPokemonId": "froslass",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "dawn-stone",
+    "conditions": [],
+    "genderTransitions": [
+      {
+        "from": "female",
+        "to": "female"
+      }
+    ],
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "dawn-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-spheal-to-sealeo",
+    "fromPokemonId": "spheal",
+    "fromFormId": null,
+    "toPokemonId": "sealeo",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 32,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-sealeo-to-walrein",
+    "fromPokemonId": "sealeo",
+    "fromFormId": null,
+    "toPokemonId": "walrein",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 44,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-turtwig-to-grotle",
+    "fromPokemonId": "turtwig",
+    "fromFormId": null,
+    "toPokemonId": "grotle",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 18,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-grotle-to-torterra",
+    "fromPokemonId": "grotle",
+    "fromFormId": null,
+    "toPokemonId": "torterra",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 32,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-chimchar-to-monferno",
+    "fromPokemonId": "chimchar",
+    "fromFormId": null,
+    "toPokemonId": "monferno",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 14,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-monferno-to-infernape",
+    "fromPokemonId": "monferno",
+    "fromFormId": null,
+    "toPokemonId": "infernape",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 36,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-piplup-to-prinplup",
+    "fromPokemonId": "piplup",
+    "fromFormId": null,
+    "toPokemonId": "prinplup",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 16,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-prinplup-to-empoleon",
+    "fromPokemonId": "prinplup",
+    "fromFormId": null,
+    "toPokemonId": "empoleon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 36,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-starly-to-staravia",
+    "fromPokemonId": "starly",
+    "fromFormId": null,
+    "toPokemonId": "staravia",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 14,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-staravia-to-staraptor",
+    "fromPokemonId": "staravia",
+    "fromFormId": null,
+    "toPokemonId": "staraptor",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 34,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-bidoof-to-bibarel",
+    "fromPokemonId": "bidoof",
+    "fromFormId": null,
+    "toPokemonId": "bibarel",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 15,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-kricketot-to-kricketune",
+    "fromPokemonId": "kricketot",
+    "fromFormId": null,
+    "toPokemonId": "kricketune",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 10,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-shinx-to-luxio",
+    "fromPokemonId": "shinx",
+    "fromFormId": null,
+    "toPokemonId": "luxio",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 15,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-luxio-to-luxray",
+    "fromPokemonId": "luxio",
+    "fromFormId": null,
+    "toPokemonId": "luxray",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-budew-to-roselia",
+    "fromPokemonId": "budew",
+    "fromFormId": null,
+    "toPokemonId": "roselia",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      },
+      {
+        "kind": "time",
+        "period": "day"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        },
+        {
+          "kind": "capability",
+          "id": "day"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-cranidos-to-rampardos",
+    "fromPokemonId": "cranidos",
+    "fromFormId": null,
+    "toPokemonId": "rampardos",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-shieldon-to-bastiodon",
+    "fromPokemonId": "shieldon",
+    "fromFormId": null,
+    "toPokemonId": "bastiodon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-burmy-to-wormadam",
+    "fromPokemonId": "burmy",
+    "fromFormId": null,
+    "toPokemonId": "wormadam",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 20,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": [
+      {
+        "from": "female",
+        "to": "female"
+      }
+    ],
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-burmy-to-mothim",
+    "fromPokemonId": "burmy",
+    "fromFormId": null,
+    "toPokemonId": "mothim",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 20,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": [
+      {
+        "from": "male",
+        "to": "male"
+      }
+    ],
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-combee-to-vespiquen",
+    "fromPokemonId": "combee",
+    "fromFormId": null,
+    "toPokemonId": "vespiquen",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 21,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": [
+      {
+        "from": "female",
+        "to": "female"
+      }
+    ],
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-buizel-to-floatzel",
+    "fromPokemonId": "buizel",
+    "fromFormId": null,
+    "toPokemonId": "floatzel",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 26,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-cherubi-to-cherrim",
+    "fromPokemonId": "cherubi",
+    "fromFormId": null,
+    "toPokemonId": "cherrim",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 25,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-shellos-to-gastrodon",
+    "fromPokemonId": "shellos",
+    "fromFormId": null,
+    "toPokemonId": "gastrodon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-drifloon-to-drifblim",
+    "fromPokemonId": "drifloon",
+    "fromFormId": null,
+    "toPokemonId": "drifblim",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 28,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-buneary-to-lopunny",
+    "fromPokemonId": "buneary",
+    "fromFormId": null,
+    "toPokemonId": "lopunny",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-glameow-to-purugly",
+    "fromPokemonId": "glameow",
+    "fromFormId": null,
+    "toPokemonId": "purugly",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 38,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-chingling-to-chimecho",
+    "fromPokemonId": "chingling",
+    "fromFormId": null,
+    "toPokemonId": "chimecho",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      },
+      {
+        "kind": "time",
+        "period": "night"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        },
+        {
+          "kind": "capability",
+          "id": "night"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-stunky-to-skuntank",
+    "fromPokemonId": "stunky",
+    "fromFormId": null,
+    "toPokemonId": "skuntank",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 34,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-bronzor-to-bronzong",
+    "fromPokemonId": "bronzor",
+    "fromFormId": null,
+    "toPokemonId": "bronzong",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 33,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-bonsly-to-sudowoodo",
+    "fromPokemonId": "bonsly",
+    "fromFormId": null,
+    "toPokemonId": "sudowoodo",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "known-move",
+        "moveId": "mimic",
+        "moveName": "Mimic",
+        "learning": [
+          {
+            "kind": "level-up",
+            "level": 29
+          },
+          {
+            "kind": "teach",
+            "minimumLevel": 29,
+            "requirements": {
+              "kind": "capability",
+              "id": "move-reminder"
+            }
+          }
+        ]
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-mime-jr-to-mr-mime",
+    "fromPokemonId": "mime-jr",
+    "fromFormId": null,
+    "toPokemonId": "mr-mime",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "known-move",
+        "moveId": "mimic",
+        "moveName": "Mimic",
+        "learning": [
+          {
+            "kind": "level-up",
+            "level": 25
+          },
+          {
+            "kind": "teach",
+            "minimumLevel": 25,
+            "requirements": {
+              "kind": "capability",
+              "id": "move-reminder"
+            }
+          }
+        ]
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-happiny-to-chansey",
+    "fromPokemonId": "happiny",
+    "fromFormId": null,
+    "toPokemonId": "chansey",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "oval-stone",
+    "conditions": [
+      {
+        "kind": "time",
+        "period": "day"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "day"
+        },
+        {
+          "kind": "item",
+          "id": "oval-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-gible-to-gabite",
+    "fromPokemonId": "gible",
+    "fromFormId": null,
+    "toPokemonId": "gabite",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 24,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-gabite-to-garchomp",
+    "fromPokemonId": "gabite",
+    "fromFormId": null,
+    "toPokemonId": "garchomp",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 48,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-munchlax-to-snorlax",
+    "fromPokemonId": "munchlax",
+    "fromFormId": null,
+    "toPokemonId": "snorlax",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-riolu-to-lucario",
+    "fromPokemonId": "riolu",
+    "fromFormId": null,
+    "toPokemonId": "lucario",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "friendship",
+        "minimum": 160
+      },
+      {
+        "kind": "time",
+        "period": "day"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "friendship"
+        },
+        {
+          "kind": "capability",
+          "id": "day"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-hippopotas-to-hippowdon",
+    "fromPokemonId": "hippopotas",
+    "fromFormId": null,
+    "toPokemonId": "hippowdon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 34,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-skorupi-to-drapion",
+    "fromPokemonId": "skorupi",
+    "fromFormId": null,
+    "toPokemonId": "drapion",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 40,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-croagunk-to-toxicroak",
+    "fromPokemonId": "croagunk",
+    "fromFormId": null,
+    "toPokemonId": "toxicroak",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 37,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-finneon-to-lumineon",
+    "fromPokemonId": "finneon",
+    "fromFormId": null,
+    "toPokemonId": "lumineon",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 31,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-mantyke-to-mantine",
+    "fromPokemonId": "mantyke",
+    "fromFormId": null,
+    "toPokemonId": "mantine",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "party-pokemon",
+        "pokemonId": "remoraid"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-snover-to-abomasnow",
+    "fromPokemonId": "snover",
+    "fromFormId": null,
+    "toPokemonId": "abomasnow",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 40,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-oshawott-to-dewott",
+    "fromPokemonId": "oshawott",
+    "fromFormId": null,
+    "toPokemonId": "dewott",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 17,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-dewott-to-samurott-hisui",
+    "fromPokemonId": "dewott",
+    "fromFormId": null,
+    "toPokemonId": "samurott",
+    "toFormId": "samurott-hisui",
+    "trigger": "level-up",
+    "minimumLevel": 36,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-petilil-to-lilligant-hisui",
+    "fromPokemonId": "petilil",
+    "fromFormId": null,
+    "toPokemonId": "lilligant",
+    "toFormId": "lilligant-hisui",
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "sun-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "sun-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-rufflet-to-braviary-hisui",
+    "fromPokemonId": "rufflet",
+    "fromFormId": null,
+    "toPokemonId": "braviary",
+    "toFormId": "braviary-hisui",
+    "trigger": "level-up",
+    "minimumLevel": 54,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-goomy-to-sliggoo-hisui",
+    "fromPokemonId": "goomy",
+    "fromFormId": null,
+    "toPokemonId": "sliggoo",
+    "toFormId": "sliggoo-hisui",
+    "trigger": "level-up",
+    "minimumLevel": 40,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-bergmite-to-avalugg-hisui",
+    "fromPokemonId": "bergmite",
+    "fromFormId": null,
+    "toPokemonId": "avalugg",
+    "toFormId": "avalugg-hisui",
+    "trigger": "level-up",
+    "minimumLevel": 37,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-rowlet-to-dartrix",
+    "fromPokemonId": "rowlet",
+    "fromFormId": null,
+    "toPokemonId": "dartrix",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": 17,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-dartrix-to-decidueye-hisui",
+    "fromPokemonId": "dartrix",
+    "fromFormId": null,
+    "toPokemonId": "decidueye",
+    "toFormId": "decidueye-hisui",
+    "trigger": "level-up",
+    "minimumLevel": 36,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-vulpix-alola-to-ninetales-alola",
+    "fromPokemonId": "vulpix",
+    "fromFormId": "vulpix-alola",
+    "toPokemonId": "ninetales",
+    "toFormId": "ninetales-alola",
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "ice-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "ice-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-growlithe-hisui-to-arcanine-hisui",
+    "fromPokemonId": "growlithe",
+    "fromFormId": "growlithe-hisui",
+    "toPokemonId": "arcanine",
+    "toFormId": "arcanine-hisui",
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "fire-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "fire-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-voltorb-hisui-to-electrode-hisui",
+    "fromPokemonId": "voltorb",
+    "fromFormId": "voltorb-hisui",
+    "toPokemonId": "electrode",
+    "toFormId": "electrode-hisui",
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "leaf-stone",
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "leaf-stone",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-qwilfish-hisui-to-overqwil",
+    "fromPokemonId": "qwilfish",
+    "fromFormId": "qwilfish-hisui",
+    "toPokemonId": "overqwil",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "known-move",
+        "moveId": "barb-barrage",
+        "moveName": "Barb Barrage",
+        "learning": [
+          {
+            "kind": "level-up",
+            "level": 15
+          },
+          {
+            "kind": "teach",
+            "minimumLevel": 15,
+            "requirements": {
+              "kind": "capability",
+              "id": "move-reminder"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "move-style",
+        "moveId": "barb-barrage",
+        "moveName": "Barb Barrage",
+        "style": "strong",
+        "count": 20
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "move-styles"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-sneasel-hisui-to-sneasler",
+    "fromPokemonId": "sneasel",
+    "fromFormId": "sneasel-hisui",
+    "toPokemonId": "sneasler",
+    "toFormId": null,
+    "trigger": "use-item",
+    "minimumLevel": null,
+    "itemId": "razor-claw",
+    "conditions": [
+      {
+        "kind": "time",
+        "period": "day"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "day"
+        },
+        {
+          "kind": "item",
+          "id": "razor-claw",
+          "quantity": 1,
+          "consumed": true
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-burmy-sandy-to-wormadam-sandy",
+    "fromPokemonId": "burmy",
+    "fromFormId": "burmy-sandy",
+    "toPokemonId": "wormadam",
+    "toFormId": "wormadam-sandy",
+    "trigger": "level-up",
+    "minimumLevel": 20,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": [
+      {
+        "from": "female",
+        "to": "female"
+      }
+    ],
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-burmy-trash-to-wormadam-trash",
+    "fromPokemonId": "burmy",
+    "fromFormId": "burmy-trash",
+    "toPokemonId": "wormadam",
+    "toFormId": "wormadam-trash",
+    "trigger": "level-up",
+    "minimumLevel": 20,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": [
+      {
+        "from": "female",
+        "to": "female"
+      }
+    ],
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-shellos-east-to-gastrodon-east",
+    "fromPokemonId": "shellos",
+    "fromFormId": "shellos-east",
+    "toPokemonId": "gastrodon",
+    "toFormId": "gastrodon-east",
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-basculin-white-striped-to-basculegion",
+    "fromPokemonId": "basculin",
+    "fromFormId": "basculin-white-striped",
+    "toPokemonId": "basculegion",
+    "toFormId": null,
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "recoil-damage",
+        "minimum": 294
+      }
+    ],
+    "genderTransitions": [
+      {
+        "from": "male",
+        "to": "male"
+      }
+    ],
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-basculin-white-striped-to-basculegion-female",
+    "fromPokemonId": "basculin",
+    "fromFormId": "basculin-white-striped",
+    "toPokemonId": "basculegion",
+    "toFormId": "basculegion-female",
+    "trigger": "level-up",
+    "minimumLevel": null,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "recoil-damage",
+        "minimum": 294
+      }
+    ],
+    "genderTransitions": [
+      {
+        "from": "female",
+        "to": "female"
+      }
+    ],
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-zorua-hisui-to-zoroark-hisui",
+    "fromPokemonId": "zorua",
+    "fromFormId": "zorua-hisui",
+    "toPokemonId": "zoroark",
+    "toFormId": "zoroark-hisui",
+    "trigger": "level-up",
+    "minimumLevel": 30,
+    "itemId": null,
+    "conditions": [],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": []
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-sliggoo-hisui-to-goodra-hisui",
+    "fromPokemonId": "sliggoo",
+    "fromFormId": "sliggoo-hisui",
+    "toPokemonId": "goodra",
+    "toFormId": "goodra-hisui",
+    "trigger": "level-up",
+    "minimumLevel": 50,
+    "itemId": null,
+    "conditions": [
+      {
+        "kind": "weather",
+        "weather": "rain"
+      }
+    ],
+    "genderTransitions": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "capability",
+          "id": "rain"
+        }
+      ]
+    },
+    "coProductIds": [],
+    "review": {
+      "referenceIds": [
+        "la-evolutions"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  }
+]

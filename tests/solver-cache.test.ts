@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Attempts } from '../src/domain/availability/attempts';
 import { solve } from '../src/domain/availability/solve';
 import { getAvailability } from '../src/domain/availability';
 import { checkTeam } from '../src/domain/team/check-team';
@@ -66,6 +67,43 @@ describe('Reuse of earlier solved progress', () => {
       expect(paths.some(value => value.id === parent.pathId)).toBe(true);
     }
     expect(JSON.stringify([...earlier.paths.values()])).toBe(before);
+  });
+
+  it('repeats a rule only when access changed or the level limit rose', () => {
+    const earlier = new Attempts();
+    earlier.finish('evolution:treecko', 2, 'open', 15);
+    const later = new Attempts(earlier);
+    expect(later.done('evolution:treecko', 'open', 15)).toBe(2);
+    expect(later.done('evolution:treecko', 'open', 40)).toBe(0);
+    expect(later.done('evolution:treecko', 'other key item', 15)).toBe(0);
+
+    const [parent, partner] = [{ signature: 'a' }, { signature: 'b' }];
+    expect(later.pair('egg', parent, partner, 'open')).toBe(true);
+    expect(later.pair('egg', parent, partner, 'open')).toBe(false);
+    // A sibling context does not contain the proofs of the later context.
+    expect(new Attempts(earlier).pair('egg', parent, partner, 'open')).toBe(true);
+    expect(new Attempts(later).pair('egg', parent, partner, 'open')).toBe(false);
+  });
+
+  it('finds an evolution that a lower level limit blocked in the reused context', () => {
+    const { game } = testGame();
+    const gate = game.milestones.find(row => row.id === 'gate')!;
+    const boss = game.bosses.find(row => row.id === gate.nextBossId)!;
+    boss.highestLevel = 10;
+    const earlier = solve(game, gate, true);
+    expect(earlier.paths.has('grovyle')).toBe(false);
+    const later = solve(game, gate, false, new Set(), 'later', earlier);
+    expect(later.paths.has('grovyle')).toBe(true);
+  });
+
+  it('finds a wild Pokémon that a lower catch limit blocked in the reused context', () => {
+    const { game } = testGame();
+    source(game, 'wild-grovyle', 'grovyle', 12, undefined, { details: { kind: 'static' } });
+    game.game.catchLevelCeilings = [{ milestoneId: null, level: 10 }, { milestoneId: 'gate', level: 20 }];
+    const direct = (context: AccessContext) => context.paths.get('grovyle')?.some(path => path.outputOrigin === 'source:wild-grovyle') ?? false;
+    const earlier = solve(game, game.milestones.find(row => row.id === 'start')!, true);
+    expect(direct(earlier)).toBe(false);
+    expect(direct(solve(game, game.milestones.find(row => row.id === 'gate')!, true, new Set(), 'later', earlier))).toBe(true);
   });
 
   it('does not carry a later optional visit into an earlier query', () => {

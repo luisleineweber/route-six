@@ -78,7 +78,7 @@ describe('team search with equal claims', () => {
   // Both paths claim one evolution stone, but a stone use is shared only by the same individual.
   const path = (gender: 'male' | 'female'): ProofPath => ({
     id: gender, pokemonId: 'a', sourceIds: ['repeatable'], evolutionIds: [], breedingSteps: [], genders: [gender],
-    minimumLevel: 1, firstMilestoneIds: [], choices: [], coProductIds: [], outputOrigin: 'source:repeatable',
+    minimumLevel: 1, requiredLevel: 1, firstMilestoneIds: [], choices: [], coProductIds: [], outputOrigin: 'source:repeatable',
     ancestors: [], conditions: [],
     claims: [{ resourceId: 'source:repeatable', quantity: 1, use: 'retain' }, { resourceId: 'item-source:stone', quantity: 1, use: 'consume' }],
     individuals: [{ origin: 'source:repeatable', gender, stages: [`a:${gender}`], use: 'retain', coProducts: [] }],

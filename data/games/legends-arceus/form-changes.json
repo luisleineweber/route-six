@@ -1,0 +1,50 @@
+[
+  {
+    "id": "la-giratina-origin-to-giratina",
+    "pokemonId": "giratina",
+    "fromFormId": "giratina-origin",
+    "toFormId": null,
+    "heldItemId": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "griseous-core",
+          "quantity": 1,
+          "consumed": false
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "la-giratina-to-giratina-origin",
+    "pokemonId": "giratina",
+    "fromFormId": null,
+    "toFormId": "giratina-origin",
+    "heldItemId": null,
+    "requirements": {
+      "kind": "all",
+      "requirements": [
+        {
+          "kind": "item",
+          "id": "griseous-core",
+          "quantity": 1,
+          "consumed": false
+        }
+      ]
+    },
+    "review": {
+      "referenceIds": [
+        "la-items"
+      ],
+      "checkedOn": "2026-12-09"
+    }
+  }
+]

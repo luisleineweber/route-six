@@ -1,0 +1,174 @@
+[
+  {
+    "id": "roark",
+    "name": "Roark",
+    "kind": "gym",
+    "highestLevel": 14,
+    "badgeNumber": 1,
+    "specialtyTypeId": "rock",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "gardenia",
+    "name": "Gardenia",
+    "kind": "gym",
+    "highestLevel": 22,
+    "badgeNumber": 2,
+    "specialtyTypeId": "grass",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "maylene",
+    "name": "Maylene",
+    "kind": "gym",
+    "highestLevel": 30,
+    "badgeNumber": 3,
+    "specialtyTypeId": "fighting",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "crasher-wake",
+    "name": "Crasher Wake",
+    "kind": "gym",
+    "highestLevel": 30,
+    "badgeNumber": 4,
+    "specialtyTypeId": "water",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "fantina",
+    "name": "Fantina",
+    "kind": "gym",
+    "highestLevel": 36,
+    "badgeNumber": 5,
+    "specialtyTypeId": "ghost",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "byron",
+    "name": "Byron",
+    "kind": "gym",
+    "highestLevel": 39,
+    "badgeNumber": 6,
+    "specialtyTypeId": "steel",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "candice",
+    "name": "Candice",
+    "kind": "gym",
+    "highestLevel": 42,
+    "badgeNumber": 7,
+    "specialtyTypeId": "ice",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "volkner",
+    "name": "Volkner",
+    "kind": "gym",
+    "highestLevel": 49,
+    "badgeNumber": 8,
+    "specialtyTypeId": "electric",
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "aaron",
+    "name": "Aaron",
+    "kind": "elite-four",
+    "highestLevel": 57,
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "bertha",
+    "name": "Bertha",
+    "kind": "elite-four",
+    "highestLevel": 59,
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "flint",
+    "name": "Flint",
+    "kind": "elite-four",
+    "highestLevel": 61,
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "lucian",
+    "name": "Lucian",
+    "kind": "elite-four",
+    "highestLevel": 63,
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "cynthia",
+    "name": "Cynthia",
+    "kind": "champion",
+    "highestLevel": 66,
+    "review": {
+      "referenceIds": [
+        "bdsp-walkthrough"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

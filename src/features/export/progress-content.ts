@@ -39,7 +39,7 @@ export interface ProgressRouteOption {
   evolutionNotes: string[];
 }
 
-function evolutionRequirement(game: GameData, rule: Evolution) {
+export function evolutionRequirement(game: GameData, rule: Evolution) {
   return rule.trigger === 'use-item' ? game.items.find(item => item.id === rule.itemId)!.name
     : rule.trigger === 'player-trade' ? 'Player trade'
     : rule.minimumLevel ? `Lv. ${rule.minimumLevel}` : 'Level up';
@@ -81,7 +81,7 @@ function otherRouteOptions(game: GameData, snapshot: AvailabilitySnapshot, id: s
   for (const pathId of [...ids].sort((a, b) => compareProgressPaths(game, snapshot.paths[a], snapshot.paths[b]))) {
     const path = snapshot.paths[pathId];
     const source = pathSource(game, path);
-    if (source.details.kind !== 'wild' && source.details.kind !== 'overworld') continue;
+    if (source.details.kind !== 'wild' && source.details.kind !== 'overworld' && source.details.kind !== 'hideaway') continue;
     const conditions = encounterLabels(source);
     if (source.locationId === selectedSource.locationId || options.has(source.locationId)) continue;
     const method = sourceMethod(source.details);

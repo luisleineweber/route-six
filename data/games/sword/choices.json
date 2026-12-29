@@ -1,0 +1,79 @@
+[
+  {
+    "id": "swsh-first-partner",
+    "name": "Galar first partner",
+    "options": [
+      "swsh-starter-grookey",
+      "swsh-starter-scorbunny",
+      "swsh-starter-sobble"
+    ],
+    "maximumSelections": 1,
+    "review": {
+      "referenceIds": [
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ioa-gigantamax-starter",
+    "name": "Master Dojo Gigantamax partner",
+    "options": [
+      "swsh-gift-bulbasaur",
+      "swsh-gift-squirtle"
+    ],
+    "maximumSelections": 1,
+    "review": {
+      "referenceIds": [
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ioa-alolan-starter",
+    "name": "Alolan first partner for 100 Alolan Diglett",
+    "options": [
+      "swsh-gift-rowlet",
+      "swsh-gift-litten",
+      "swsh-gift-popplio"
+    ],
+    "maximumSelections": 1,
+    "review": {
+      "referenceIds": [
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ct-regieleki-regidrago",
+    "name": "Split-Decision Ruins legend",
+    "options": [
+      "swsh-static-regieleki",
+      "swsh-static-regidrago"
+    ],
+    "maximumSelections": 1,
+    "review": {
+      "referenceIds": [
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ct-calyrex-steed",
+    "name": "Calyrex’s steed",
+    "options": [
+      "swsh-static-glastrier",
+      "swsh-static-spectrier"
+    ],
+    "maximumSelections": 1,
+    "review": {
+      "referenceIds": [
+        "swsh-special"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

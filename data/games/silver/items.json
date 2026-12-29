@@ -5,7 +5,7 @@
     "sources": [
       {
         "id": "leaf-stone-bills-grandfather",
-        "locationId": "fuchsia-city",
+        "locationId": "wild-route-25",
         "requirements": {
           "kind": "all",
           "requirements": [
@@ -46,7 +46,7 @@
     "sources": [
       {
         "id": "water-stone-bills-grandfather",
-        "locationId": "fuchsia-city",
+        "locationId": "wild-route-25",
         "requirements": {
           "kind": "all",
           "requirements": [
@@ -86,36 +86,8 @@
     "name": "Fire Stone",
     "sources": [
       {
-        "id": "fire-stone-bills-grandfather-growlithe",
-        "locationId": "fuchsia-city",
-        "requirements": {
-          "kind": "all",
-          "requirements": [
-            {
-              "kind": "milestone",
-              "id": "kanto-open"
-            },
-            {
-              "kind": "pokemon",
-              "id": "growlithe",
-              "quantity": 1,
-              "consumed": false
-            }
-          ]
-        },
-        "maxUses": 1,
-        "choice": null,
-        "review": {
-          "referenceIds": [
-            "silver-items",
-            "silver-progression"
-          ],
-          "checkedOn": "2026-10-12"
-        }
-      },
-      {
         "id": "fire-stone-bills-grandfather-vulpix",
-        "locationId": "fuchsia-city",
+        "locationId": "wild-route-25",
         "requirements": {
           "kind": "all",
           "requirements": [
@@ -156,7 +128,7 @@
     "sources": [
       {
         "id": "thunder-stone-bills-grandfather",
-        "locationId": "fuchsia-city",
+        "locationId": "wild-route-25",
         "requirements": {
           "kind": "all",
           "requirements": [

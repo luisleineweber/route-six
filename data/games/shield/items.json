@@ -1,0 +1,3053 @@
+[
+  {
+    "id": "cracked-pot",
+    "name": "Cracked Pot",
+    "sources": [
+      {
+        "id": "swsh-cracked-pot-1",
+        "locationId": "stow-on-side",
+        "requirements": {
+          "kind": "milestone",
+          "id": "stow-on-side"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-cracked-pot-2",
+        "locationId": "stow-on-side",
+        "requirements": {
+          "kind": "milestone",
+          "id": "stow-on-side"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-cracked-pot-3",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-cracked-pot-4",
+        "locationId": "giants-bed",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-cracked-pot-5",
+        "locationId": "giants-bed",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-cracked-pot-6",
+        "locationId": "snowslide-slope",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dawn-stone",
+    "name": "Dawn Stone",
+    "sources": [
+      {
+        "id": "swsh-dawn-stone-1",
+        "locationId": "giants-cap",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dawn-stone-2",
+        "locationId": "lake-of-outrage",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dawn-stone-3",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dawn-stone-4",
+        "locationId": "ballimere-lake",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dawn-stone-5",
+        "locationId": "old-cemetery",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dna-splicers",
+    "name": "DNA Splicers",
+    "sources": [
+      {
+        "id": "swsh-dna-splicers-1",
+        "locationId": "stow-on-side",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "milestone",
+              "id": "stow-on-side"
+            },
+            {
+              "kind": "pokemon",
+              "id": "kyurem",
+              "quantity": 1,
+              "consumed": false
+            }
+          ]
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dragon-scale",
+    "name": "Dragon Scale",
+    "sources": [
+      {
+        "id": "swsh-dragon-scale-1",
+        "locationId": "honeycalm-sea",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dragon-scale-2",
+        "locationId": "insular-sea",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dragon-scale-3",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dragon-scale-4",
+        "locationId": "three-point-pass",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dubious-disc",
+    "name": "Dubious Disc",
+    "sources": [
+      {
+        "id": "swsh-dubious-disc-1",
+        "locationId": "workout-sea",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dubious-disc-2",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "dusk-stone",
+    "name": "Dusk Stone",
+    "sources": [
+      {
+        "id": "swsh-dusk-stone-1",
+        "locationId": "stow-on-side",
+        "requirements": {
+          "kind": "milestone",
+          "id": "stow-on-side"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dusk-stone-2",
+        "locationId": "lake-of-outrage",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dusk-stone-3",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dusk-stone-4",
+        "locationId": "brawlers-cave",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dusk-stone-5",
+        "locationId": "snowslide-slope",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-dusk-stone-6",
+        "locationId": "roaring-sea-caves",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "electirizer",
+    "name": "Electirizer",
+    "sources": [
+      {
+        "id": "swsh-electirizer-1",
+        "locationId": "giants-bed",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-electirizer-2",
+        "locationId": "snowslide-slope",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "everstone",
+    "name": "Everstone",
+    "sources": [
+      {
+        "id": "swsh-everstone-1",
+        "locationId": "turffield",
+        "requirements": {
+          "kind": "milestone",
+          "id": "turffield-gym"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-everstone-2",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-everstone-3",
+        "locationId": "soothing-wetlands",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-everstone-4",
+        "locationId": "challenge-road",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-everstone-5",
+        "locationId": "courageous-cavern",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-everstone-6",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-everstone-7",
+        "locationId": "tunnel-to-the-top",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-everstone-8",
+        "locationId": "giants-foot",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-everstone-9",
+        "locationId": "roaring-sea-caves",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-everstone-10",
+        "locationId": "lakeside-cave",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "fire-stone",
+    "name": "Fire Stone",
+    "sources": [
+      {
+        "id": "swsh-fire-stone-1",
+        "locationId": "motostoke-riverbank",
+        "requirements": {
+          "kind": "milestone",
+          "id": "motostoke"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-fire-stone-2",
+        "locationId": "lake-of-outrage",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-fire-stone-3",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-fire-stone-4",
+        "locationId": "potbottom-desert",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-fire-stone-5",
+        "locationId": "tunnel-to-the-top",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "fossilized-bird",
+    "name": "Fossilized Bird",
+    "sources": [
+      {
+        "id": "swsh-fossilized-bird-digging-duo",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "motostoke-gym"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-special"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "fossilized-dino",
+    "name": "Fossilized Dino",
+    "sources": [
+      {
+        "id": "swsh-fossilized-dino-digging-duo",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "motostoke-gym"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-special"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "fossilized-drake",
+    "name": "Fossilized Drake",
+    "sources": [
+      {
+        "id": "swsh-fossilized-drake-route-6",
+        "locationId": "route-6",
+        "requirements": {
+          "kind": "milestone",
+          "id": "route-6"
+        },
+        "maxUses": 2,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-special"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-fossilized-drake-digging-duo",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "motostoke-gym"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-special"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "fossilized-fish",
+    "name": "Fossilized Fish",
+    "sources": [
+      {
+        "id": "swsh-fossilized-fish-route-6",
+        "locationId": "route-6",
+        "requirements": {
+          "kind": "milestone",
+          "id": "route-6"
+        },
+        "maxUses": 2,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-special"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-fossilized-fish-digging-duo",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "motostoke-gym"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-special"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "full-incense",
+    "name": "Full Incense",
+    "sources": [
+      {
+        "id": "swsh-full-incense-1",
+        "locationId": "hulbury",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hulbury"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "galarica-cuff",
+    "name": "Galarica Cuff",
+    "sources": [
+      {
+        "id": "swsh-galarica-cuff-1",
+        "locationId": "workout-sea",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "galarica-wreath",
+    "name": "Galarica Wreath",
+    "sources": [
+      {
+        "id": "swsh-galarica-wreath-1",
+        "locationId": "roaring-sea-caves",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "griseous-orb",
+    "name": "Griseous Orb",
+    "sources": [
+      {
+        "id": "swsh-griseous-orb-1",
+        "locationId": "stow-on-side",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "milestone",
+              "id": "champion"
+            },
+            {
+              "kind": "pokemon",
+              "id": "giratina",
+              "quantity": 1,
+              "consumed": false
+            }
+          ]
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "ice-stone",
+    "name": "Ice Stone",
+    "sources": [
+      {
+        "id": "swsh-ice-stone-1",
+        "locationId": "route-9",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-ice-stone-2",
+        "locationId": "lake-of-outrage",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-ice-stone-3",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-ice-stone-4",
+        "locationId": "path-to-the-peak",
+        "requirements": {
+          "kind": "capability",
+          "id": "ct-calyrex"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-ice-stone-5",
+        "locationId": "slippery-slope",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-ice-stone-6",
+        "locationId": "snowslide-slope",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-ice-stone-7",
+        "locationId": "path-to-the-peak",
+        "requirements": {
+          "kind": "capability",
+          "id": "ct-calyrex"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "kings-rock",
+    "name": "King’s Rock",
+    "sources": [
+      {
+        "id": "swsh-kings-rock-1",
+        "locationId": "route-8",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-kings-rock-2",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-kings-rock-3",
+        "locationId": "crown-shrine",
+        "requirements": {
+          "kind": "capability",
+          "id": "ct-calyrex"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-kings-rock-4",
+        "locationId": "snowslide-slope",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "lax-incense",
+    "name": "Lax Incense",
+    "sources": [
+      {
+        "id": "swsh-lax-incense-1",
+        "locationId": "hulbury",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hulbury"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "leaf-stone",
+    "name": "Leaf Stone",
+    "sources": [
+      {
+        "id": "swsh-leaf-stone-1",
+        "locationId": "turffield",
+        "requirements": {
+          "kind": "milestone",
+          "id": "turffield-gym"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-leaf-stone-2",
+        "locationId": "lake-of-outrage",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-leaf-stone-3",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-leaf-stone-4",
+        "locationId": "forest-of-focus",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-leaf-stone-5",
+        "locationId": "ballimere-lake",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "luck-incense",
+    "name": "Luck Incense",
+    "sources": [
+      {
+        "id": "swsh-luck-incense-1",
+        "locationId": "hulbury",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hulbury"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "magmarizer",
+    "name": "Magmarizer",
+    "sources": [
+      {
+        "id": "swsh-magmarizer-1",
+        "locationId": "tunnel-to-the-top",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-magmarizer-2",
+        "locationId": "snowslide-slope",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "metal-coat",
+    "name": "Metal Coat",
+    "sources": [
+      {
+        "id": "swsh-metal-coat-1",
+        "locationId": "stow-on-side",
+        "requirements": {
+          "kind": "milestone",
+          "id": "stow-on-side"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-metal-coat-2",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-metal-coat-3",
+        "locationId": "stow-on-side",
+        "requirements": {
+          "kind": "milestone",
+          "id": "stow-on-side"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-metal-coat-4",
+        "locationId": "challenge-road",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-metal-coat-5",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-metal-coat-6",
+        "locationId": "giants-bed",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "moon-stone",
+    "name": "Moon Stone",
+    "sources": [
+      {
+        "id": "swsh-moon-stone-1",
+        "locationId": "dusty-bowl",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-moon-stone-2",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-moon-stone-3",
+        "locationId": "brawlers-cave",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-moon-stone-4",
+        "locationId": "tunnel-to-the-top",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-moon-stone-5",
+        "locationId": "tunnel-to-the-top",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "n-lunarizer",
+    "name": "N-Lunarizer",
+    "sources": [
+      {
+        "id": "swsh-n-lunarizer-1",
+        "locationId": "stow-on-side",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "milestone",
+              "id": "stow-on-side"
+            },
+            {
+              "kind": "pokemon",
+              "id": "necrozma",
+              "quantity": 1,
+              "consumed": false
+            }
+          ]
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "n-solarizer",
+    "name": "N-Solarizer",
+    "sources": [
+      {
+        "id": "swsh-n-solarizer-1",
+        "locationId": "stow-on-side",
+        "requirements": {
+          "kind": "all",
+          "requirements": [
+            {
+              "kind": "milestone",
+              "id": "stow-on-side"
+            },
+            {
+              "kind": "pokemon",
+              "id": "necrozma",
+              "quantity": 1,
+              "consumed": false
+            }
+          ]
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "odd-incense",
+    "name": "Odd Incense",
+    "sources": [
+      {
+        "id": "swsh-odd-incense-1",
+        "locationId": "hulbury",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hulbury"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-odd-incense-2",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-odd-incense-3",
+        "locationId": "slippery-slope",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "oval-stone",
+    "name": "Oval Stone",
+    "sources": [
+      {
+        "id": "swsh-oval-stone-1",
+        "locationId": "soothing-wetlands",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-oval-stone-2",
+        "locationId": "courageous-cavern",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-oval-stone-3",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "poke-ball",
+    "name": "Poké Ball",
+    "sources": [
+      {
+        "id": "swsh-poke-ball-wedgehurst",
+        "locationId": "wedgehurst",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wedgehurst"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-walkthrough"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "prism-scale",
+    "name": "Prism Scale",
+    "sources": [
+      {
+        "id": "swsh-prism-scale-1",
+        "locationId": "route-2",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wedgehurst"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-prism-scale-2",
+        "locationId": "south-lake-miloch",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-prism-scale-3",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-prism-scale-4",
+        "locationId": "ballimere-lake",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-prism-scale-5",
+        "locationId": "frigid-sea",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "protector",
+    "name": "Protector",
+    "sources": [
+      {
+        "id": "swsh-protector-1",
+        "locationId": "route-9",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-protector-2",
+        "locationId": "stow-on-side",
+        "requirements": {
+          "kind": "milestone",
+          "id": "stow-on-side"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-protector-3",
+        "locationId": "potbottom-desert",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-protector-4",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "razor-claw",
+    "name": "Razor Claw",
+    "sources": [
+      {
+        "id": "swsh-razor-claw-1",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-razor-claw-2",
+        "locationId": "giants-bed",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-razor-claw-3",
+        "locationId": "tunnel-to-the-top",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-razor-claw-4",
+        "locationId": "roaring-sea-caves",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "reaper-cloth",
+    "name": "Reaper Cloth",
+    "sources": [
+      {
+        "id": "swsh-reaper-cloth-1",
+        "locationId": "hammerlocke",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hammerlocke-gym"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-reaper-cloth-2",
+        "locationId": "stow-on-side",
+        "requirements": {
+          "kind": "milestone",
+          "id": "stow-on-side"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-reaper-cloth-3",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "reins-of-unity",
+    "name": "Reins of Unity",
+    "sources": [
+      {
+        "id": "swsh-reins-of-unity-1",
+        "locationId": "freezington",
+        "requirements": {
+          "kind": "capability",
+          "id": "ct-calyrex"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rock-incense",
+    "name": "Rock Incense",
+    "sources": [
+      {
+        "id": "swsh-rock-incense-1",
+        "locationId": "hulbury",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hulbury"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rose-incense",
+    "name": "Rose Incense",
+    "sources": [
+      {
+        "id": "swsh-rose-incense-1",
+        "locationId": "hulbury",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hulbury"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rotom-catalog",
+    "name": "Rotom Catalog",
+    "sources": [
+      {
+        "id": "swsh-rotom-catalog-1",
+        "locationId": "wyndon",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wyndon"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rusted-shield",
+    "name": "Rusted Shield",
+    "sources": [
+      {
+        "id": "swsh-rusted-shield-tower-summit",
+        "locationId": "tower-summit",
+        "requirements": {
+          "kind": "milestone",
+          "id": "post-game"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "rusted-sword",
+    "name": "Rusted Sword",
+    "sources": [],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "sachet",
+    "name": "Sachet",
+    "sources": [
+      {
+        "id": "swsh-sachet-1",
+        "locationId": "hammerlocke",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hammerlocke-gym"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-sachet-2",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "sea-incense",
+    "name": "Sea Incense",
+    "sources": [
+      {
+        "id": "swsh-sea-incense-1",
+        "locationId": "hulbury",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hulbury"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-sea-incense-2",
+        "locationId": "loop-lagoon",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-sea-incense-3",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "shiny-stone",
+    "name": "Shiny Stone",
+    "sources": [
+      {
+        "id": "swsh-shiny-stone-1",
+        "locationId": "route-8",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-shiny-stone-2",
+        "locationId": "lake-of-outrage",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-shiny-stone-3",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-shiny-stone-4",
+        "locationId": "potbottom-desert",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-shiny-stone-5",
+        "locationId": "lakeside-cave",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-shiny-stone-6",
+        "locationId": "roaring-sea-caves",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "strawberry-sweet",
+    "name": "Strawberry Sweet",
+    "sources": [
+      {
+        "id": "swsh-strawberry-sweet-1",
+        "locationId": "hammerlocke",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hammerlocke-gym"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-strawberry-sweet-2",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-strawberry-sweet-3",
+        "locationId": "snowslide-slope",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "sun-stone",
+    "name": "Sun Stone",
+    "sources": [
+      {
+        "id": "swsh-sun-stone-1",
+        "locationId": "fields-of-honor",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-sun-stone-2",
+        "locationId": "potbottom-desert",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-sun-stone-3",
+        "locationId": "ballimere-lake",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "sweet-apple",
+    "name": "Sweet Apple",
+    "sources": [
+      {
+        "id": "swsh-sweet-apple-1",
+        "locationId": "hammerlocke",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hammerlocke-gym"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-sweet-apple-2",
+        "locationId": "axews-eye",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-sweet-apple-3",
+        "locationId": "soothing-wetlands",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-sweet-apple-4",
+        "locationId": "loop-lagoon",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "tart-apple",
+    "name": "Tart Apple",
+    "sources": [
+      {
+        "id": "swsh-tart-apple-1",
+        "locationId": "soothing-wetlands",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-tart-apple-2",
+        "locationId": "loop-lagoon",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "thunder-stone",
+    "name": "Thunder Stone",
+    "sources": [
+      {
+        "id": "swsh-thunder-stone-1",
+        "locationId": "north-lake-miloch",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-thunder-stone-2",
+        "locationId": "lake-of-outrage",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-thunder-stone-3",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-thunder-stone-4",
+        "locationId": "three-point-pass",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "up-grade",
+    "name": "Upgrade",
+    "sources": [
+      {
+        "id": "swsh-up-grade-1",
+        "locationId": "training-lowlands",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-up-grade-2",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "water-stone",
+    "name": "Water Stone",
+    "sources": [
+      {
+        "id": "swsh-water-stone-1",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": 1,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-water-stone-2",
+        "locationId": "lake-of-outrage",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-water-stone-3",
+        "locationId": "bridge-field",
+        "requirements": {
+          "kind": "milestone",
+          "id": "wild-area"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-water-stone-4",
+        "locationId": "courageous-cavern",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-water-stone-5",
+        "locationId": "roaring-sea-caves",
+        "requirements": {
+          "kind": "capability",
+          "id": "crown-tundra"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "wave-incense",
+    "name": "Wave Incense",
+    "sources": [
+      {
+        "id": "swsh-wave-incense-1",
+        "locationId": "hulbury",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hulbury"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "whipped-dream",
+    "name": "Whipped Dream",
+    "sources": [
+      {
+        "id": "swsh-whipped-dream-1",
+        "locationId": "hammerlocke",
+        "requirements": {
+          "kind": "milestone",
+          "id": "hammerlocke-gym"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      },
+      {
+        "id": "swsh-whipped-dream-2",
+        "locationId": "master-dojo",
+        "requirements": {
+          "kind": "capability",
+          "id": "isle-of-armor"
+        },
+        "maxUses": null,
+        "choice": null,
+        "review": {
+          "referenceIds": [
+            "swsh-items"
+          ],
+          "checkedOn": "2026-12-08"
+        }
+      }
+    ],
+    "review": {
+      "referenceIds": [
+        "swsh-items"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

@@ -22,9 +22,18 @@ const sourceMethodNames = {
   'hidden-grotto': 'Hidden Grotto', 'white-forest': 'White Forest resident',
   sos: 'SOS Battle', 'island-scan': 'Island Scan', fishing: 'Fishing', 'fishing-spots': 'Fishing at a bubbling spot',
   'berry-piles': 'Berry pile', ambush: 'Ambush encounter', 'poke-pelago': 'Poké Pelago',
+  symbol: 'Visible in the overworld', 'water-symbol': 'Visible on water', 'hidden-grass': 'Hidden in tall grass',
+  wanderer: 'Strong wanderer', 'shaking-tree': 'Shaking tree', 'dynamax-adventure': 'Dynamax Adventure',
+  landmark: 'Shaking tree or ore deposit', 'space-time-distortion': 'Space-time distortion',
+  'massive-mass-outbreak': 'Massive mass outbreak',
 } as const;
 
 export function sourceMethod(details: SourceDetails) {
+  if (details.kind === 'hideaway') return { name: `Hideaway · ${details.pool}`, iconSrc: null };
+  if (details.kind === 'max-raid') {
+    const stars = details.stars.length > 1 ? `${details.stars[0]}–${details.stars.at(-1)}★` : `${details.stars[0]}★`;
+    return { name: `Max Raid · ${stars}${details.rare ? ' · rare beam' : ''}${details.gigantamax ? ' · Gigantamax' : ''}`, iconSrc: null };
+  }
   if (details.kind === 'overworld') {
     const terrain = { land: 'On land', air: 'In the air', water: 'On water' }[details.habitat];
     return { name: details.rare ? `Rare spawn · ${terrain.toLowerCase()}` : terrain,

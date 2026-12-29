@@ -24,6 +24,7 @@ export function createGameLoader(loaders: Readonly<Record<string, () => Promise<
         recordId: game?.game?.id ?? null, fieldPath: `data/games/${gameId}/game.json/id`, message: 'Game ID does not match its registry entry.',
       }] } };
       loaded.set(gameId, game);
+      if (loaded.size > 3) loaded.delete(loaded.keys().next().value!);
       return { ok: true, value: game };
     } catch (error) {
       return { ok: false, error: { code: 'load-failed', gameId, message: error instanceof Error ? error.message : String(error) } };
@@ -33,7 +34,11 @@ export function createGameLoader(loaders: Readonly<Record<string, () => Promise<
   return async function loadGame(gameId: string): Promise<Result<GameData, GameLoadError>> {
     if (!Object.hasOwn(loaders, gameId)) return { ok: false, error: { code: 'unknown-game', gameId } };
     const game = loaded.get(gameId);
-    if (game) return { ok: true, value: game };
+    if (game) {
+      loaded.delete(gameId);
+      loaded.set(gameId, game);
+      return { ok: true, value: game };
+    }
     const current = pending.get(gameId);
     if (current) return current;
     const request = read(gameId);
@@ -44,3 +49,12 @@ export function createGameLoader(loaders: Readonly<Record<string, () => Promise<
 }
 
 export const loadGame = createGameLoader(gameLoaders);
+
+// Development and server rendering can use the maintained modules directly.
+export const loadCatalogue = import.meta.env?.PROD && !import.meta.env.SSR
+  ? createGameLoader(Object.fromEntries(Object.keys(gameLoaders).map(id => [id, async () => {
+    const response = await fetch(`${import.meta.env.BASE_URL}catalogues/${id}.json`);
+    if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
+    return response.json();
+  }])))
+  : loadGame;

@@ -85,6 +85,8 @@ describe('focus after a swap', () => {
       click(button(`Add ${name} to team`, catalogue));
     }
 
+    // Pikachu is the first card after the first batch. Without scrolling, the button loads the next one.
+    click(catalogue.querySelector<HTMLButtonElement>('.catalogue-more')!);
     click(button('Swap Pikachu (Partner) into team', catalogue));
     click(button('Replace Charizard in slot 6', document.querySelector('.swap-dialog')!));
     expect(document.querySelector('.team-slot:nth-child(6)')?.getAttribute('aria-label'))

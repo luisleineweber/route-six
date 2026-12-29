@@ -52,7 +52,7 @@
       ],
       "checkedOn": "2026-10-12"
     },
-    "nextBossId": null
+    "nextBossId": "falkner"
   },
   {
     "id": "cherrygrove-city",
@@ -89,7 +89,7 @@
       ],
       "checkedOn": "2026-10-12"
     },
-    "nextBossId": null
+    "nextBossId": "falkner"
   },
   {
     "id": "route-30",
@@ -165,7 +165,7 @@
       ],
       "checkedOn": "2026-10-12"
     },
-    "nextBossId": null
+    "nextBossId": "bugsy"
   },
   {
     "id": "azalea-town",
@@ -276,7 +276,7 @@
       ],
       "checkedOn": "2026-10-12"
     },
-    "nextBossId": null
+    "nextBossId": "morty"
   },
   {
     "id": "roaming-beasts-released",
@@ -427,7 +427,7 @@
       ],
       "checkedOn": "2026-10-12"
     },
-    "nextBossId": null
+    "nextBossId": "will"
   },
   {
     "id": "initial-route-27",
@@ -446,7 +446,7 @@
       ],
       "checkedOn": "2026-10-12"
     },
-    "nextBossId": null
+    "nextBossId": "will"
   },
   {
     "id": "indigo-plateau",
@@ -1318,7 +1318,7 @@
       ],
       "checkedOn": "2026-10-12"
     },
-    "nextBossId": null
+    "nextBossId": "pryce"
   },
   {
     "id": "initial-route-45",
@@ -1337,6 +1337,6 @@
       ],
       "checkedOn": "2026-10-12"
     },
-    "nextBossId": null
+    "nextBossId": "pryce"
   }
 ]

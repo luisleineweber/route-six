@@ -1,0 +1,5342 @@
+[
+  {
+    "id": "swsh-breed-bulbasaur",
+    "parentPokemonIds": [
+      "bulbasaur",
+      "ivysaur",
+      "venusaur"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "bulbasaur"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-charmander",
+    "parentPokemonIds": [
+      "charizard",
+      "charmander",
+      "charmeleon"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "charmander"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-squirtle",
+    "parentPokemonIds": [
+      "blastoise",
+      "squirtle",
+      "wartortle"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "squirtle"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-caterpie",
+    "parentPokemonIds": [
+      "butterfree",
+      "caterpie",
+      "metapod"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "caterpie"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sandshrew",
+    "parentPokemonIds": [
+      "sandshrew",
+      "sandslash"
+    ],
+    "parentFormIds": [
+      "sandshrew-alola",
+      "sandslash-alola"
+    ],
+    "offspringPokemonIds": [
+      "sandshrew"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sandshrew-alola-everstone",
+    "parentPokemonIds": [],
+    "parentFormIds": [
+      "sandshrew-alola",
+      "sandslash-alola"
+    ],
+    "offspringPokemonIds": [
+      "sandshrew-alola"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-nidoran-f",
+    "parentPokemonIds": [
+      "nidoran-f"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "nidoran-f",
+      "nidoran-m"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-nidoran-m",
+    "parentPokemonIds": [
+      "nidoking",
+      "nidoran-m",
+      "nidorino"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "nidoran-m"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-vulpix",
+    "parentPokemonIds": [
+      "ninetales",
+      "vulpix"
+    ],
+    "parentFormIds": [
+      "ninetales-alola",
+      "vulpix-alola"
+    ],
+    "offspringPokemonIds": [
+      "vulpix"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-vulpix-alola-everstone",
+    "parentPokemonIds": [],
+    "parentFormIds": [
+      "ninetales-alola",
+      "vulpix-alola"
+    ],
+    "offspringPokemonIds": [
+      "vulpix-alola"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-zubat",
+    "parentPokemonIds": [
+      "crobat",
+      "golbat",
+      "zubat"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "zubat"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-oddish",
+    "parentPokemonIds": [
+      "bellossom",
+      "gloom",
+      "oddish",
+      "vileplume"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "oddish"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-diglett",
+    "parentPokemonIds": [
+      "diglett",
+      "dugtrio"
+    ],
+    "parentFormIds": [
+      "diglett-alola",
+      "dugtrio-alola"
+    ],
+    "offspringPokemonIds": [
+      "diglett"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-diglett-alola-everstone",
+    "parentPokemonIds": [],
+    "parentFormIds": [
+      "diglett-alola",
+      "dugtrio-alola"
+    ],
+    "offspringPokemonIds": [
+      "diglett-alola"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-meowth-galar",
+    "parentPokemonIds": [
+      "meowth",
+      "perrserker",
+      "persian"
+    ],
+    "parentFormIds": [
+      "meowth-alola",
+      "meowth-galar",
+      "persian-alola"
+    ],
+    "offspringPokemonIds": [
+      "meowth-galar"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-meowth-everstone",
+    "parentPokemonIds": [
+      "meowth",
+      "persian"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "meowth"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-meowth-alola-everstone",
+    "parentPokemonIds": [],
+    "parentFormIds": [
+      "meowth-alola",
+      "persian-alola"
+    ],
+    "offspringPokemonIds": [
+      "meowth-alola"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-psyduck",
+    "parentPokemonIds": [
+      "golduck",
+      "psyduck"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "psyduck"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-growlithe",
+    "parentPokemonIds": [
+      "arcanine",
+      "growlithe"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "growlithe"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-poliwag",
+    "parentPokemonIds": [
+      "politoed",
+      "poliwag",
+      "poliwhirl",
+      "poliwrath"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "poliwag"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-abra",
+    "parentPokemonIds": [
+      "abra",
+      "alakazam",
+      "kadabra"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "abra"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-machop",
+    "parentPokemonIds": [
+      "machamp",
+      "machoke",
+      "machop"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "machop"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-tentacool",
+    "parentPokemonIds": [
+      "tentacool",
+      "tentacruel"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "tentacool"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-ponyta-galar",
+    "parentPokemonIds": [
+      "ponyta",
+      "rapidash"
+    ],
+    "parentFormIds": [
+      "ponyta-galar",
+      "rapidash-galar"
+    ],
+    "offspringPokemonIds": [
+      "ponyta-galar"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-ponyta-everstone",
+    "parentPokemonIds": [
+      "ponyta",
+      "rapidash"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "ponyta"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-slowpoke-galar",
+    "parentPokemonIds": [
+      "slowbro",
+      "slowking",
+      "slowpoke"
+    ],
+    "parentFormIds": [
+      "slowbro-galar",
+      "slowking-galar",
+      "slowpoke-galar"
+    ],
+    "offspringPokemonIds": [
+      "slowpoke-galar"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-slowpoke-everstone",
+    "parentPokemonIds": [
+      "slowbro",
+      "slowking",
+      "slowpoke"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "slowpoke"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-magnemite",
+    "parentPokemonIds": [
+      "magnemite",
+      "magneton",
+      "magnezone"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "magnemite"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-farfetchd-galar",
+    "parentPokemonIds": [
+      "farfetchd",
+      "sirfetchd"
+    ],
+    "parentFormIds": [
+      "farfetchd-galar"
+    ],
+    "offspringPokemonIds": [
+      "farfetchd-galar"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-farfetchd-everstone",
+    "parentPokemonIds": [
+      "farfetchd"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "farfetchd"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-shellder",
+    "parentPokemonIds": [
+      "cloyster",
+      "shellder"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "shellder"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-gastly",
+    "parentPokemonIds": [
+      "gastly",
+      "gengar",
+      "haunter"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "gastly"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-onix",
+    "parentPokemonIds": [
+      "onix",
+      "steelix"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "onix"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-krabby",
+    "parentPokemonIds": [
+      "kingler",
+      "krabby"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "krabby"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-exeggcute",
+    "parentPokemonIds": [
+      "exeggcute",
+      "exeggutor"
+    ],
+    "parentFormIds": [
+      "exeggutor-alola"
+    ],
+    "offspringPokemonIds": [
+      "exeggcute"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-cubone",
+    "parentPokemonIds": [
+      "cubone",
+      "marowak"
+    ],
+    "parentFormIds": [
+      "marowak-alola"
+    ],
+    "offspringPokemonIds": [
+      "cubone"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-lickitung",
+    "parentPokemonIds": [
+      "lickilicky",
+      "lickitung"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "lickitung"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-koffing",
+    "parentPokemonIds": [
+      "koffing",
+      "weezing"
+    ],
+    "parentFormIds": [
+      "weezing-galar"
+    ],
+    "offspringPokemonIds": [
+      "koffing"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-rhyhorn",
+    "parentPokemonIds": [
+      "rhydon",
+      "rhyhorn",
+      "rhyperior"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "rhyhorn"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-chansey",
+    "parentPokemonIds": [
+      "blissey",
+      "chansey"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "chansey"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-happiny-incense",
+    "parentPokemonIds": [
+      "blissey",
+      "chansey"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "happiny"
+    ],
+    "requiredHeldItemId": "luck-incense",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-tangela",
+    "parentPokemonIds": [
+      "tangela",
+      "tangrowth"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "tangela"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-kangaskhan",
+    "parentPokemonIds": [
+      "kangaskhan"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "kangaskhan"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-horsea",
+    "parentPokemonIds": [
+      "horsea",
+      "kingdra",
+      "seadra"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "horsea"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-goldeen",
+    "parentPokemonIds": [
+      "goldeen",
+      "seaking"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "goldeen"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-staryu",
+    "parentPokemonIds": [
+      "starmie",
+      "staryu"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "staryu"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-mr-mime-galar",
+    "parentPokemonIds": [
+      "mr-mime",
+      "mr-rime"
+    ],
+    "parentFormIds": [
+      "mr-mime-galar"
+    ],
+    "offspringPokemonIds": [
+      "mr-mime-galar"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-mr-mime-everstone",
+    "parentPokemonIds": [
+      "mr-mime"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "mr-mime"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-mime-jr-incense",
+    "parentPokemonIds": [
+      "mr-mime",
+      "mr-rime"
+    ],
+    "parentFormIds": [
+      "mr-mime-galar"
+    ],
+    "offspringPokemonIds": [
+      "mime-jr"
+    ],
+    "requiredHeldItemId": "odd-incense",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-scyther",
+    "parentPokemonIds": [
+      "scizor",
+      "scyther"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "scyther"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-pinsir",
+    "parentPokemonIds": [
+      "pinsir"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "pinsir"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-tauros",
+    "parentPokemonIds": [
+      "tauros"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "tauros"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-magikarp",
+    "parentPokemonIds": [
+      "gyarados",
+      "magikarp"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "magikarp"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-lapras",
+    "parentPokemonIds": [
+      "lapras"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "lapras"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-eevee",
+    "parentPokemonIds": [
+      "eevee",
+      "espeon",
+      "flareon",
+      "glaceon",
+      "jolteon",
+      "leafeon",
+      "sylveon",
+      "umbreon",
+      "vaporeon"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "eevee"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-porygon",
+    "parentPokemonIds": [
+      "porygon",
+      "porygon-z",
+      "porygon2"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "porygon"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-omanyte",
+    "parentPokemonIds": [
+      "omanyte",
+      "omastar"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "omanyte"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-kabuto",
+    "parentPokemonIds": [
+      "kabuto",
+      "kabutops"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "kabuto"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-aerodactyl",
+    "parentPokemonIds": [
+      "aerodactyl"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "aerodactyl"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-snorlax",
+    "parentPokemonIds": [
+      "snorlax"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "snorlax"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-munchlax-incense",
+    "parentPokemonIds": [
+      "snorlax"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "munchlax"
+    ],
+    "requiredHeldItemId": "full-incense",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-dratini",
+    "parentPokemonIds": [
+      "dragonair",
+      "dragonite",
+      "dratini"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "dratini"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-hoothoot",
+    "parentPokemonIds": [
+      "hoothoot",
+      "noctowl"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "hoothoot"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-chinchou",
+    "parentPokemonIds": [
+      "chinchou",
+      "lanturn"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "chinchou"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-pichu",
+    "parentPokemonIds": [
+      "pikachu",
+      "raichu"
+    ],
+    "parentFormIds": [
+      "raichu-alola"
+    ],
+    "offspringPokemonIds": [
+      "pichu"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-cleffa",
+    "parentPokemonIds": [
+      "clefable",
+      "clefairy"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "cleffa"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-igglybuff",
+    "parentPokemonIds": [
+      "jigglypuff",
+      "wigglytuff"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "igglybuff"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-togepi",
+    "parentPokemonIds": [
+      "togekiss",
+      "togetic"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "togepi"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-natu",
+    "parentPokemonIds": [
+      "natu",
+      "xatu"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "natu"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-marill",
+    "parentPokemonIds": [
+      "azumarill",
+      "marill"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "marill"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-azurill-incense",
+    "parentPokemonIds": [
+      "azumarill",
+      "marill"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "azurill"
+    ],
+    "requiredHeldItemId": "sea-incense",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sudowoodo",
+    "parentPokemonIds": [
+      "sudowoodo"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "sudowoodo"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-bonsly-incense",
+    "parentPokemonIds": [
+      "sudowoodo"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "bonsly"
+    ],
+    "requiredHeldItemId": "rock-incense",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-wooper",
+    "parentPokemonIds": [
+      "quagsire",
+      "wooper"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "wooper"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-wobbuffet",
+    "parentPokemonIds": [
+      "wobbuffet"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "wobbuffet"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-wynaut-incense",
+    "parentPokemonIds": [
+      "wobbuffet"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "wynaut"
+    ],
+    "requiredHeldItemId": "lax-incense",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-dunsparce",
+    "parentPokemonIds": [
+      "dunsparce"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "dunsparce"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-qwilfish",
+    "parentPokemonIds": [
+      "qwilfish"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "qwilfish"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-shuckle",
+    "parentPokemonIds": [
+      "shuckle"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "shuckle"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-heracross",
+    "parentPokemonIds": [
+      "heracross"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "heracross"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sneasel",
+    "parentPokemonIds": [
+      "sneasel",
+      "weavile"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "sneasel"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-swinub",
+    "parentPokemonIds": [
+      "mamoswine",
+      "piloswine",
+      "swinub"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "swinub"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-corsola-galar",
+    "parentPokemonIds": [
+      "corsola",
+      "cursola"
+    ],
+    "parentFormIds": [
+      "corsola-galar"
+    ],
+    "offspringPokemonIds": [
+      "corsola-galar"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-corsola-everstone",
+    "parentPokemonIds": [
+      "corsola"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "corsola"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-remoraid",
+    "parentPokemonIds": [
+      "octillery",
+      "remoraid"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "remoraid"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-delibird",
+    "parentPokemonIds": [
+      "delibird"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "delibird"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-mantine",
+    "parentPokemonIds": [
+      "mantine"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "mantine"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-mantyke-incense",
+    "parentPokemonIds": [
+      "mantine"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "mantyke"
+    ],
+    "requiredHeldItemId": "wave-incense",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-skarmory",
+    "parentPokemonIds": [
+      "skarmory"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "skarmory"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-tyrogue",
+    "parentPokemonIds": [
+      "hitmonchan",
+      "hitmonlee",
+      "hitmontop"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "tyrogue"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-smoochum",
+    "parentPokemonIds": [
+      "jynx"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "smoochum"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-elekid",
+    "parentPokemonIds": [
+      "electabuzz",
+      "electivire"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "elekid"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-magby",
+    "parentPokemonIds": [
+      "magmar",
+      "magmortar"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "magby"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-miltank",
+    "parentPokemonIds": [
+      "miltank"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "miltank"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-larvitar",
+    "parentPokemonIds": [
+      "larvitar",
+      "pupitar",
+      "tyranitar"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "larvitar"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-treecko",
+    "parentPokemonIds": [
+      "grovyle",
+      "sceptile",
+      "treecko"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "treecko"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-torchic",
+    "parentPokemonIds": [
+      "blaziken",
+      "combusken",
+      "torchic"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "torchic"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-mudkip",
+    "parentPokemonIds": [
+      "marshtomp",
+      "mudkip",
+      "swampert"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "mudkip"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-zigzagoon-galar",
+    "parentPokemonIds": [
+      "linoone",
+      "obstagoon",
+      "zigzagoon"
+    ],
+    "parentFormIds": [
+      "linoone-galar",
+      "zigzagoon-galar"
+    ],
+    "offspringPokemonIds": [
+      "zigzagoon-galar"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-zigzagoon-everstone",
+    "parentPokemonIds": [
+      "linoone",
+      "zigzagoon"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "zigzagoon"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-lotad",
+    "parentPokemonIds": [
+      "lombre",
+      "lotad",
+      "ludicolo"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "lotad"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-seedot",
+    "parentPokemonIds": [
+      "nuzleaf",
+      "seedot",
+      "shiftry"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "seedot"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-wingull",
+    "parentPokemonIds": [
+      "pelipper",
+      "wingull"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "wingull"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-ralts",
+    "parentPokemonIds": [
+      "gallade",
+      "gardevoir",
+      "kirlia",
+      "ralts"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "ralts"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-nincada",
+    "parentPokemonIds": [
+      "nincada",
+      "ninjask",
+      "shedinja"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "nincada"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-whismur",
+    "parentPokemonIds": [
+      "exploud",
+      "loudred",
+      "whismur"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "whismur"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sableye",
+    "parentPokemonIds": [
+      "sableye"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "sableye"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-mawile",
+    "parentPokemonIds": [
+      "mawile"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "mawile"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-aron",
+    "parentPokemonIds": [
+      "aggron",
+      "aron",
+      "lairon"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "aron"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-electrike",
+    "parentPokemonIds": [
+      "electrike",
+      "manectric"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "electrike"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-roselia",
+    "parentPokemonIds": [
+      "roselia",
+      "roserade"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "roselia"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-budew-incense",
+    "parentPokemonIds": [
+      "roselia",
+      "roserade"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "budew"
+    ],
+    "requiredHeldItemId": "rose-incense",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-carvanha",
+    "parentPokemonIds": [
+      "carvanha",
+      "sharpedo"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "carvanha"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-wailmer",
+    "parentPokemonIds": [
+      "wailmer",
+      "wailord"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "wailmer"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-torkoal",
+    "parentPokemonIds": [
+      "torkoal"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "torkoal"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-trapinch",
+    "parentPokemonIds": [
+      "flygon",
+      "trapinch",
+      "vibrava"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "trapinch"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-swablu",
+    "parentPokemonIds": [
+      "altaria",
+      "swablu"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "swablu"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-lunatone",
+    "parentPokemonIds": [
+      "lunatone"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "lunatone"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-solrock",
+    "parentPokemonIds": [
+      "solrock"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "solrock"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-barboach",
+    "parentPokemonIds": [
+      "barboach",
+      "whiscash"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "barboach"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-corphish",
+    "parentPokemonIds": [
+      "corphish",
+      "crawdaunt"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "corphish"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-baltoy",
+    "parentPokemonIds": [
+      "baltoy",
+      "claydol"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "baltoy"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-lileep",
+    "parentPokemonIds": [
+      "cradily",
+      "lileep"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "lileep"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-anorith",
+    "parentPokemonIds": [
+      "anorith",
+      "armaldo"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "anorith"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-feebas",
+    "parentPokemonIds": [
+      "feebas",
+      "milotic"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "feebas"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-duskull",
+    "parentPokemonIds": [
+      "dusclops",
+      "dusknoir",
+      "duskull"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "duskull"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-absol",
+    "parentPokemonIds": [
+      "absol"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "absol"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-snorunt",
+    "parentPokemonIds": [
+      "froslass",
+      "glalie",
+      "snorunt"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "snorunt"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-spheal",
+    "parentPokemonIds": [
+      "sealeo",
+      "spheal",
+      "walrein"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "spheal"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-relicanth",
+    "parentPokemonIds": [
+      "relicanth"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "relicanth"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-bagon",
+    "parentPokemonIds": [
+      "bagon",
+      "salamence",
+      "shelgon"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "bagon"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-beldum",
+    "parentPokemonIds": [
+      "beldum",
+      "metagross",
+      "metang"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "beldum"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-shinx",
+    "parentPokemonIds": [
+      "luxio",
+      "luxray",
+      "shinx"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "shinx"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-combee",
+    "parentPokemonIds": [
+      "combee",
+      "vespiquen"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "combee"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-cherubi",
+    "parentPokemonIds": [
+      "cherrim",
+      "cherubi"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "cherubi"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-shellos",
+    "parentPokemonIds": [
+      "gastrodon",
+      "shellos"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "shellos"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-shellos-east",
+    "parentPokemonIds": [],
+    "parentFormIds": [
+      "gastrodon-east",
+      "shellos-east"
+    ],
+    "offspringPokemonIds": [
+      "shellos-east"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-drifloon",
+    "parentPokemonIds": [
+      "drifblim",
+      "drifloon"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "drifloon"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-buneary",
+    "parentPokemonIds": [
+      "buneary",
+      "lopunny"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "buneary"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-stunky",
+    "parentPokemonIds": [
+      "skuntank",
+      "stunky"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "stunky"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-bronzor",
+    "parentPokemonIds": [
+      "bronzong",
+      "bronzor"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "bronzor"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-spiritomb",
+    "parentPokemonIds": [
+      "spiritomb"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "spiritomb"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-gible",
+    "parentPokemonIds": [
+      "gabite",
+      "garchomp",
+      "gible"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "gible"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-riolu",
+    "parentPokemonIds": [
+      "lucario"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "riolu"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-hippopotas",
+    "parentPokemonIds": [
+      "hippopotas",
+      "hippowdon"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "hippopotas"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-skorupi",
+    "parentPokemonIds": [
+      "drapion",
+      "skorupi"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "skorupi"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-croagunk",
+    "parentPokemonIds": [
+      "croagunk",
+      "toxicroak"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "croagunk"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-snover",
+    "parentPokemonIds": [
+      "abomasnow",
+      "snover"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "snover"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-rotom",
+    "parentPokemonIds": [
+      "rotom"
+    ],
+    "parentFormIds": [
+      "rotom-fan",
+      "rotom-frost",
+      "rotom-heat",
+      "rotom-mow",
+      "rotom-wash"
+    ],
+    "offspringPokemonIds": [
+      "rotom"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-lillipup",
+    "parentPokemonIds": [
+      "herdier",
+      "lillipup",
+      "stoutland"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "lillipup"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-purrloin",
+    "parentPokemonIds": [
+      "liepard",
+      "purrloin"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "purrloin"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-munna",
+    "parentPokemonIds": [
+      "munna",
+      "musharna"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "munna"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-pidove",
+    "parentPokemonIds": [
+      "pidove",
+      "tranquill",
+      "unfezant"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "pidove"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-roggenrola",
+    "parentPokemonIds": [
+      "boldore",
+      "gigalith",
+      "roggenrola"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "roggenrola"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-woobat",
+    "parentPokemonIds": [
+      "swoobat",
+      "woobat"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "woobat"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-drilbur",
+    "parentPokemonIds": [
+      "drilbur",
+      "excadrill"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "drilbur"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-audino",
+    "parentPokemonIds": [
+      "audino"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "audino"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-timburr",
+    "parentPokemonIds": [
+      "conkeldurr",
+      "gurdurr",
+      "timburr"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "timburr"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-tympole",
+    "parentPokemonIds": [
+      "palpitoad",
+      "seismitoad",
+      "tympole"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "tympole"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-throh",
+    "parentPokemonIds": [
+      "throh"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "throh"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sawk",
+    "parentPokemonIds": [
+      "sawk"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "sawk"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-venipede",
+    "parentPokemonIds": [
+      "scolipede",
+      "venipede",
+      "whirlipede"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "venipede"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-cottonee",
+    "parentPokemonIds": [
+      "cottonee",
+      "whimsicott"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "cottonee"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-petilil",
+    "parentPokemonIds": [
+      "lilligant",
+      "petilil"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "petilil"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-basculin",
+    "parentPokemonIds": [
+      "basculin"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "basculin"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-basculin-blue-striped",
+    "parentPokemonIds": [],
+    "parentFormIds": [
+      "basculin-blue-striped"
+    ],
+    "offspringPokemonIds": [
+      "basculin-blue-striped"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sandile",
+    "parentPokemonIds": [
+      "krokorok",
+      "krookodile",
+      "sandile"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "sandile"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-darumaka-galar",
+    "parentPokemonIds": [
+      "darmanitan",
+      "darumaka"
+    ],
+    "parentFormIds": [
+      "darmanitan-galar",
+      "darumaka-galar"
+    ],
+    "offspringPokemonIds": [
+      "darumaka-galar"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-darumaka-everstone",
+    "parentPokemonIds": [
+      "darmanitan",
+      "darumaka"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "darumaka"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-maractus",
+    "parentPokemonIds": [
+      "maractus"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "maractus"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-dwebble",
+    "parentPokemonIds": [
+      "crustle",
+      "dwebble"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "dwebble"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-scraggy",
+    "parentPokemonIds": [
+      "scrafty",
+      "scraggy"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "scraggy"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sigilyph",
+    "parentPokemonIds": [
+      "sigilyph"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "sigilyph"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-yamask-galar",
+    "parentPokemonIds": [
+      "cofagrigus",
+      "runerigus",
+      "yamask"
+    ],
+    "parentFormIds": [
+      "yamask-galar"
+    ],
+    "offspringPokemonIds": [
+      "yamask-galar"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-yamask-everstone",
+    "parentPokemonIds": [
+      "cofagrigus",
+      "yamask"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "yamask"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-tirtouga",
+    "parentPokemonIds": [
+      "carracosta",
+      "tirtouga"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "tirtouga"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-archen",
+    "parentPokemonIds": [
+      "archen",
+      "archeops"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "archen"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-trubbish",
+    "parentPokemonIds": [
+      "garbodor",
+      "trubbish"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "trubbish"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-zorua",
+    "parentPokemonIds": [
+      "zoroark",
+      "zorua"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "zorua"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-minccino",
+    "parentPokemonIds": [
+      "cinccino",
+      "minccino"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "minccino"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-gothita",
+    "parentPokemonIds": [
+      "gothita",
+      "gothitelle",
+      "gothorita"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "gothita"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-solosis",
+    "parentPokemonIds": [
+      "duosion",
+      "reuniclus",
+      "solosis"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "solosis"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-vanillite",
+    "parentPokemonIds": [
+      "vanillish",
+      "vanillite",
+      "vanilluxe"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "vanillite"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-emolga",
+    "parentPokemonIds": [
+      "emolga"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "emolga"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-karrablast",
+    "parentPokemonIds": [
+      "escavalier",
+      "karrablast"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "karrablast"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-foongus",
+    "parentPokemonIds": [
+      "amoonguss",
+      "foongus"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "foongus"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-frillish",
+    "parentPokemonIds": [
+      "frillish",
+      "jellicent"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "frillish"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-joltik",
+    "parentPokemonIds": [
+      "galvantula",
+      "joltik"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "joltik"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-ferroseed",
+    "parentPokemonIds": [
+      "ferroseed",
+      "ferrothorn"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "ferroseed"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-klink",
+    "parentPokemonIds": [
+      "klang",
+      "klink",
+      "klinklang"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "klink"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-elgyem",
+    "parentPokemonIds": [
+      "beheeyem",
+      "elgyem"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "elgyem"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-litwick",
+    "parentPokemonIds": [
+      "chandelure",
+      "lampent",
+      "litwick"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "litwick"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-axew",
+    "parentPokemonIds": [
+      "axew",
+      "fraxure",
+      "haxorus"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "axew"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-cubchoo",
+    "parentPokemonIds": [
+      "beartic",
+      "cubchoo"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "cubchoo"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-cryogonal",
+    "parentPokemonIds": [
+      "cryogonal"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "cryogonal"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-shelmet",
+    "parentPokemonIds": [
+      "accelgor",
+      "shelmet"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "shelmet"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-stunfisk-galar",
+    "parentPokemonIds": [
+      "stunfisk"
+    ],
+    "parentFormIds": [
+      "stunfisk-galar"
+    ],
+    "offspringPokemonIds": [
+      "stunfisk-galar"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-stunfisk-everstone",
+    "parentPokemonIds": [
+      "stunfisk"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "stunfisk"
+    ],
+    "requiredHeldItemId": "everstone",
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-mienfoo",
+    "parentPokemonIds": [
+      "mienfoo",
+      "mienshao"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "mienfoo"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-druddigon",
+    "parentPokemonIds": [
+      "druddigon"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "druddigon"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-golett",
+    "parentPokemonIds": [
+      "golett",
+      "golurk"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "golett"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-pawniard",
+    "parentPokemonIds": [
+      "bisharp",
+      "pawniard"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "pawniard"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-bouffalant",
+    "parentPokemonIds": [
+      "bouffalant"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "bouffalant"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-rufflet",
+    "parentPokemonIds": [
+      "braviary",
+      "rufflet"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "rufflet"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-vullaby",
+    "parentPokemonIds": [
+      "mandibuzz",
+      "vullaby"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "vullaby"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-heatmor",
+    "parentPokemonIds": [
+      "heatmor"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "heatmor"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-durant",
+    "parentPokemonIds": [
+      "durant"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "durant"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-deino",
+    "parentPokemonIds": [
+      "deino",
+      "hydreigon",
+      "zweilous"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "deino"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-larvesta",
+    "parentPokemonIds": [
+      "larvesta",
+      "volcarona"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "larvesta"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-bunnelby",
+    "parentPokemonIds": [
+      "bunnelby",
+      "diggersby"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "bunnelby"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-fletchling",
+    "parentPokemonIds": [
+      "fletchinder",
+      "fletchling",
+      "talonflame"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "fletchling"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-pancham",
+    "parentPokemonIds": [
+      "pancham",
+      "pangoro"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "pancham"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-espurr",
+    "parentPokemonIds": [
+      "espurr",
+      "meowstic"
+    ],
+    "parentFormIds": [
+      "meowstic-female"
+    ],
+    "offspringPokemonIds": [
+      "espurr"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-honedge",
+    "parentPokemonIds": [
+      "aegislash",
+      "doublade",
+      "honedge"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "honedge"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-spritzee",
+    "parentPokemonIds": [
+      "aromatisse",
+      "spritzee"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "spritzee"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-swirlix",
+    "parentPokemonIds": [
+      "slurpuff",
+      "swirlix"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "swirlix"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-inkay",
+    "parentPokemonIds": [
+      "inkay",
+      "malamar"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "inkay"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-binacle",
+    "parentPokemonIds": [
+      "barbaracle",
+      "binacle"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "binacle"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-skrelp",
+    "parentPokemonIds": [
+      "dragalge",
+      "skrelp"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "skrelp"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-clauncher",
+    "parentPokemonIds": [
+      "clauncher",
+      "clawitzer"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "clauncher"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-helioptile",
+    "parentPokemonIds": [
+      "heliolisk",
+      "helioptile"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "helioptile"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-tyrunt",
+    "parentPokemonIds": [
+      "tyrantrum",
+      "tyrunt"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "tyrunt"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-amaura",
+    "parentPokemonIds": [
+      "amaura",
+      "aurorus"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "amaura"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-hawlucha",
+    "parentPokemonIds": [
+      "hawlucha"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "hawlucha"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-dedenne",
+    "parentPokemonIds": [
+      "dedenne"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "dedenne"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-carbink",
+    "parentPokemonIds": [
+      "carbink"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "carbink"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-goomy",
+    "parentPokemonIds": [
+      "goodra",
+      "goomy",
+      "sliggoo"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "goomy"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-klefki",
+    "parentPokemonIds": [
+      "klefki"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "klefki"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-phantump",
+    "parentPokemonIds": [
+      "phantump",
+      "trevenant"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "phantump"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-pumpkaboo",
+    "parentPokemonIds": [
+      "gourgeist",
+      "pumpkaboo"
+    ],
+    "parentFormIds": [
+      "gourgeist-large",
+      "gourgeist-small",
+      "gourgeist-super",
+      "pumpkaboo-large",
+      "pumpkaboo-small",
+      "pumpkaboo-super"
+    ],
+    "offspringPokemonIds": [
+      "pumpkaboo",
+      "pumpkaboo-small",
+      "pumpkaboo-large",
+      "pumpkaboo-super"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-bergmite",
+    "parentPokemonIds": [
+      "avalugg",
+      "bergmite"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "bergmite"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-noibat",
+    "parentPokemonIds": [
+      "noibat",
+      "noivern"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "noibat"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-rowlet",
+    "parentPokemonIds": [
+      "dartrix",
+      "decidueye",
+      "rowlet"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "rowlet"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-litten",
+    "parentPokemonIds": [
+      "incineroar",
+      "litten",
+      "torracat"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "litten"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-popplio",
+    "parentPokemonIds": [
+      "brionne",
+      "popplio",
+      "primarina"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "popplio"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-grubbin",
+    "parentPokemonIds": [
+      "charjabug",
+      "grubbin",
+      "vikavolt"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "grubbin"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-cutiefly",
+    "parentPokemonIds": [
+      "cutiefly",
+      "ribombee"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "cutiefly"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-rockruff",
+    "parentPokemonIds": [
+      "lycanroc",
+      "rockruff"
+    ],
+    "parentFormIds": [
+      "lycanroc-dusk",
+      "lycanroc-midnight"
+    ],
+    "offspringPokemonIds": [
+      "rockruff"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-wishiwashi",
+    "parentPokemonIds": [
+      "wishiwashi"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "wishiwashi"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-mareanie",
+    "parentPokemonIds": [
+      "mareanie",
+      "toxapex"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "mareanie"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-mudbray",
+    "parentPokemonIds": [
+      "mudbray",
+      "mudsdale"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "mudbray"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-dewpider",
+    "parentPokemonIds": [
+      "araquanid",
+      "dewpider"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "dewpider"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-fomantis",
+    "parentPokemonIds": [
+      "fomantis",
+      "lurantis"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "fomantis"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-morelull",
+    "parentPokemonIds": [
+      "morelull",
+      "shiinotic"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "morelull"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-salandit",
+    "parentPokemonIds": [
+      "salandit",
+      "salazzle"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "salandit"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-stufful",
+    "parentPokemonIds": [
+      "bewear",
+      "stufful"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "stufful"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-bounsweet",
+    "parentPokemonIds": [
+      "bounsweet",
+      "steenee",
+      "tsareena"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "bounsweet"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-comfey",
+    "parentPokemonIds": [
+      "comfey"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "comfey"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-oranguru",
+    "parentPokemonIds": [
+      "oranguru"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "oranguru"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-passimian",
+    "parentPokemonIds": [
+      "passimian"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "passimian"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-wimpod",
+    "parentPokemonIds": [
+      "golisopod",
+      "wimpod"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "wimpod"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sandygast",
+    "parentPokemonIds": [
+      "palossand",
+      "sandygast"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "sandygast"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-pyukumuku",
+    "parentPokemonIds": [
+      "pyukumuku"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "pyukumuku"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-turtonator",
+    "parentPokemonIds": [
+      "turtonator"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "turtonator"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-togedemaru",
+    "parentPokemonIds": [
+      "togedemaru"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "togedemaru"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-mimikyu",
+    "parentPokemonIds": [
+      "mimikyu"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "mimikyu"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-drampa",
+    "parentPokemonIds": [
+      "drampa"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "drampa"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-dhelmise",
+    "parentPokemonIds": [
+      "dhelmise"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "dhelmise"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-jangmo-o",
+    "parentPokemonIds": [
+      "hakamo-o",
+      "jangmo-o",
+      "kommo-o"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "jangmo-o"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-grookey",
+    "parentPokemonIds": [
+      "grookey",
+      "rillaboom",
+      "thwackey"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "grookey"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-scorbunny",
+    "parentPokemonIds": [
+      "cinderace",
+      "raboot",
+      "scorbunny"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "scorbunny"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sobble",
+    "parentPokemonIds": [
+      "drizzile",
+      "inteleon",
+      "sobble"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "sobble"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-skwovet",
+    "parentPokemonIds": [
+      "greedent",
+      "skwovet"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "skwovet"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-rookidee",
+    "parentPokemonIds": [
+      "corviknight",
+      "corvisquire",
+      "rookidee"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "rookidee"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-blipbug",
+    "parentPokemonIds": [
+      "blipbug",
+      "dottler",
+      "orbeetle"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "blipbug"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-nickit",
+    "parentPokemonIds": [
+      "nickit",
+      "thievul"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "nickit"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-gossifleur",
+    "parentPokemonIds": [
+      "eldegoss",
+      "gossifleur"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "gossifleur"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-wooloo",
+    "parentPokemonIds": [
+      "dubwool",
+      "wooloo"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "wooloo"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-chewtle",
+    "parentPokemonIds": [
+      "chewtle",
+      "drednaw"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "chewtle"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-yamper",
+    "parentPokemonIds": [
+      "boltund",
+      "yamper"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "yamper"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-rolycoly",
+    "parentPokemonIds": [
+      "carkol",
+      "coalossal",
+      "rolycoly"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "rolycoly"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-applin",
+    "parentPokemonIds": [
+      "appletun",
+      "applin",
+      "flapple"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "applin"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-silicobra",
+    "parentPokemonIds": [
+      "sandaconda",
+      "silicobra"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "silicobra"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-cramorant",
+    "parentPokemonIds": [
+      "cramorant"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "cramorant"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-arrokuda",
+    "parentPokemonIds": [
+      "arrokuda",
+      "barraskewda"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "arrokuda"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-toxel",
+    "parentPokemonIds": [
+      "toxtricity"
+    ],
+    "parentFormIds": [
+      "toxtricity-low-key"
+    ],
+    "offspringPokemonIds": [
+      "toxel"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sizzlipede",
+    "parentPokemonIds": [
+      "centiskorch",
+      "sizzlipede"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "sizzlipede"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-clobbopus",
+    "parentPokemonIds": [
+      "clobbopus",
+      "grapploct"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "clobbopus"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-sinistea",
+    "parentPokemonIds": [
+      "polteageist",
+      "sinistea"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "sinistea"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-hatenna",
+    "parentPokemonIds": [
+      "hatenna",
+      "hatterene",
+      "hattrem"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "hatenna"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-impidimp",
+    "parentPokemonIds": [
+      "grimmsnarl",
+      "impidimp",
+      "morgrem"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "impidimp"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-milcery",
+    "parentPokemonIds": [
+      "alcremie",
+      "milcery"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "milcery"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-falinks",
+    "parentPokemonIds": [
+      "falinks"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "falinks"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-pincurchin",
+    "parentPokemonIds": [
+      "pincurchin"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "pincurchin"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-snom",
+    "parentPokemonIds": [
+      "frosmoth",
+      "snom"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "snom"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-stonjourner",
+    "parentPokemonIds": [
+      "stonjourner"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "stonjourner"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-eiscue",
+    "parentPokemonIds": [
+      "eiscue"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "eiscue"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-indeedee",
+    "parentPokemonIds": [
+      "indeedee"
+    ],
+    "parentFormIds": [
+      "indeedee-female"
+    ],
+    "offspringPokemonIds": [
+      "indeedee",
+      "indeedee-female"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-morpeko",
+    "parentPokemonIds": [
+      "morpeko"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "morpeko"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-cufant",
+    "parentPokemonIds": [
+      "copperajah",
+      "cufant"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "cufant"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-duraludon",
+    "parentPokemonIds": [
+      "duraludon"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "duraludon"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  },
+  {
+    "id": "swsh-breed-dreepy",
+    "parentPokemonIds": [
+      "dragapult",
+      "drakloak",
+      "dreepy"
+    ],
+    "parentFormIds": [],
+    "offspringPokemonIds": [
+      "dreepy"
+    ],
+    "requiredHeldItemId": null,
+    "review": {
+      "referenceIds": [
+        "swsh-personal"
+      ],
+      "checkedOn": "2026-12-08"
+    }
+  }
+]

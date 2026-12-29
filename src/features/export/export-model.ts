@@ -62,7 +62,8 @@ function selectTeamPaths(game: GameData, snapshot: AvailabilitySnapshot, members
 }
 
 export function buildTeamExport(game: GameData, state: PlannerState, progress: boolean, snapshot: AvailabilitySnapshot | null): TeamExport {
-  if (progress && (!snapshot || snapshot.query.gameId !== state.gameId || snapshot.query.milestoneId !== state.milestoneId || snapshot.query.respectLevelLimit !== state.respectLevelLimit)) {
+  if (progress && (!snapshot || snapshot.query.gameId !== state.gameId || snapshot.query.milestoneId !== state.milestoneId || snapshot.query.respectLevelLimit !== state.respectLevelLimit
+    || (snapshot.query.ownsExpansions !== false) !== state.ownsExpansions)) {
     throw new Error('Wait for the current access check before exporting.');
   }
   const members = state.team.filter((id): id is string => id !== null);

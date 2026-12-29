@@ -4,7 +4,7 @@ import type { AccessContext, Witness } from './context';
 /** Item actions keep their captured holder available for the team. */
 export function itemSourceWitnesses(ctx: AccessContext, source: ItemSource): Witness[] {
   const details = source.details;
-  if (!details) return [{ choices: [], individuals: [], itemUses: [], sourceIds: [], minimumLevel: 1 }];
+  if (!details) return [{ choices: [], individuals: [], itemUses: [], sourceIds: [], minimumLevel: 1, requiredLevel: 1 }];
   const capture = ctx.game.sources.find(value => value.id === details.pokemonSourceId);
   if (!capture) throw new Error(`Missing validated item holder source: ${details.pokemonSourceId}`);
   return (ctx.paths.get(capture.formId ?? capture.pokemonId) ?? []).filter(path => {
@@ -13,7 +13,7 @@ export function itemSourceWitnesses(ctx: AccessContext, source: ItemSource): Wit
     const holderLevel = Math.max(path.minimumLevel, details.minimumLevel);
     return holderLevel <= details.maximumLevel && holderLevel <= ctx.limit;
   }).map(path => ({ choices: path.choices, sourceIds: path.sourceIds, itemUses: path.itemUses,
-    minimumLevel: 1, individuals: path.individuals.map(animal => animal.origin === path.outputOrigin
+    minimumLevel: 1, requiredLevel: Math.max(path.requiredLevel, details.kind === 'pickup' ? details.minimumLevel : 1), individuals: path.individuals.map(animal => animal.origin === path.outputOrigin
       && animal.use === 'consume' ? { ...animal, use: 'retain' as const } : animal) }));
 }
 

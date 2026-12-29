@@ -4,6 +4,7 @@ import { planStorageKey, restorePlan, savePlan, writePlan, type Plan } from '../
 import type { GameData } from '../src/domain/types';
 
 const letsGo = dataset.games.find(game => game.game.id === 'lets-go-pikachu')!;
+const sword = dataset.games.find(game => game.game.id === 'sword')!;
 const games = new Map<string, GameData>(dataset.games.map(game => [game.game.id, game]));
 const loadGame = vi.fn(async (gameId: string) => {
   const game = games.get(gameId);
@@ -28,8 +29,13 @@ const emeraldPlan: Plan = {
 };
 const letsGoPlan: Plan = {
   page: 'team',
-  state: { gameId: 'lets-go-pikachu', milestoneId: letsGo.game.planner!.defaultMilestoneId, respectLevelLimit: true,
+  state: { gameId: 'lets-go-pikachu', milestoneId: letsGo.game.planner!.defaultMilestoneId, respectLevelLimit: true, ownsExpansions: true,
     target: 'current-progress', team: ['pikachu-partner', null, null, null, null, null] },
+};
+const swordPlan: Plan = {
+  page: 'progress',
+  state: { gameId: 'sword', milestoneId: sword.game.planner!.defaultMilestoneId, respectLevelLimit: true, ownsExpansions: false,
+    target: 'current-progress', team: Array(6).fill(null) },
 };
 const restore = (options: { hash?: string; storage?: () => ReturnType<typeof memoryStorage>; fallback?: boolean; load?: Parameters<typeof restorePlan>[0]['loadGame'] }) =>
   restorePlan({ hash: options.hash ?? '', storage: options.storage ?? (() => memoryStorage()), loadGame: options.load ?? loadGame,
@@ -43,6 +49,28 @@ describe('saved plan', () => {
     expect(result.plan?.game).toBe(letsGo);
     expect(result.plan?.state).toEqual(letsGoPlan.state);
     expect(result.plan?.page).toBe('team');
+  });
+
+  it('keeps the expansions switched off in a stored plan and in a plan link', async () => {
+    const text = writePlan(swordPlan);
+    expect((await restore({ storage: () => memoryStorage({ [planStorageKey]: text }) })).plan?.state).toEqual(swordPlan.state);
+    expect((await restore({ hash: `#${text}` })).plan?.state).toEqual(swordPlan.state);
+  });
+
+  it('counts the expansions as owned in a plan from before the expansion switch', async () => {
+    const text = writePlan({ ...swordPlan, state: { ...swordPlan.state, ownsExpansions: true } });
+    expect(text).not.toContain('expansions');
+    expect((await restore({ hash: `#${text}` })).plan?.state.ownsExpansions).toBe(true);
+  });
+
+  it('rejects an expansion milestone only while the expansions are off', async () => {
+    const point = swordPlan.state.milestoneId;
+    const game: GameData = { ...sword, milestones: sword.milestones.map(milestone =>
+      milestone.id === point ? { ...milestone, expansionId: 'isle-of-armor' } : milestone) };
+    const load = async () => ({ ok: true as const, value: game });
+    expect((await restore({ hash: `#${writePlan(swordPlan)}`, load })).link).toBe('invalid');
+    const owned = writePlan({ ...swordPlan, state: { ...swordPlan.state, ownsExpansions: true } });
+    expect((await restore({ hash: `#${owned}`, load })).link).toBe('opened');
   });
 
   it('starts with no plan and no notice when nothing is stored or storage is blocked', async () => {
@@ -63,6 +91,7 @@ describe('saved plan', () => {
     ['an unknown game', writePlan(emeraldPlan).replace('game=emerald', 'game=gold-x')],
     ['a Pokémon that is not in the game', writePlan(emeraldPlan).replace('treecko', 'pikachu-partner')],
     ['a milestone from another game', writePlan({ ...emeraldPlan, state: { ...emeraldPlan.state, milestoneId: letsGoPlan.state.milestoneId } })],
+    ['an unknown expansion value', writePlan(swordPlan).replace('expansions=0', 'expansions=2')],
     ['too many team slots', writePlan(emeraldPlan).replace('absol', 'absol,absol')],
     ['an unknown page', writePlan(emeraldPlan).replace('page=progress', 'page=settings')],
   ])('discards a stored plan with %s and says so', async (_case, text) => {

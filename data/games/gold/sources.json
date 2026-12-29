@@ -40803,6 +40803,254 @@
     }
   },
   {
+    "id": "gold-rock-smash-cianwood-city-krabby",
+    "pokemonId": "krabby",
+    "locationId": "cianwood-city",
+    "requirements": {
+      "kind": "capability",
+      "id": "rock-smash"
+    },
+    "level": {
+      "kind": "fixed",
+      "value": 15
+    },
+    "genders": [
+      "male",
+      "female"
+    ],
+    "maxUses": null,
+    "choice": null,
+    "details": {
+      "kind": "wild",
+      "method": "rock-smash",
+      "ratePercent": 90
+    },
+    "review": {
+      "referenceIds": [
+        "gold-headbutt-contest",
+        "gold-encounters"
+      ],
+      "checkedOn": "2026-12-27"
+    }
+  },
+  {
+    "id": "gold-rock-smash-cianwood-city-shuckle",
+    "pokemonId": "shuckle",
+    "locationId": "cianwood-city",
+    "requirements": {
+      "kind": "capability",
+      "id": "rock-smash"
+    },
+    "level": {
+      "kind": "fixed",
+      "value": 15
+    },
+    "genders": [
+      "male",
+      "female"
+    ],
+    "maxUses": null,
+    "choice": null,
+    "details": {
+      "kind": "wild",
+      "method": "rock-smash",
+      "ratePercent": 10
+    },
+    "review": {
+      "referenceIds": [
+        "gold-headbutt-contest",
+        "gold-encounters"
+      ],
+      "checkedOn": "2026-12-27"
+    }
+  },
+  {
+    "id": "gold-rock-smash-dark-cave-violet-entrance-krabby",
+    "pokemonId": "krabby",
+    "locationId": "dark-cave-violet-entrance",
+    "requirements": {
+      "kind": "capability",
+      "id": "rock-smash"
+    },
+    "level": {
+      "kind": "fixed",
+      "value": 15
+    },
+    "genders": [
+      "male",
+      "female"
+    ],
+    "maxUses": null,
+    "choice": null,
+    "details": {
+      "kind": "wild",
+      "method": "rock-smash",
+      "ratePercent": 90
+    },
+    "review": {
+      "referenceIds": [
+        "gold-headbutt-contest",
+        "gold-encounters"
+      ],
+      "checkedOn": "2026-12-27"
+    }
+  },
+  {
+    "id": "gold-rock-smash-dark-cave-violet-entrance-shuckle",
+    "pokemonId": "shuckle",
+    "locationId": "dark-cave-violet-entrance",
+    "requirements": {
+      "kind": "capability",
+      "id": "rock-smash"
+    },
+    "level": {
+      "kind": "fixed",
+      "value": 15
+    },
+    "genders": [
+      "male",
+      "female"
+    ],
+    "maxUses": null,
+    "choice": null,
+    "details": {
+      "kind": "wild",
+      "method": "rock-smash",
+      "ratePercent": 10
+    },
+    "review": {
+      "referenceIds": [
+        "gold-headbutt-contest",
+        "gold-encounters"
+      ],
+      "checkedOn": "2026-12-27"
+    }
+  },
+  {
+    "id": "gold-rock-smash-route-40-krabby",
+    "pokemonId": "krabby",
+    "locationId": "route-40",
+    "requirements": {
+      "kind": "capability",
+      "id": "rock-smash"
+    },
+    "level": {
+      "kind": "fixed",
+      "value": 15
+    },
+    "genders": [
+      "male",
+      "female"
+    ],
+    "maxUses": null,
+    "choice": null,
+    "details": {
+      "kind": "wild",
+      "method": "rock-smash",
+      "ratePercent": 90
+    },
+    "review": {
+      "referenceIds": [
+        "gold-headbutt-contest",
+        "gold-encounters"
+      ],
+      "checkedOn": "2026-12-27"
+    }
+  },
+  {
+    "id": "gold-rock-smash-route-40-shuckle",
+    "pokemonId": "shuckle",
+    "locationId": "route-40",
+    "requirements": {
+      "kind": "capability",
+      "id": "rock-smash"
+    },
+    "level": {
+      "kind": "fixed",
+      "value": 15
+    },
+    "genders": [
+      "male",
+      "female"
+    ],
+    "maxUses": null,
+    "choice": null,
+    "details": {
+      "kind": "wild",
+      "method": "rock-smash",
+      "ratePercent": 10
+    },
+    "review": {
+      "referenceIds": [
+        "gold-headbutt-contest",
+        "gold-encounters"
+      ],
+      "checkedOn": "2026-12-27"
+    }
+  },
+  {
+    "id": "gold-rock-smash-slowpoke-well-b1f-krabby",
+    "pokemonId": "krabby",
+    "locationId": "slowpoke-well-b1f",
+    "requirements": {
+      "kind": "capability",
+      "id": "rock-smash"
+    },
+    "level": {
+      "kind": "fixed",
+      "value": 15
+    },
+    "genders": [
+      "male",
+      "female"
+    ],
+    "maxUses": null,
+    "choice": null,
+    "details": {
+      "kind": "wild",
+      "method": "rock-smash",
+      "ratePercent": 90
+    },
+    "review": {
+      "referenceIds": [
+        "gold-headbutt-contest",
+        "gold-encounters"
+      ],
+      "checkedOn": "2026-12-27"
+    }
+  },
+  {
+    "id": "gold-rock-smash-slowpoke-well-b1f-shuckle",
+    "pokemonId": "shuckle",
+    "locationId": "slowpoke-well-b1f",
+    "requirements": {
+      "kind": "capability",
+      "id": "rock-smash"
+    },
+    "level": {
+      "kind": "fixed",
+      "value": 15
+    },
+    "genders": [
+      "male",
+      "female"
+    ],
+    "maxUses": null,
+    "choice": null,
+    "details": {
+      "kind": "wild",
+      "method": "rock-smash",
+      "ratePercent": 10
+    },
+    "review": {
+      "referenceIds": [
+        "gold-headbutt-contest",
+        "gold-encounters"
+      ],
+      "checkedOn": "2026-12-27"
+    }
+  },
+  {
     "id": "gold-roaming-entei",
     "pokemonId": "entei",
     "locationId": "johto-roaming-routes",
