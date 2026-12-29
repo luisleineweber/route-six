@@ -1,17 +1,15 @@
-import type { EvolutionCondition, Game, GameData, Milestone } from '../types';
+import type { BreedingStep, Evolution, EvolutionCondition, Game, GameData, Milestone, PokemonSource } from '../types';
 import type { ProofPath } from '../proofs';
-import { claimsFor, compactItemUses, mergeChoices, pathSignature, unique } from '../proofs';
-import { findConflict } from '../team/resources';
-import { accessRequirement, ancestors, catchCeilingFor, followsCatchCeiling, levelLimitAt, limitsFor, requirementWitnesses, witnessKey, type AccessContext } from './context';
+import { claimsFor, mergeChoices, unique } from '../proofs';
+import { accessRequirement, ancestors, catchCeilingFor, followsCatchCeiling, levelLimitAt, limitsFor, mergeWitness, requirementWitnesses, type AccessContext, type Witness } from './context';
 import { Attempts } from './attempts';
-import { setPathInfo, type PathInfo } from './path-info';
+import { factOf, factStore, setFact, type Fact, type FactStore } from './facts';
 import { breedingPaths } from './breeding';
 import { evolutionAccessKey, evolutionWitnesses } from './evolution-actions';
 import { selectionId } from '../pokemon-selection';
 import { formChangePaths } from './form-changes';
 import { seedPaths } from './seed-paths';
 import { anyTradeOffers } from './npc-trades';
-import { mergeWitness } from './context';
 
 export function conditionText(c: EvolutionCondition, game: Game): string {
   switch (c.kind) {
@@ -42,38 +40,32 @@ export function conditionText(c: EvolutionCondition, game: Game): string {
 
 export function solve(game: GameData, milestone: Milestone, respectLevelLimit: boolean, history: ReadonlySet<string> = new Set(), pathPrefix = milestone.id, earlier?: AccessContext): AccessContext {
   const reached = new Set([...ancestors(game, milestone.id), ...history]);
+  const store = factStore(game);
   const ctx: AccessContext = { game, milestone, reached, limit: levelLimitAt(game, milestone, respectLevelLimit),
-    catchCeiling: catchCeilingFor(game, reached), paths: new Map(), resourceLimits: limitsFor(game), attempts: new Attempts(earlier?.attempts) };
-  const signatures = new Set<string>();
-  const breedingSignatures = new Set<string>();
+    catchCeiling: catchCeilingFor(game, reached), paths: new Map(), resourceLimits: limitsFor(game),
+    attempts: new Attempts(earlier?.attempts), facts: store, fixedRequirements: new Map() };
+  const signatures = new Set<number>();
+  const breedingSignatures = new Set<number>();
   const locations = new Map(game.locations.map(l => [l.id, l]));
   let sequence = 0;
-  function accept(path: ProofPath, info: PathInfo) {
-    signatures.add(info.signature);
-    if (info.breedingKey !== undefined) breedingSignatures.add(info.breedingKey);
-    setPathInfo(path, info);
-    path.id = `${pathPrefix}:path-${sequence++}`;
+  function accept(fact: Fact, breedingSteps: BreedingStep[]): ProofPath {
+    signatures.add(fact.signature);
+    if (fact.breedingKey !== undefined) breedingSignatures.add(fact.breedingKey);
+    const path: ProofPath = { ...fact.path, id: `${pathPrefix}:path-${sequence++}`, firstMilestoneIds: [milestone.id], breedingSteps };
+    setFact(path, fact);
     const id = selectionId(path.pokemonId, path.formId);
     const paths = ctx.paths.get(id);
     if (paths) paths.push(path); else ctx.paths.set(id, [path]);
+    return path;
   }
-  function add(path: ProofPath): boolean {
-    if (path.minimumLevel > ctx.limit || path.minimumLevel > 100) return false;
-    path.itemUses = compactItemUses(path.itemUses);
-    const signature = pathSignature(path);
-    if (signatures.has(signature)) return false;
-    let breedingKey: string | undefined;
-    if (path.breedingSteps.length) {
-      // Repeatable parents with the same choices and finite claims prove the same egg.
-      // Keep distinct finite sources, genders, item costs and resulting levels.
-      breedingKey = JSON.stringify([path.pokemonId, path.formId ?? null, path.genders, path.minimumLevel, path.choices, path.knownMoveIds ?? [],
-        path.individuals.filter(i => ctx.resourceLimits[i.origin] !== null).map(i => [i.origin, i.gender, i.use]),
-        path.itemUses.filter(i => ctx.resourceLimits[i.resourceId] !== null)]);
-      if (breedingSignatures.has(breedingKey)) return false;
-      breedingSignatures.add(breedingKey);
+  function add(fact: Fact, breedingSteps: () => BreedingStep[]): boolean {
+    if (fact.path.minimumLevel > ctx.limit || fact.path.minimumLevel > 100 || signatures.has(fact.signature)) return false;
+    if (fact.breedingKey !== undefined) {
+      if (breedingSignatures.has(fact.breedingKey)) return false;
+      breedingSignatures.add(fact.breedingKey);
     }
-    if (findConflict({ choiceGroups: game.choices, resourceLimits: ctx.resourceLimits }, [path])) return false;
-    accept(path, { signature, breedingKey });
+    if (fact.conflict) return false;
+    accept(fact, breedingSteps());
     return true;
   }
   // The smaller context proved these paths with the same resource limits.
@@ -88,7 +80,10 @@ export function solve(game: GameData, milestone: Milestone, respectLevelLimit: b
       const location = locations.get(source.locationId)!;
       if (source.details.kind === 'breeding') {
         if (!requirementWitnesses(ctx, location.requirements).length) continue;
-        for (const path of breedingPaths(ctx, source)) changed = add(path) || changed;
+        for (const { fact, steps, parent, partner } of breedingPaths(ctx, source)) {
+          changed = add(fact, () => steps.map(step => ({ ...step,
+            parents: [{ ...step.parents[0], pathId: parent.id }, { ...step.parents[1], pathId: partner.id }] }))) || changed;
+        }
         continue;
       }
       const access = requirementWitnesses(ctx, accessRequirement(location, source));
@@ -97,27 +92,12 @@ export function solve(game: GameData, milestone: Milestone, respectLevelLimit: b
       const rule = `source:${source.id}`;
       // More badges raise the catch limit, so a wild source has to run again.
       const ceiling = followsCatchCeiling(source) ? ctx.catchCeiling : 100;
-      const key = `${ceiling}|${witnessKey(witnesses)}`;
+      const key = `${ceiling}|${store.witnesses(witnesses)}`;
       if (ctx.attempts.done(rule, key, ctx.limit)) continue;
       ctx.attempts.finish(rule, 1, key, ctx.limit);
-      for (const witness of witnesses) {
-        if (witness.sourceIds.includes(source.id)) continue;
-        const minimumLevel = source.level.kind === 'fixed' ? source.level.value : source.level.kind === 'range' ? source.level.minimum : witness.minimumLevel;
-        if (minimumLevel > ceiling) continue;
-        for (const gender of source.genders) {
-          const outputOrigin = `source:${source.id}`;
-          const path: ProofPath = { id: '', pokemonId: source.pokemonId, formId: source.formId ?? null,
-            formChangeIds: [], outputOrigin, sourceIds: unique([source.id, ...witness.sourceIds]),
-            evolutionIds: [], breedingSteps: [], genders: [gender], minimumLevel,
-            requiredLevel: Math.max(minimumLevel, witness.requiredLevel), firstMilestoneIds: [milestone.id],
-            choices: mergeChoices([...(source.choice ? [source.choice] : []), ...witness.choices]), claims: [], coProductIds: [],
-            individuals: [...witness.individuals.map(p=>p.use==='consume'&&!p.consumedBy&&source.maxUses===1?{...p,consumedBy:source.id}:p),
-              { origin: outputOrigin, gender, stages: [`${selectionId(source.pokemonId, source.formId)}:${gender}`], use: 'consume', coProducts: [] }],
-            itemUses: witness.itemUses.map(u=>u.consumed&&!u.ownerOrigin&&!u.acquisitionId?{...u,ownerOrigin:outputOrigin}:u),
-            knownMoveIds: source.knownMoveIds ?? [], ancestors: [], conditions: [] };
-          path.claims = claimsFor(path); changed = add(path) || changed;
-        }
-      }
+      let facts = store.sources.get(`${rule}|${key}`);
+      if (!facts) { facts = sourceFacts(store, source, witnesses, ceiling); store.sources.set(`${rule}|${key}`, facts); }
+      for (const fact of facts) changed = add(fact, () => []) || changed;
     }
     for (const evolution of game.evolutions) {
       if (evolution.trigger === 'player-trade') continue;
@@ -132,37 +112,74 @@ export function solve(game: GameData, milestone: Milestone, respectLevelLimit: b
       const key = evolutionAccessKey(ctx, evolution);
       const start = ctx.attempts.done(rule, key, ctx.limit);
       ctx.attempts.finish(rule, count, key, ctx.limit);
+      let known = store.evolutions.get(`${rule}|${key}`);
+      if (!known) { known = new Map(); store.evolutions.set(`${rule}|${key}`, known); }
       for (const parent of parents.slice(start, count)) {
         if (!evolves(parent)) continue;
-        const witnesses = evolutionWitnesses(ctx, evolution, parent);
-        const genders = evolution.genderTransitions ? unique(evolution.genderTransitions.filter(t => parent.genders.includes(t.from)).map(t => t.to)) : parent.genders;
-        if (!genders.length) continue;
-        for (const gender of genders) for (const witness of witnesses) {
-          const path: ProofPath = { ...parent, id: '', pokemonId: evolution.toPokemonId, formId: evolution.toFormId ?? null,
-            sourceIds: unique([...parent.sourceIds, ...witness.sourceIds]), evolutionIds: [...parent.evolutionIds, evolution.id],
-            genders: [gender], minimumLevel: witness.minimumLevel,
-            requiredLevel: Math.max(parent.requiredLevel, witness.minimumLevel, witness.requiredLevel), choices: mergeChoices([...parent.choices, ...witness.choices]),
-            firstMilestoneIds: [milestone.id], coProductIds: evolution.coProductIds,
-            individuals: [...parent.individuals.map(p => p.origin === parent.outputOrigin && p.use === 'consume' ? { ...p,
-              stages: [...p.stages, `${to}:${gender}`], coProducts: evolution.coProductIds } : p), ...witness.individuals],
-            itemUses: [...parent.itemUses, ...witness.itemUses.map(u => u.ownerOrigin || u.acquisitionId ? u : { ...u,
-              token: `${parent.outputOrigin}:${evolution.id}:${u.token}`, ...(u.consumed?{ownerOrigin:parent.outputOrigin}:{}) })],
-            knownMoveIds: unique([...(parent.knownMoveIds ?? []), ...evolution.conditions
-              .filter(condition => condition.kind === 'known-move').map(condition => condition.moveId)]),
-            ancestors: unique([...parent.ancestors, from]), conditions: [...parent.conditions, ...evolution.conditions.map(condition => conditionText(condition, game.game))] };
-          path.claims = claimsFor(path); changed = add(path) || changed;
-          for (const product of evolution.coProductIds) {
-            const profile = game.profiles.find(p => p.pokemonId === product)!;
-            const productGenders = parent.genders.filter(g=>profile.genders.includes(g));
-            const productPath: ProofPath = { ...path, id: '', pokemonId: product, formId: null, genders: productGenders.length?productGenders:profile.genders,
-              coProductIds: [evolution.toPokemonId], individuals: path.individuals.map(p => p.origin === parent.outputOrigin ? {
-                ...p, stages: [...p.stages.slice(0, -1), `${product}:${productGenders[0]??profile.genders[0]}`], coProducts: [evolution.toPokemonId] } : p) };
-            changed = add(productPath) || changed;
-          }
-        }
+        let facts = known.get(factOf(parent));
+        if (!facts) { facts = evolutionFacts(ctx, evolution, parent, from, to); known.set(factOf(parent), facts); }
+        for (const fact of facts) changed = add(fact, () => parent.breedingSteps) || changed;
       }
     }
-    for (const path of formChangePaths(ctx)) changed = add(path) || changed;
+    for (const path of formChangePaths(ctx)) changed = add(store.fact(path), () => path.breedingSteps) || changed;
   }
   return ctx;
+}
+
+/** Every proof of one source. The result depends only on the access and the catch limit. */
+function sourceFacts(store: FactStore, source: PokemonSource, witnesses: Witness[], ceiling: number): Fact[] {
+  const facts: Fact[] = [];
+  for (const witness of witnesses) {
+    if (witness.sourceIds.includes(source.id)) continue;
+    const minimumLevel = source.level.kind === 'fixed' ? source.level.value : source.level.kind === 'range' ? source.level.minimum : witness.minimumLevel;
+    if (minimumLevel > ceiling) continue;
+    for (const gender of source.genders) {
+      const outputOrigin = `source:${source.id}`;
+      const path: ProofPath = { id: '', pokemonId: source.pokemonId, formId: source.formId ?? null,
+        formChangeIds: [], outputOrigin, sourceIds: unique([source.id, ...witness.sourceIds]),
+        evolutionIds: [], breedingSteps: [], genders: [gender], minimumLevel,
+        requiredLevel: Math.max(minimumLevel, witness.requiredLevel), firstMilestoneIds: [],
+        choices: mergeChoices([...(source.choice ? [source.choice] : []), ...witness.choices]), claims: [], coProductIds: [],
+        individuals: [...witness.individuals.map(p=>p.use==='consume'&&!p.consumedBy&&source.maxUses===1?{...p,consumedBy:source.id}:p),
+          { origin: outputOrigin, gender, stages: [`${selectionId(source.pokemonId, source.formId)}:${gender}`], use: 'consume', coProducts: [] }],
+        itemUses: witness.itemUses.map(u=>u.consumed&&!u.ownerOrigin&&!u.acquisitionId?{...u,ownerOrigin:outputOrigin}:u),
+        knownMoveIds: source.knownMoveIds ?? [], ancestors: [], conditions: [] };
+      path.claims = claimsFor(path);
+      facts.push(store.fact(path));
+    }
+  }
+  return facts;
+}
+
+/** Every proof of one evolved parent. The result depends only on the parent and the access. */
+function evolutionFacts(ctx: AccessContext, evolution: Evolution, parent: ProofPath, from: string, to: string): Fact[] {
+  const { game } = ctx;
+  const facts: Fact[] = [];
+  const witnesses = evolutionWitnesses(ctx, evolution, parent);
+  const genders = evolution.genderTransitions ? unique(evolution.genderTransitions.filter(t => parent.genders.includes(t.from)).map(t => t.to)) : parent.genders;
+  for (const gender of genders) for (const witness of witnesses) {
+    const path: ProofPath = { ...parent, id: '', pokemonId: evolution.toPokemonId, formId: evolution.toFormId ?? null,
+      sourceIds: unique([...parent.sourceIds, ...witness.sourceIds]), evolutionIds: [...parent.evolutionIds, evolution.id],
+      genders: [gender], minimumLevel: witness.minimumLevel,
+      requiredLevel: Math.max(parent.requiredLevel, witness.minimumLevel, witness.requiredLevel), choices: mergeChoices([...parent.choices, ...witness.choices]),
+      firstMilestoneIds: [], coProductIds: evolution.coProductIds,
+      individuals: [...parent.individuals.map(p => p.origin === parent.outputOrigin && p.use === 'consume' ? { ...p,
+        stages: [...p.stages, `${to}:${gender}`], coProducts: evolution.coProductIds } : p), ...witness.individuals],
+      itemUses: [...parent.itemUses, ...witness.itemUses.map(u => u.ownerOrigin || u.acquisitionId ? u : { ...u,
+        token: `${parent.outputOrigin}:${evolution.id}:${u.token}`, ...(u.consumed?{ownerOrigin:parent.outputOrigin}:{}) })],
+      knownMoveIds: unique([...(parent.knownMoveIds ?? []), ...evolution.conditions
+        .filter(condition => condition.kind === 'known-move').map(condition => condition.moveId)]),
+      ancestors: unique([...parent.ancestors, from]), conditions: [...parent.conditions, ...evolution.conditions.map(condition => conditionText(condition, game.game))] };
+    path.claims = claimsFor(path);
+    facts.push(ctx.facts.fact(path));
+    for (const product of evolution.coProductIds) {
+      const profile = game.profiles.find(p => p.pokemonId === product)!;
+      const productGenders = parent.genders.filter(g=>profile.genders.includes(g));
+      const productPath: ProofPath = { ...path, id: '', pokemonId: product, formId: null, genders: productGenders.length?productGenders:profile.genders,
+        coProductIds: [evolution.toPokemonId], individuals: path.individuals.map(p => p.origin === parent.outputOrigin ? {
+          ...p, stages: [...p.stages.slice(0, -1), `${product}:${productGenders[0]??profile.genders[0]}`], coProducts: [evolution.toPokemonId] } : p) };
+      facts.push(ctx.facts.fact(productPath));
+    }
+  }
+  return facts;
 }

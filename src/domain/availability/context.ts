@@ -1,8 +1,8 @@
-import type { Boss, GameData, Milestone, PokemonProfile, PokemonSource, Requirement } from '../types';
+import type { Boss, GameData, Milestone, PokemonSource, Requirement } from '../types';
 import type { ProofPath } from '../proofs';
 import { mergeChoices, unique } from '../proofs';
 import { itemSourceWitnesses, usefulItemWitnesses } from './item-sources';
-import { usefulKey } from './path-info';
+import { factOf, type FactStore } from './facts';
 import type { Attempts } from './attempts';
 import type { PartnerPool } from './breeding';
 
@@ -68,7 +68,9 @@ export interface AccessContext {
   /** The pool of the previous round. It stays valid when that round found no new proof. */
   previousPartners?: PartnerPool;
   attempts: Attempts;
-  breedingProfiles?: Map<string, PokemonProfile>;
+  facts: FactStore;
+  /** Results that no Pokémon proof can change. They stay valid for the whole context. */
+  fixedRequirements: Map<string, Witness[]>;
 }
 
 /** The catch ceiling of the last reached ceiling milestone. */
@@ -121,20 +123,12 @@ export function accessRequirement(location: { requirements: Requirement }, recor
   return requirement;
 }
 
-const witnessKeys = new WeakMap<Witness[], string>();
-/** Describe the full content of a witness list, so equal lists from different contexts match. */
-export function witnessKey(witnesses: Witness[]): string {
-  let key = witnessKeys.get(witnesses);
-  if (key === undefined) { key = JSON.stringify(witnesses); witnessKeys.set(witnesses, key); }
-  return key;
-}
-
 export function requirementWitnesses(ctx: AccessContext, req: Requirement, seen = new Set<string>()): Witness[] {
   const key = seen.size ? `${requirementKey(req)}|${[...seen].sort().join('|')}` : requirementKey(req);
-  const cached = ctx.requirementCache?.get(key);
+  const cached = ctx.fixedRequirements.get(key) ?? ctx.requirementCache?.get(key);
   if (cached) return cached;
   const value = evaluateRequirement(ctx, req, seen);
-  ctx.requirementCache?.set(key, value);
+  (ctx.facts.isFixed(req) ? ctx.fixedRequirements : ctx.requirementCache)?.set(key, value);
   return value;
 }
 
@@ -160,7 +154,7 @@ function evaluateRequirement(ctx: AccessContext, req: Requirement, seen: Set<str
     return requirementWitnesses(ctx, capability.requirements, nextSeen);
   }
   if (req.kind === 'pokemon') {
-    return usefulPaths(ctx, ctx.paths.get(req.id) ?? []).map(path => ({ choices: path.choices,
+    return usefulPaths(ctx.paths.get(req.id) ?? []).map(path => ({ choices: path.choices,
       individuals: Array.from({ length: req.quantity }, (_, copy) => path.individuals.map(p => p.origin === path.outputOrigin && p.use === 'consume'
         ? { ...p, use: req.consumed ? p.use : 'retain' as const, ...(req.quantity>1?{copy}:{}) } : p)).flat(),
       itemUses: path.itemUses, sourceIds: path.sourceIds, minimumLevel: path.minimumLevel, requiredLevel: path.requiredLevel }));
@@ -185,13 +179,21 @@ function evaluateRequirement(ctx: AccessContext, req: Requirement, seen: Set<str
   }));
 }
 
+interface UsefulPaths { count: number; best: Map<number, ProofPath>; result: ProofPath[] }
+/** A list only grows at the end, so its length shows which proofs are new. */
+const usefulCache = new WeakMap<ProofPath[], UsefulPaths>();
+
 /** Keep every finite/choice alternative. Equivalent repeatable parents need one lowest-level witness. */
-export function usefulPaths(ctx: AccessContext, paths: ProofPath[]): ProofPath[] {
-  const useful = new Map<string, ProofPath>();
-  for (const path of paths) {
-    const key = usefulKey(path, ctx.resourceLimits);
-    const existing = useful.get(key);
-    if (!existing || path.minimumLevel < existing.minimumLevel) useful.set(key, path);
+export function usefulPaths(paths: ProofPath[]): ProofPath[] {
+  let known = usefulCache.get(paths);
+  if (known?.count === paths.length) return known.result;
+  if (!known) { known = { count: 0, best: new Map(), result: [] }; usefulCache.set(paths, known); }
+  for (; known.count < paths.length; known.count++) {
+    const path = paths[known.count];
+    const key = factOf(path).usefulKey;
+    const existing = known.best.get(key);
+    if (!existing || path.minimumLevel < existing.minimumLevel) known.best.set(key, path);
   }
-  return [...useful.values()];
+  known.result = [...known.best.values()];
+  return known.result;
 }

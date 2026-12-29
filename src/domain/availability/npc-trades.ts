@@ -11,7 +11,7 @@ export function anyTradeOffers(ctx: AccessContext): Witness[] {
   const free = paths.filter(path => !path.choices.length && !path.itemUses.length
     && path.individuals.length === 1 && ctx.resourceLimits[path.outputOrigin] === null)
     .sort((a, b) => a.minimumLevel - b.minimumLevel || a.outputOrigin.localeCompare(b.outputOrigin))[0];
-  const offers: ProofPath[] = free ? [free] : usefulPaths(ctx, paths);
+  const offers: ProofPath[] = free ? [free] : usefulPaths(paths);
   return offers.map(path => ({ choices: path.choices, individuals: path.individuals,
     itemUses: path.itemUses, sourceIds: path.sourceIds, minimumLevel: path.minimumLevel, requiredLevel: path.requiredLevel }));
 }

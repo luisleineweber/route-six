@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Attempts } from '../src/domain/availability/attempts';
+import { factStore } from '../src/domain/availability/facts';
 import { solve } from '../src/domain/availability/solve';
 import { getAvailability } from '../src/domain/availability';
 import { checkTeam } from '../src/domain/team/check-team';
@@ -77,12 +78,32 @@ describe('Reuse of earlier solved progress', () => {
     expect(later.done('evolution:treecko', 'open', 40)).toBe(0);
     expect(later.done('evolution:treecko', 'other key item', 15)).toBe(0);
 
-    const [parent, partner] = [{ signature: 'a' }, { signature: 'b' }];
-    expect(later.pair('egg', parent, partner, 'open')).toBe(true);
-    expect(later.pair('egg', parent, partner, 'open')).toBe(false);
+    const tried = new Set<number>();
+    expect(later.first(tried)).toBe(true);
+    expect(later.first(tried)).toBe(false);
     // A sibling context does not contain the proofs of the later context.
-    expect(new Attempts(earlier).pair('egg', parent, partner, 'open')).toBe(true);
-    expect(new Attempts(later).pair('egg', parent, partner, 'open')).toBe(false);
+    expect(new Attempts(earlier).first(tried)).toBe(true);
+    expect(new Attempts(later).first(tried)).toBe(false);
+  });
+
+  it('keeps the required level when two routes differ only in the level of their dependencies', () => {
+    const { game } = testGame();
+    const store = factStore(game);
+    const path = solve(game, game.milestones.find(row => row.id === 'gate')!, true).paths.get('treecko')![0];
+    const low = store.fact({ ...path, requiredLevel: 10 });
+    const high = store.fact({ ...path, requiredLevel: 40 });
+    expect(low.signature).toBe(high.signature);
+    expect([low.path.requiredLevel, high.path.requiredLevel]).toEqual([10, 40]);
+  });
+
+  it('gives the same proofs when sibling contexts share their facts', () => {
+    const [shared, fresh] = [testGame().game, testGame().game];
+    const at = (id: string) => shared.milestones.find(row => row.id === id)!;
+    solve(shared, at('future'), false, new Set(), 'sibling');
+    solve(shared, at('gate'), true, new Set(), 'other');
+    const paths = (context: AccessContext) => [...context.paths.values()].flat();
+    expect(paths(solve(shared, at('end'), true, new Set(), 'end')))
+      .toEqual(paths(solve(fresh, at('end'), true, new Set(), 'end')));
   });
 
   it('finds an evolution that a lower level limit blocked in the reused context', () => {

@@ -3,7 +3,7 @@ import { solve } from './solve';
 import { ancestors, levelLimitAt, limitsFor, nextBoss, type AccessContext } from './context';
 import { pokemonBlockers } from './blockers';
 import type { ProofPath } from '../proofs';
-import { pathInfo } from './path-info';
+import { clearFacts, factOf } from './facts';
 import { leaves } from '../requirements';
 import { pokemonSelections, selectionId } from '../pokemon-selection';
 import { isExclusionBlocker } from './exclusions';
@@ -101,10 +101,10 @@ export function getAvailability(data: Dataset, query: AvailabilityQuery): Result
     const unavailable = exclusionIndex >= 0;
     if (exclusionIndex > 0) blockers.unshift(...blockers.splice(exclusionIndex, 1));
     const firstMilestoneIds = firstPoints(game, [...new Set((now.length ? now : later).flatMap(p => p.firstMilestoneIds))]);
-    const canonical = new Map<string, ProofPath>();
-    const currentKeys = new Set(now.map(path => pathInfo(path).signature));
+    const canonical = new Map<number, ProofPath>();
+    const currentKeys = new Set(now.map(path => factOf(path).signature));
     const compact = (paths: ProofPath[], future = false) => paths.map(path => {
-      const key = pathInfo(path).signature;
+      const key = factOf(path).signature;
       const existing = canonical.get(key);
       if (existing) {
         aliases.set(path.id, existing.id);
@@ -147,4 +147,5 @@ export function availabilityContexts(game: GameData, query: AvailabilityQuery) {
 
 export function clearAvailabilityContexts(game: GameData) {
   contexts.delete(game);
+  clearFacts(game);
 }
