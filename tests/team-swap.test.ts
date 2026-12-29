@@ -14,7 +14,7 @@ import { SwapTeamDialog } from '../src/features/team/SwapTeamDialog';
 
 const card = (canAdd: boolean) => renderToStaticMarkup(createElement(GameContext, { value: emerald },
   createElement(PokemonCatalogueCard, {
-    selectionId: 'silcoon', progressPage: false, activeSlot: null,
+    selectionId: 'silcoon', activeSlot: null,
     canAdd, onAdd: () => {}, onSwap: () => {}, onDetails: () => {},
   })));
 

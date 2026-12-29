@@ -3,57 +3,44 @@
 /* Route Six loader */
 .loading-mark { display: block; flex-shrink: 0; overflow: visible; color: var(--accent-line); }
 .loading-mark-sm { width: 1.25rem; height: 1.25rem; }
-.loading-mark-md { width: 2.25rem; height: 2.25rem; }
+.loading-mark-md { width: 2rem; height: 2rem; }
 .loading-mark path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .loading-mark-track { opacity: 0.18; }
 .loading-mark-point { fill: currentColor; transform-box: fill-box; transform-origin: center; }
 
 /* Indeterminate bar */
-.game-loading-bar { position: relative; display: block; overflow: hidden; block-size: 0.25rem; border-radius: 999px; background: color-mix(in oklch, var(--bar-color) 16%, transparent); }
-.game-loading-bar::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 100%; border-radius: inherit; background: var(--bar-color); }
+.game-loading-bar { position: relative; display: block; overflow: hidden; block-size: 0.25rem; background: color-mix(in oklch, var(--bar-color) 16%, transparent); }
+.game-loading-bar::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 100%; background: var(--bar-color); }
 
 /* Placeholders */
-.skeleton-line { display: block; inline-size: 7rem; max-inline-size: 100%; block-size: 0.75rem; border-radius: 999px; background: var(--skeleton); }
-.skeleton-sprite { display: block; inline-size: min(5rem, 70%); aspect-ratio: 1; margin-block-end: 0.5rem; border-radius: 50%; background: var(--skeleton); }
+.skeleton-line { display: block; inline-size: 7rem; max-inline-size: 100%; block-size: 0.75rem; border-radius: var(--radius-full); background: var(--skeleton); }
+.skeleton-sprite { display: block; inline-size: min(5rem, 70%); aspect-ratio: 1; margin-block-end: var(--space-8); border-radius: 50%; background: var(--skeleton); }
 
 /* Status line for checks inside the page */
-.loading-note { display: flex; align-items: center; gap: 1rem; max-width: none; margin-top: 1rem; padding: 1rem 1.25rem; border-radius: var(--radius-tile); background: var(--accent-tint); }
-.loading-note-copy { display: grid; gap: 0.125rem; max-width: none; line-height: 1.4; }
-.loading-note-copy strong { color: var(--ink); font-size: 0.9375rem; font-weight: 600; }
-.loading-note-copy span { color: var(--muted); font-size: 0.8125rem; }
+.loading-note { display: flex; align-items: center; gap: var(--space-12); max-width: none; padding: var(--space-12) var(--space-16); border-radius: var(--radius-card); background: var(--accent-tint); }
+.loading-note-copy { display: grid; max-width: none; }
+.loading-note-copy span { color: var(--muted); font: var(--type-caption); }
 
-/* Game change */
+/* Notices about the game change share one place and one surface. */
+.game-loading-notice, .game-change-notice { position: fixed; inset-block-end: max(var(--space-16), env(safe-area-inset-bottom)); inset-inline-start: 50%; translate: -50% 0; z-index: 25; display: flex; align-items: center; gap: var(--space-16); width: max-content; max-width: calc(100% - 2 * var(--page-inset)); overflow: hidden; padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--elevation-3); }
+:is(.game-loading-notice, .game-change-notice) p { min-width: 0; overflow-wrap: anywhere; }
 /* The next game's accent, in the same role as --accent-line: the base fill on light surfaces, a light tone on dark ones. */
-.game-loading-notice { --next-accent: oklch(0.43 var(--next-chroma) var(--next-hue)); }
+.game-loading-notice { --next-accent: oklch(0.43 var(--next-chroma) var(--next-hue)); --bar-color: var(--next-accent); padding: var(--space-12) var(--space-16); }
 :root[data-theme="dark"] .game-loading-notice { --next-accent: oklch(0.8 calc(var(--next-chroma) * 0.7) var(--next-hue)); }
-.game-loading-notice { --bar-color: var(--next-accent); position: fixed; inset-block-end: max(1rem, env(safe-area-inset-bottom)); inset-inline-start: 50%; translate: -50% 0; z-index: 25; display: flex; align-items: center; gap: 1rem; width: max-content; max-width: calc(100% - 2rem); overflow: hidden; padding: 0.75rem 1.25rem 0.875rem 0.875rem; border-radius: var(--radius-tile); background: var(--surface); box-shadow: var(--shadow-ring), var(--shadow-notice); }
-.game-loading-notice .game-logo { flex-shrink: 0; width: 4.5rem; height: 2.25rem; object-fit: contain; }
-.game-loading-notice p { display: grid; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
-.game-loading-notice p > span { color: var(--muted); font-size: 0.8125rem; }
 .game-loading-notice .loading-mark { color: var(--next-accent); }
-.game-loading-notice .game-loading-bar { position: absolute; inset-inline: 0; inset-block-end: 0; border-radius: 0; }
+.game-loading-notice .game-loading-bar { position: absolute; inset-inline: 0; inset-block-end: 0; }
 .game-selector.is-loading > summary { cursor: progress; }
 .game-selector.is-loading > summary > .game-logo { opacity: 0.6; }
 .game-selector > summary > .loading-mark { color: var(--on-accent); }
-@media (max-width: 44rem) {
-  .game-selector > summary > .loading-mark { position: absolute; inset-inline-end: 0.75rem; inset-block-start: calc(50% - 0.625rem); }
-}
-@media (max-width: 30rem) {
-  .game-loading-notice p > span { display: none; }
-}
 
 /* Details dialog */
-.details-loading { display: grid; gap: 1rem; margin-top: var(--page-gap, 1.5rem); }
-.details-loading .loading-note { margin-top: 0; }
-.details-skeleton { display: grid; gap: 0.75rem; }
-.details-skeleton > div { display: grid; gap: 0.625rem; padding: 1rem; border-radius: var(--radius-tile); background: var(--tile); }
+.details-loading, .details-skeleton { display: grid; gap: var(--space-8); }
+.details-skeleton > div { display: grid; gap: var(--space-8); padding: var(--space-16); border-radius: var(--radius-card); background: var(--tile); }
 
 /* Catalogue cards while access is checked */
-.pokemon-card.skeleton { justify-content: center; min-height: 15rem; padding-block: 1.5rem; }
-@container catalogue (max-width: 39.999rem) {
-  .progress-catalogue .pokemon-card.skeleton { aspect-ratio: 1; min-height: 0; padding: 1rem 0.5rem; }
-  .pokemon-card.skeleton .skeleton-line:last-child { display: none; }
-}
+.catalogue > .loading-note { margin-block-end: var(--space-12); }
+.pokemon-card.skeleton { align-items: center; justify-content: center; gap: var(--space-8); min-height: 11.5rem; }
+@container catalogue (max-width: 39.999rem) { .pokemon-card.skeleton { min-height: 7.5rem; } }
 
 /* Export button */
 .secondary-button.is-busy:disabled { opacity: 1; cursor: progress; }

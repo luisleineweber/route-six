@@ -30,10 +30,10 @@ export function GameSelector({ gameId, loadingGameId, onChange }: { gameId: stri
       list.current.scrollTop += group.getBoundingClientRect().top - list.current.getBoundingClientRect().top - padding;
     }
   }} {...dismiss}>
-    <summary>
+    <summary title="Change game">
       <GameLogo gameId={gameId} />
-      <span className="selected-game"><strong>{selected.name}</strong><span>{loadingGameId ? 'Loading game…' : 'Change game'}</span></span>
-      {loadingGameId ? <LoadingMark size="sm" /> : <ChevronDown size={18} className="chevron" aria-hidden="true" />}
+      <span className="selected-game">{selected.name}<span className="sr-only">. {loadingGameId ? 'Loading game…' : 'Change game'}</span></span>
+      {loadingGameId ? <LoadingMark size="sm" /> : <ChevronDown size={16} className="chevron" aria-hidden="true" />}
     </summary>
     <div className="game-dropdown" role="region" aria-label="Choose a game">
       <div className="game-list" ref={list}>

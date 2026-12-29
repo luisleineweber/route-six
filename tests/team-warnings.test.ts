@@ -22,7 +22,7 @@ function blocked(members: [string, Blocker['code'], string][]): AvailabilitySnap
 }
 
 function render(snapshot: AvailabilitySnapshot, team: string[], target: 'current-progress' | 'whole-game' = 'current-progress') {
-  return renderToStaticMarkup(createElement(TeamWarnings, { snapshot, check: checkTeam(snapshot, team, target), team, target, onDetails: () => {} }));
+  return renderToStaticMarkup(createElement(TeamWarnings, { snapshot, check: checkTeam(snapshot, team, target), target, onDetails: () => {} }));
 }
 
 describe('team access warnings', () => {
@@ -60,7 +60,6 @@ describe('team access warnings', () => {
     }
     expect(html.match(/aria-haspopup="dialog"/g)).toHaveLength(3);
     expect(html.match(/type="button"/g)).toHaveLength(3);
-    expect(html).toContain('Select a Pokémon for access details.');
     expect(html).not.toContain('Long source review');
     expect(snapshot.entries.spiritomb.blockers[0].message).toBe('Long source review for Spiritomb.');
     expect(html).toContain('Player trades are excluded from this plan.');
@@ -91,7 +90,7 @@ describe('team access warnings', () => {
     const html = render(snapshot, ['suicune', 'entei', 'raikou', 'ho-oh', 'lugia', 'tyranitar']);
     expect(html).toContain('6 Pokémon unavailable for this plan');
     expect(html.match(/<li>/g)).toHaveLength(2);
-    expect(html.match(/class="team-issue-details"/g)).toHaveLength(6);
+    expect(html.match(/class="chip"/g)).toHaveLength(6);
     expect(html.indexOf('External event required')).toBeLessThan(html.indexOf('View Ho-Oh access details'));
     expect(html).not.toContain('source review');
   });
@@ -135,7 +134,6 @@ describe('team access warnings', () => {
     expect(html).toContain('This team needs a change');
     expect(html).toContain('Conflicting team choices');
     expect(html).not.toContain('Pokémon unavailable');
-    expect(html).not.toContain('Select a Pokémon for access details.');
     expect(html).not.toContain('<button');
   });
 
@@ -151,7 +149,6 @@ describe('team access warnings', () => {
     expect(current).not.toContain('<h4>');
     const html = render(result.value, ['ralts'], 'whole-game');
     expect(html).toContain('Team available over the whole game.');
-    expect(html).toContain('Ralts is available later.');
     expect(html).not.toContain('team-issue-list');
   });
 
@@ -180,17 +177,12 @@ describe('team access warnings', () => {
     expect(single).not.toContain('1 zekrom');
   });
 
-  it('keeps empty and successful teams quiet and informative', () => {
-    const empty = render(blocked([]), []);
-    expect(empty).toContain('Add a Pokémon to check team access.');
-    expect(empty).toContain('role="status"');
-    expect(empty).not.toContain('team-issue-list');
+  it('announces a successful team to screen readers only', () => {
     const { data, game } = fixture(['ralts']);
     source(game, 'wild-ralts', 'ralts');
     const result = getAvailability(data, { gameId: 'emerald', milestoneId: 'gate', respectLevelLimit: false });
     if (!result.ok) throw new Error('Fixture query failed');
     const html = render(result.value, ['ralts']);
-    expect(html).toContain('Team available at this point in the game.');
-    expect(html).not.toContain('team-issue-list');
+    expect(html).toBe('<p class="sr-only" role="status">Team available at this point in the game.</p>');
   });
 });

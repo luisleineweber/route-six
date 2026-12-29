@@ -28,11 +28,10 @@ export function PokemonSprite({ id, size = 'md' }: { id: string; size?: keyof ty
   return <img className="pokemon-sprite" src={assetUrl(profile.spriteSrc)} alt="" width={pixels} height={pixels} loading="lazy" />;
 }
 
-export function PokemonTypes({ id, compact = false, joined = false }: { id: string; compact?: boolean; joined?: boolean }) {
+export function PokemonTypes({ id, compact = false }: { id: string; compact?: boolean }) {
   const game = useGameData();
   const profile = selectionProfile(game, id);
-  const joinPair = joined && profile.types.length === 2;
-  return <div className={`type-list${joinPair ? ' joined-types' : ''}`} title={joinPair ? profile.types.map(typeName).join(' / ') : undefined}>
+  return <div className="type-list">
     {profile.types.map(type => <TypeBadge key={type} type={type} compact={compact} />)}
   </div>;
 }

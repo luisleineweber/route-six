@@ -148,7 +148,7 @@ describe('inline theme script in index.html', () => {
 });
 
 describe('theme stylesheet', () => {
-  const css = readFileSync('src/styles.css', 'utf8');
+  const css = readFileSync('src/styles/tokens.css', 'utf8');
 
   it('keeps one set of dark tokens behind data-theme', () => {
     expect(css).not.toContain('prefers-color-scheme');

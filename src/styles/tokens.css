@@ -1,0 +1,202 @@
+/* The design system. Every other stylesheet uses these values; tests/design-tokens.test.ts checks that. */
+:root {
+  color-scheme: light;
+
+  /* Space. The name is the size in pixels. */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+
+  /* Page rhythm: the inset of the page and the gap between its sections. */
+  --page-width: 84rem;
+  --page-inset: var(--space-16);
+  --page-gap: var(--space-16);
+
+  /* Text styles. Each one sets size, weight, and line height together. */
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --type-caption: 400 0.8125rem/1.25rem var(--font);
+  --type-caption-strong: 600 0.8125rem/1.25rem var(--font);
+  --type-body: 400 0.9375rem/1.5rem var(--font);
+  --type-body-strong: 600 0.9375rem/1.5rem var(--font);
+  --type-title: 600 1.125rem/1.5rem var(--font);
+  --type-heading: 600 1.5rem/2rem var(--font);
+  --type-input: var(--type-body);
+
+  /* Control heights: actions on cards, standard controls, and rows with two lines. */
+  --control-sm: 2rem;
+  --control: 2.5rem;
+  --control-lg: 3rem;
+  --control-xl: 3.5rem;
+
+  /* Radius. An inner corner is its outer corner minus the space between them: card 12 - 4 = 8. */
+  --radius-mark: 0.25rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-overlay: 1rem;
+  --radius-full: 999px;
+
+  /* Icon strokes keep one width at every icon size. */
+  --icon-stroke: 1.5px;
+
+  /* Motion. Fast for colour and opacity, move for position. */
+  --motion-fast: 150ms ease-out;
+  --motion-move: 200ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Surfaces: groups are told apart by tone and space, not by lines. */
+  --bg: oklch(0.975 0 0);
+  --surface: oklch(1 0 0);
+  --tile: oklch(0.95 0 0);
+  --tile-hover: oklch(0.92 0 0);
+
+  --ink: oklch(0.22 0 0);
+  --muted: oklch(0.47 0 0);
+  --control-line: oklch(0.6 0 0);
+
+  /* The selected game sets hue and chroma. Each theme derives its accent roles from them. */
+  --game-hue: 155;
+  --game-chroma: 0.11;
+  --accent: oklch(0.43 var(--game-chroma) var(--game-hue));
+  --accent-hover: color-mix(in oklch, var(--accent) 85%, black);
+  --accent-tint: color-mix(in oklch, var(--accent) 10%, white);
+  --accent-ink: var(--accent-hover);
+  --accent-line: var(--accent);
+  --on-accent: white;
+  /* Pressed chips, selected segments, switches, and text selection. */
+  --selected-fill: var(--accent);
+  --on-selected: var(--on-accent);
+
+  /* The header and the controls on it. */
+  --header-bg: var(--accent);
+  --header-control: oklch(0 0 0 / 0.16);
+  --header-control-hover: oklch(1 0 0 / 0.12);
+  --header-muted: oklch(1 0 0 / 0.85);
+  --nav-selected-bg: white;
+  --nav-selected-ink: var(--accent-ink);
+
+  /* Layers on the type-coloured sprite areas. */
+  --well-base: white;
+  --well-glow: oklch(1 0 0 / 0.55);
+  --glass: oklch(1 0 0 / 0.85);
+  /* Secondary text on type-tinted headers. */
+  --secondary-text-opacity: 0.75;
+
+  --ok: oklch(0.45 0.11 155);
+  --ok-bg: oklch(0.95 0.04 155);
+  --later: oklch(0.48 0.1 70);
+  --blocked: oklch(0.5 0.15 30);
+  --warning-bg: oklch(0.955 0.045 85);
+  --warning-ink: oklch(0.4 0.09 65);
+  --issue-line: oklch(0.62 0.14 65);
+  --danger-bg: oklch(0.957 0.032 28);
+  --danger-ink: oklch(0.42 0.14 28);
+
+  /* Defense chart marks. Stronger effects use stronger fills in both themes. */
+  --defense-mark: var(--tile);
+  --defense-mark-ink: var(--ink);
+  --defense-empty-line: oklch(0 0 0 / 0.16);
+  --defense-weak: oklch(0.8 0.11 28);
+  --defense-weak-ink: oklch(0.3 0.1 28);
+  --defense-double: oklch(0.55 0.17 28);
+  --defense-double-ink: white;
+  --defense-resist: oklch(0.86 0.06 240);
+  --defense-resist-ink: oklch(0.3 0.08 250);
+  --defense-immune: oklch(0.36 0.07 250);
+  --defense-immune-ink: white;
+
+  /* Loading placeholders and their moving shine. */
+  --skeleton: oklch(0.915 0 0);
+  --skeleton-shine: oklch(0.965 0 0);
+
+  /* Elevation: 1 at rest, 2 on hover, 3 for menus, dialogs, and notices.
+     The edge shadows mark where content scrolls below a pinned bar or above a footer. */
+  --elevation-1: 0 0 0 1px oklch(0 0 0 / 0.07), 0 1px 2px oklch(0 0 0 / 0.05);
+  --elevation-2: 0 0 0 1px oklch(0 0 0 / 0.1), 0 4px 12px oklch(0 0 0 / 0.1);
+  --elevation-3: 0 0 0 1px oklch(0 0 0 / 0.06), 0 16px 48px oklch(0 0 0 / 0.18);
+  --elevation-edge: 0 12px 16px -12px oklch(0 0 0 / 0.2);
+  --elevation-edge-up: 0 -12px 16px -12px oklch(0 0 0 / 0.2);
+  --backdrop: oklch(0.2 0 0 / 0.56);
+
+  /* State rings share one width, so a state never moves the layout. */
+  --ring-focus: 3px solid var(--accent-line);
+  --ring-selected: 0 0 0 2px var(--accent-line);
+  --ring-issue: 0 0 0 2px var(--issue-line);
+  --disabled-opacity: 0.45;
+}
+
+/* Dark surfaces stay neutral. Accent text and lines use a light tone of the game colour.
+   The inline script in index.html sets data-theme from the stored choice or the system. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: oklch(0.17 0 0);
+  --surface: oklch(0.22 0 0);
+  --tile: oklch(0.26 0 0);
+  --tile-hover: oklch(0.3 0 0);
+
+  --ink: oklch(0.93 0 0);
+  --muted: oklch(0.72 0 0);
+  --control-line: oklch(0.58 0 0);
+
+  --accent: oklch(0.45 var(--game-chroma) var(--game-hue));
+  /* Hover lifts the fill away from the dark page instead of sinking into it. */
+  --accent-hover: oklch(0.5 var(--game-chroma) var(--game-hue));
+  /* A direct value: mixing with achromatic grey in OKLCH pulls the hue to red. */
+  --accent-tint: oklch(0.28 calc(var(--game-chroma) * 0.35) var(--game-hue));
+  --accent-ink: oklch(0.8 calc(var(--game-chroma) * 0.7) var(--game-hue));
+  --accent-line: var(--accent-ink);
+  /* The dark fill is too close to the surfaces, so selection uses the light game tone. */
+  --selected-fill: var(--accent-ink);
+  --on-selected: var(--bg);
+
+  /* The header is the largest accent area, so it sits one step darker than buttons. */
+  --header-bg: oklch(0.37 var(--game-chroma) var(--game-hue));
+  --header-muted: oklch(1 0 0 / 0.95);
+  /* A light tab reads as selected on the dark header; a dark tab reads as a hole. */
+  --nav-selected-bg: oklch(0.95 0 0);
+  --nav-selected-ink: oklch(0.3 var(--game-chroma) var(--game-hue));
+
+  --well-base: oklch(0.22 0 none);
+  --well-glow: oklch(1 0 0 / 0.09);
+  --glass: oklch(0.17 0 0 / 0.8);
+  --secondary-text-opacity: 0.9;
+
+  --ok: oklch(0.78 0.12 155);
+  --ok-bg: oklch(0.3 0.05 155);
+  --later: oklch(0.8 0.11 75);
+  --blocked: oklch(0.74 0.14 30);
+  --warning-bg: oklch(0.25 0.025 80);
+  --warning-ink: oklch(0.86 0.1 85);
+  --issue-line: oklch(0.75 0.13 80);
+  --danger-bg: oklch(0.3 0.06 28);
+  --danger-ink: oklch(0.82 0.1 28);
+
+  --defense-empty-line: oklch(1 0 0 / 0.22);
+  --defense-weak: oklch(0.45 0.12 28);
+  --defense-weak-ink: oklch(0.94 0.03 28);
+  --defense-double: oklch(0.72 0.16 28);
+  --defense-double-ink: oklch(0.2 0.06 28);
+  --defense-resist: oklch(0.4 0.08 245);
+  --defense-resist-ink: oklch(0.93 0.03 245);
+  --defense-immune: oklch(0.86 0.06 245);
+  --defense-immune-ink: oklch(0.24 0.06 250);
+
+  --skeleton: var(--tile-hover);
+  --skeleton-shine: oklch(0.34 0 0);
+
+  /* A near-black page cannot show a drop shadow, so in-page surfaces use a thin light ring only. */
+  --elevation-1: 0 0 0 1px oklch(1 0 0 / 0.08);
+  --elevation-2: 0 0 0 1px oklch(1 0 0 / 0.2);
+  --elevation-3: 0 0 0 1px oklch(1 0 0 / 0.1), 0 16px 48px oklch(0 0 0 / 0.5);
+  --elevation-edge: 0 12px 16px -12px oklch(0 0 0 / 0.7);
+  --elevation-edge-up: 0 -12px 16px -12px oklch(0 0 0 / 0.7);
+  --backdrop: oklch(0 0 0 / 0.6);
+}
+
+/* Fingers need 44 pixels. Phones also need 16-pixel inputs, or the browser zooms on focus. */
+@media (pointer: coarse) { :root { --control-sm: 2.5rem; --control: 2.75rem; } }
+@media (max-width: 40rem) { :root { --type-heading: 600 1.25rem/1.75rem var(--font); --type-input: 400 1rem/1.5rem var(--font); } }
+@media (min-width: 60rem) { :root { --page-inset: var(--space-32); } }

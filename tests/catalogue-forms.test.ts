@@ -91,7 +91,9 @@ describe('Catalogue forms', () => {
     const html = render(kanto, snapshot, 'current-progress');
     expect(html.match(/<article\b/g)).toHaveLength(1);
     expect(html).toContain('/pokemon/rattata-alola.png');
-    expect(html).toContain('Now: Field');
+    // The Available now chip names the status, so the card shows only the source.
+    expect(html).toContain('<span>Field');
+    expect(html).not.toContain('Now: Field');
     expect(html).toContain('aria-label="Add Rattata (Alolan Form) to team"');
     expect(html).toContain('Available now or later<span class="chip-count">1</span>');
     expect(html).toContain('Available later<span class="chip-count">1</span>');

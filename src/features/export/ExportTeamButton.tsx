@@ -37,10 +37,10 @@ export function ExportTeamButton({ state, progressPage, snapshot }: {
   }
   return <div className="team-export">
     <button className={`secondary-button export-button${saved ? ' export-saved' : ''}${busy ? ' is-busy' : ''}`} disabled={disabled} aria-busy={busy} onClick={exportTeam}>
-      {busy ? <LoadingMark size="sm" /> : <span className="export-icons" aria-hidden="true"><Download size={18} className="export-icon" /><Check size={18} className="export-done-icon" /></span>}
-      <span className="export-label">{busy ? 'Creating PNG...' : 'Export team as PNG'}</span><span className="export-label-short">{busy ? 'Creating...' : 'Export PNG'}</span>
+      {busy ? <LoadingMark size="sm" /> : <span className="export-icons" aria-hidden="true"><Download size={16} className="export-icon" /><Check size={16} className="export-done-icon" /></span>}
+      <span className="export-label">{busy ? 'Creating…' : 'Export PNG'}</span>
     </button>
     <p className="sr-only" role="status">{saved ? 'Team PNG saved.' : ''}</p>
-    {error && <p className="small" role="alert">{error}</p>}
+    {error && <p role="alert">{error}</p>}
   </div>;
 }

@@ -40,7 +40,7 @@ export function AppHeader({ gameId, loadingGameId, onGameChange, page, onPageCha
           aria-current={page === id ? 'page' : undefined}
           title={description}
           onClick={() => onPageChange(id)}>
-          <Icon size={18} aria-hidden="true" />{name}
+          <Icon size={16} aria-hidden="true" />{name}
         </button>)}
       </nav>
       <ThemeToggle />

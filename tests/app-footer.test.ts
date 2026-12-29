@@ -27,13 +27,13 @@ it('does not link the site to itself, even when the site URL is set', () => {
   expect(renderFooter()).not.toContain('route-six.example');
 });
 
-it('links the GitHub repository in a new tab with a hidden mark and a label that phones hide visually', () => {
-  const link = renderFooter().match(/<a class="footer-github".*?<\/a>/)![0];
+it('links the GitHub repository in a new tab with a hidden mark', () => {
+  const link = renderFooter().match(/<a class="secondary-button".*?<\/a>/)![0];
   expect(link).toContain('href="https://github.com/luisleineweber/route-six"');
   expect(link).toContain('target="_blank" rel="noopener noreferrer"');
   expect(link).toContain('<svg');
   expect(link).toContain('aria-hidden="true"');
-  expect(link).toContain('<span class="footer-github-label">View on GitHub</span>');
+  expect(link).toContain('</svg>GitHub<span');
   expect(link).toContain('opens in a new tab');
 });
 

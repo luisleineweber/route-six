@@ -9,7 +9,7 @@ export function GameLoadingNotice({ gameId }: { gameId: string }) {
   if (!game) throw new Error(`Missing game: ${gameId}`);
   return <div className="game-loading-notice" role="status" style={{ '--next-hue': game.accent.hue, '--next-chroma': game.accent.chroma } as CSSProperties}>
     <GameLogo gameId={gameId} />
-    <p><strong>Loading {game.name}…</strong><span>Getting Pokémon, places, and progress points.</span></p>
+    <p><strong>Loading {game.name}…</strong></p>
     <LoadingMark size="sm" />
     <span className="game-loading-bar" aria-hidden="true" />
   </div>;

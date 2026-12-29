@@ -10,14 +10,14 @@ describe('Game selection', () => {
   it('keeps the current game in the trigger and shows the loader while another game loads', () => {
     const html = renderSelector('emerald', 'crystal');
     expect(html).toContain('class="game-selector is-loading"');
-    expect(html).toContain('<strong>Pokémon Emerald</strong><span>Loading game…</span>');
+    expect(html).toContain('Pokémon Emerald<span class="sr-only">. Loading game…</span>');
     expect(html).toContain('class="loading-mark loading-mark-sm"');
     expect(html).not.toContain('lucide-chevron-down');
   });
 
   it('keeps the selected game in the trigger and groups the library without a visible menu title', () => {
     const html = renderSelector();
-    expect(html).toContain('<strong>Pokémon Emerald</strong><span>Change game</span>');
+    expect(html).toContain('<span class="selected-game">Pokémon Emerald<span class="sr-only">. Change game</span></span>');
     expect(html).toContain('role="region" aria-label="Choose a game"');
     expect(html).not.toContain('game-menu-title');
     expect(html).not.toContain('game-menu-header');

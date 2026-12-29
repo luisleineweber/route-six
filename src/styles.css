@@ -1,257 +1,65 @@
-@import './styles/team-timeline.css';
+@import './styles/tokens.css';
 @import './styles/controls.css';
 @import './styles/header.css';
 @import './styles/settings.css';
 @import './styles/team.css';
 @import './styles/team-strip.css';
 @import './styles/team-bar.css';
+@import './styles/panels.css';
 @import './styles/analysis.css';
+@import './styles/team-timeline.css';
 @import './styles/catalogue.css';
 @import './styles/add-feedback.css';
-@import './styles/game-change-notice.css';
 @import './styles/details.css';
-@import './styles/swap-dialog.css';
 @import './styles/evolution.css';
-@import './styles/footer.css';
+@import './styles/swap-dialog.css';
 @import './styles/loading.css';
-
-:root {
-  color-scheme: light;
-
-  /* Surfaces: groups are told apart by tone and space, not by lines. */
-  --bg: oklch(0.975 0.003 95);
-  --surface: oklch(1 0 0);
-  --tile: oklch(0.948 0.005 95);
-  --tile-hover: oklch(0.926 0.006 95);
-
-  --ink: oklch(0.24 0.008 260);
-  --muted: oklch(0.47 0.008 260);
-  --control-line: oklch(0.6 0.008 260);
-
-  /* The selected game sets hue and chroma. Each theme derives its accent roles from them. */
-  --game-hue: 155;
-  --game-chroma: 0.11;
-  --accent: oklch(0.43 var(--game-chroma) var(--game-hue));
-  --accent-hover: color-mix(in oklch, var(--accent) 85%, black);
-  --accent-tint: color-mix(in oklch, var(--accent) 10%, white);
-  --accent-ink: var(--accent-hover);
-  --accent-line: var(--accent);
-  --on-accent: white;
-  --focus: var(--accent);
-  --nav-selected-bg: white;
-  --nav-selected-ink: var(--accent-ink);
-  --nav-selected-ring: 0 1px 3px oklch(0 0 0 / 0.18);
-  --nav-selected-muted: var(--muted);
-  /* Pressed chips, switches, and text selection. */
-  --selected-fill: var(--accent);
-  --on-selected: var(--on-accent);
-
-  /* Translucent layers on the type-coloured sprite areas. */
-  --tint-glow: oklch(1 0 0 / 0.55);
-  --glass: oklch(1 0 0 / 0.75);
-  --glass-strong: oklch(1 0 0 / 0.85);
-  --glass-soft: oklch(1 0 0 / 0.6);
-  --glass-faint: oklch(1 0 0 / 0.55);
-  /* Secondary text on the accent fill, and on type-tinted headers. */
-  --on-accent-soft: oklch(1 0 0 / 0.85);
-  --secondary-text-opacity: 0.75;
-
-  --ok: oklch(0.45 0.11 155);
-  --ok-bg: oklch(0.95 0.04 155);
-  --ok-line: oklch(0.45 0.11 155 / 0.45);
-  --later: oklch(0.48 0.1 70);
-  --blocked: oklch(0.5 0.15 30);
-  --warning-bg: oklch(0.955 0.045 85);
-  --warning-ink: oklch(0.4 0.09 65);
-  --issue-line: oklch(0.62 0.14 65);
-  --danger-bg: oklch(0.957 0.032 28);
-  --danger-ink: oklch(0.42 0.14 28);
-
-  /* Defense chart marks. Stronger effects use stronger fills in both themes. */
-  --defense-mark: oklch(0.94 0.004 95);
-  --defense-mark-ink: oklch(0.25 0.02 260);
-  --defense-empty-line: oklch(0.3 0.01 260 / 0.16);
-  --defense-weak: oklch(0.8 0.11 28);
-  --defense-weak-ink: oklch(0.3 0.1 28);
-  --defense-double: oklch(0.55 0.17 28);
-  --defense-double-ink: white;
-  --defense-resist: oklch(0.86 0.06 240);
-  --defense-resist-ink: oklch(0.3 0.08 250);
-  --defense-immune: oklch(0.36 0.07 250);
-  --defense-immune-ink: white;
-  --uncovered-line: oklch(0.55 0.01 260);
-
-  /* Loading placeholders and their moving shine. */
-  --skeleton: oklch(0.915 0 0);
-  --skeleton-shine: oklch(0.965 0 0);
-
-  --radius-control: 0.625rem;
-  --radius-tile: 1rem;
-  --shadow-ring: 0 0 0 1px oklch(0.3 0.01 260 / 0.07), 0 1px 2px oklch(0.3 0.01 260 / 0.05), 0 2px 6px oklch(0.3 0.01 260 / 0.04);
-  --shadow-panel: 0 1px 2px oklch(0.3 0.01 260 / 0.05), 0 4px 14px oklch(0.3 0.01 260 / 0.05);
-  --shadow-raised: 0 0 0 1px oklch(0.3 0.01 260 / 0.08), 0 2px 4px oklch(0.3 0.01 260 / 0.06), 0 8px 20px oklch(0.3 0.01 260 / 0.08);
-  --shadow-bar: 0 1px 0 oklch(0.3 0.01 260 / 0.04), 0 8px 18px -8px oklch(0.3 0.01 260 / 0.18);
-  --shadow-sticky: 0 10px 20px -12px oklch(0.3 0.01 260 / 0.22);
-  --shadow-footer: 0 -10px 18px -14px oklch(0.3 0.01 260 / 0.16);
-  --shadow-notice: 0 8px 24px oklch(0 0 0 / 0.12);
-  --shadow-knob: 0 1px 2px oklch(0 0 0 / 0.3);
-  --shadow-popover: 0 0 0 1px oklch(0 0 0 / 0.06), 0 0.5rem 1rem oklch(0 0 0 / 0.06), 0 1.5rem 3.5rem oklch(0 0 0 / 0.14);
-  --shadow-dropdown: 0 0 0 1px oklch(0 0 0 / 0.08), 0 0.75rem 2.5rem oklch(0 0 0 / 0.14);
-  --dialog-shadow: oklch(0.2 0.03 160 / 0.22);
-  --backdrop: oklch(0.22 0.02 260 / 0.58);
-  --page-width: 84rem;
-  --page-gap: 1.5rem;
-}
-
-/* Dark surfaces stay neutral. Accent text and lines use a light tone of the game colour.
-   The inline script in index.html sets data-theme from the stored choice or the system. */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: oklch(0.17 0 0);
-  --surface: oklch(0.22 0 0);
-  --tile: oklch(0.25 0 0);
-  --tile-hover: oklch(0.29 0 0);
-
-  --ink: oklch(0.93 0 0);
-  --muted: oklch(0.72 0 0);
-  --control-line: oklch(0.58 0 0);
-
-  --accent: oklch(0.45 var(--game-chroma) var(--game-hue));
-  /* The header is the largest accent area, so it sits one step darker than buttons. */
-  --header-bg: oklch(0.37 var(--game-chroma) var(--game-hue));
-  /* Hover lifts the fill away from the dark page instead of sinking into it. */
-  --accent-hover: oklch(0.5 var(--game-chroma) var(--game-hue));
-  /* A direct value: mixing with achromatic grey in OKLCH pulls the hue to red. */
-  --accent-tint: oklch(0.28 calc(var(--game-chroma) * 0.35) var(--game-hue));
-  --accent-ink: oklch(0.8 calc(var(--game-chroma) * 0.7) var(--game-hue));
-  --accent-line: var(--accent-ink);
-  --focus: var(--accent-ink);
-  /* A light tab reads as selected on the dark header; a dark tab reads as a hole. */
-  --nav-selected-bg: oklch(0.95 0 0);
-  --nav-selected-ink: oklch(0.3 var(--game-chroma) var(--game-hue));
-  --nav-selected-ring: 0 1px 3px oklch(0 0 0 / 0.3);
-  --nav-selected-muted: oklch(0.45 0 0);
-  /* The dark fill is too close to the surfaces, so selection uses the light game tone. */
-  --selected-fill: var(--accent-ink);
-  --on-selected: var(--bg);
-
-  --tint-glow: oklch(1 0 0 / 0.09);
-  --glass: oklch(0.17 0 0 / 0.7);
-  --glass-strong: oklch(0.17 0 0 / 0.8);
-  --glass-soft: oklch(0.17 0 0 / 0.6);
-  --glass-faint: oklch(0.17 0 0 / 0.55);
-  /* The dark accent and tint surfaces are lighter, so secondary text needs more opacity for 4.5:1. */
-  --on-accent-soft: oklch(1 0 0 / 0.95);
-  --secondary-text-opacity: 0.9;
-
-  --ok: oklch(0.78 0.12 155);
-  --ok-bg: oklch(0.3 0.05 155);
-  --ok-line: oklch(0.78 0.12 155 / 0.45);
-  --later: oklch(0.8 0.11 75);
-  --blocked: oklch(0.74 0.14 30);
-  --warning-bg: oklch(0.25 0.025 80);
-  --warning-ink: oklch(0.86 0.1 85);
-  --issue-line: oklch(0.75 0.13 80);
-  --danger-bg: oklch(0.3 0.06 28);
-  --danger-ink: oklch(0.82 0.1 28);
-
-  --defense-mark: oklch(0.265 0 0);
-  --defense-mark-ink: oklch(0.9 0 0);
-  --defense-empty-line: oklch(1 0 0 / 0.22);
-  --defense-weak: oklch(0.45 0.12 28);
-  --defense-weak-ink: oklch(0.94 0.03 28);
-  --defense-double: oklch(0.72 0.16 28);
-  --defense-double-ink: oklch(0.2 0.06 28);
-  --defense-resist: oklch(0.4 0.08 245);
-  --defense-resist-ink: oklch(0.93 0.03 245);
-  --defense-immune: oklch(0.86 0.06 245);
-  --defense-immune-ink: oklch(0.24 0.06 250);
-  --uncovered-line: oklch(0.62 0 0);
-
-  --skeleton: var(--tile-hover);
-  --skeleton-shine: oklch(0.34 0 0);
-
-  /* Flat surfaces: a near-black page cannot show a drop shadow, so in-page surfaces use a thin light ring only. */
-  --shadow-ring: 0 0 0 1px oklch(1 0 0 / 0.08);
-  --shadow-panel: 0 0 0 1px oklch(1 0 0 / 0.06);
-  --shadow-raised: 0 0 0 1px oklch(1 0 0 / 0.16);
-  --shadow-bar: 0 8px 18px -8px oklch(0 0 0 / 0.6);
-  --shadow-sticky: 0 10px 20px -12px oklch(0 0 0 / 0.7);
-  --shadow-footer: 0 -12px 22px -14px oklch(0 0 0 / 0.7);
-  --shadow-notice: 0 8px 24px oklch(0 0 0 / 0.5);
-  --shadow-popover: 0 0 0 1px oklch(1 0 0 / 0.1), 0 0.5rem 1rem oklch(0 0 0 / 0.3), 0 1.5rem 3.5rem oklch(0 0 0 / 0.5);
-  --shadow-dropdown: 0 0 0 1px oklch(1 0 0 / 0.1), 0 0.75rem 2.5rem oklch(0 0 0 / 0.5);
-  --dialog-shadow: oklch(0 0 0 / 0.5);
-  --backdrop: oklch(0 0 0 / 0.6);
-}
-
-/* Sprite areas take each type colour from the element's --tint-a and --tint-b:
-   a mix with white in light mode and with the dark surface in dark mode. */
-:is(.sprite-well, .strip-slot, .dialog-head) {
-  --well-glow: var(--tint-glow);
-  --well-a: color-mix(in oklch, var(--tint-a) 34%, white);
-  --well-b: color-mix(in oklch, var(--tint-b) 34%, white);
-}
-:root[data-theme="dark"] :is(.sprite-well, .strip-slot, .dialog-head) {
-  --well-a: color-mix(in oklch, var(--tint-a) 34%, oklch(0.22 0 none));
-  --well-b: color-mix(in oklch, var(--tint-b) 34%, oklch(0.22 0 none));
-}
+@import './styles/footer.css';
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: calc(1.5rem + var(--team-bar-height, 0px)); }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font: 0.9375rem/1.55 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-}
+html { scroll-padding-top: calc(var(--space-24) + var(--team-bar-height, 0px)); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--type-body); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 button, input, select { font: inherit; }
-button, a, input, select { -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; }
+button, a, input, select, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 /* Buttons are controls, not text to copy: a double click or long press must not select their labels. */
-button { user-select: none; }
-button:disabled { cursor: not-allowed; opacity: 0.45; }
-button, a { touch-action: manipulation; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button, summary { cursor: pointer; user-select: none; }
+button:disabled { cursor: not-allowed; opacity: var(--disabled-opacity); }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+:focus-visible { outline: var(--ring-focus); outline-offset: 2px; }
 a { color: var(--accent-ink); text-underline-offset: 0.2em; }
 h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
-h1 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
-h2 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; text-wrap: balance; }
-h3 { font-size: 1rem; line-height: 1.3; font-weight: 600; }
-h4 { font-size: 0.9375rem; font-weight: 600; }
-p { text-wrap: pretty; max-width: 68ch; }
-ul, ol { margin: 0; padding-inline-start: 1.25rem; }
+h1 { font: var(--type-heading); letter-spacing: -0.01em; }
+h2 { font: var(--type-title); }
+h3, h4 { font: var(--type-body-strong); }
+strong { font-weight: 600; }
+p { max-width: 68ch; text-wrap: pretty; }
+ul, ol { margin: 0; padding-inline-start: var(--space-24); }
 ::selection { background: var(--selected-fill); color: var(--on-selected); }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.small { font-size: 0.8125rem; }
+.lucide { flex-shrink: 0; stroke-width: var(--icon-stroke); }
+.lucide > * { vector-effect: non-scaling-stroke; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.small { font: var(--type-caption); }
 .muted { color: var(--muted); }
 
-.skip-link { position: fixed; inset-block-start: -5rem; inset-inline-start: 1rem; z-index: 30; padding: 0.75rem 1.25rem; border-radius: var(--radius-control); background: var(--surface); box-shadow: var(--shadow-ring); font-weight: 600; }
-.skip-link:focus { inset-block-start: 1rem; }
+/* Every interactive element answers a hover in the same time. Press feedback belongs to buttons with a visible shape. */
+button, a, summary, input, .segment, .team-slot, .team-bar-card, .pokemon-card { transition: background-color var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast), box-shadow var(--motion-fast), opacity var(--motion-fast), scale var(--motion-fast); }
 
-.header-inner, .app-shell { max-width: var(--page-width); margin-inline: auto; padding-inline: 1.25rem; }
+.skip-link { position: fixed; inset-block-start: -5rem; inset-inline-start: var(--space-16); z-index: 30; padding: var(--space-12) var(--space-16); border-radius: var(--radius-control); background: var(--surface); font: var(--type-body-strong); }
+.skip-link:focus { inset-block-start: var(--space-16); box-shadow: var(--elevation-3); }
 
-.app-shell { display: grid; gap: 1rem; align-items: start; padding-block: 0.75rem 3rem; }
-main { min-width: 0; outline: none; }
-main > * + * { margin-top: var(--page-gap); }
-main > .section-heading:first-child { margin-bottom: 0.5rem; }
-main > .section-heading:first-child + * { margin-top: 0; }
-main > :is(.phone-disclosure, .team-preview) + *, main > .team-section + .analysis { margin-top: 0.75rem; }
-main > .error-message { margin-top: 0; margin-bottom: 1.25rem; }
-main > .error-message + * { margin-top: 0; }
+.header-inner, .app-shell, .footer-inner { max-width: var(--page-width); margin-inline: auto; padding-inline: var(--page-inset); }
+.app-shell { display: grid; gap: var(--page-gap); align-items: start; padding-block: var(--space-16) var(--space-48); }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--page-gap); min-width: 0; outline: none; }
 
-.error-message { padding: 1.25rem; border-radius: var(--radius-tile); background: var(--danger-bg); color: var(--ink); }
+.error-message { display: grid; justify-items: start; gap: var(--space-8); padding: var(--space-16); border-radius: var(--radius-card); background: var(--danger-bg); }
 .error-message strong { color: var(--danger-ink); }
-.error-message p { overflow-wrap: anywhere; margin-block: 0.5rem 1rem; }
-.plan-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding: 0.75rem; padding-inline-start: 1rem; border-radius: var(--radius-tile); background: var(--warning-bg); color: var(--ink); }
-.plan-notice > svg { flex-shrink: 0; color: var(--warning-ink); }
-.plan-notice p { flex: 1 1 16rem; min-width: 0; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.error-message p { overflow-wrap: anywhere; }
+.plan-notice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16); border-radius: var(--radius-card); background: var(--warning-bg); }
+.plan-notice > svg { color: var(--warning-ink); }
+.plan-notice p { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; }
 .plan-notice .secondary-button { margin-inline-start: auto; }
-.startup-error { max-width: 40rem; margin: 4rem auto; padding-inline: 1.5rem; }
-.startup-error p { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: 1rem; }
+.startup-error { max-width: 40rem; margin: var(--space-48) auto; padding-inline: var(--page-inset); }
+.startup-error p { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: var(--space-16); }
 
-@media (min-width: 60rem) {
-  .header-inner, .app-shell { padding-inline: 2rem; }
-}
-@media (max-width: 40rem) { :root { --page-gap: 0.75rem; } main > :is(.phone-disclosure, .team-preview) + *, main > .team-section + .analysis { margin-top: 0.25rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

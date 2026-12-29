@@ -29,7 +29,6 @@ import { PokemonSearch } from './features/progress/PokemonSearch';
 import { AcquisitionDetails } from './components/AcquisitionDetails';
 import { ExportTeamButton } from './features/export/ExportTeamButton';
 import { GameLoadingNotice } from './components/GameLoadingNotice';
-import { LoadingNote } from './components/Loading';
 
 export default function App({ initialGame }: { initialGame: GameData }) {
   const [state,dispatch] = useReducer(plannerReducer,initialGame,createInitialState);
@@ -157,25 +156,29 @@ export default function App({ initialGame }: { initialGame: GameData }) {
   };
   const settingsSummary = [progressCheckpointOptions(game).find(point => point.id === state.milestoneId)?.title,
     state.target === 'whole-game' ? 'Whole game' : 'At this point', state.respectLevelLimit ? 'Level limits' : 'No level limits'].filter(Boolean).join(' · ');
+  const teamTitle = planNotice.selectedName || (planNotice.preview ? 'Shared team' : 'New team');
   return <GameContext value={game}>
     <a className="skip-link" href="#main">Skip to planner</a>
     <AppHeader gameId={state.gameId} loadingGameId={loadingGameId} onGameChange={selectGame} page={page} onPageChange={setPage} />
     {loadingGameId ? <GameLoadingNotice gameId={loadingGameId} /> : canUndoGame && <div className="game-change-notice" role="group" aria-label="Game change">
       <p>Switched to <strong>{game.game.name}</strong>.</p>
-      <button ref={undoButton} type="button" className="secondary-button" onClick={() => { planNotice.noteEdit(); gameSelection.undo(); }}><Undo2 size={17} aria-hidden="true" />Undo</button>
+      <button ref={undoButton} type="button" className="secondary-button" onClick={() => { planNotice.noteEdit(); gameSelection.undo(); }}><Undo2 size={16} aria-hidden="true" />Undo</button>
     </div>}
     {!progressUnavailable && <TeamBar team={state.team} teamRef={teamSlots} activeSlot={activeSlot} onChoose={choose} onDetails={setDetails} onRemove={remove} />}
     <div className="app-shell" aria-busy={loadingGameId !== null}>
-      {planNotice.notice && <div className="plan-notice" role="status"><CircleAlert size={18} aria-hidden="true" /><p>{planNotice.notice}</p><button type="button" className="secondary-button" onClick={planNotice.dismissNotice}>Dismiss</button></div>}
+      {planNotice.notice && <div className="plan-notice" role="status"><CircleAlert size={16} aria-hidden="true" /><p>{planNotice.notice}</p><button type="button" className="secondary-button" onClick={planNotice.dismissNotice}>Dismiss</button></div>}
       {gameError && <div className="error-message" role="alert"><strong>The selected game could not load.</strong><p>{gameError}</p><p>Select the game again to retry.</p></div>}
       <main ref={main} id="main" tabIndex={-1}>
-        <div className="section-heading planner-heading"><h1>{page === 'team' ? 'Team Planner' : 'Progress Planner'}</h1>
+        {/* The selected tab already shows the planner's name, so the visible title is the team. */}
+        <h1 className="sr-only">{page === 'team' ? 'Team Planner' : 'Progress Planner'}</h1>
+        <div className="page-heading">
           {(planNotice.preview ? planNotice.teams.length > 0 : team.length > 0 || planNotice.teams.length > 1)
-            && <TeamMenu teams={planNotice.teams} selectedName={planNotice.selectedName} onOpen={item => planNotice.openTeam(item, game)} onSave={planNotice.preview ? undefined : planNotice.saveCopy} />}
+            ? <TeamMenu teams={planNotice.teams} title={teamTitle} selectedName={planNotice.selectedName} onOpen={item => planNotice.openTeam(item, game)} onSave={planNotice.preview ? undefined : planNotice.saveCopy} />
+            : <p className="team-title"><span>{teamTitle}</span></p>}
           {/* An empty team has nothing to export. Its link still carries the Progress settings. */}
           {(team.length > 0 || page === 'progress') && <div className="planner-actions"><CopyPlanLinkButton state={state} page={page} />{!progressUnavailable && team.length > 0 && <ExportTeamButton key={page} state={state} progressPage={progressPage} snapshot={snapshot} />}</div>}</div>
         {planNotice.preview && <div className="team-preview">
-          <p className="preview-note"><Eye size={18} aria-hidden="true" /><span><strong>Shared team preview.</strong> Your own teams stay unchanged until you save this one.</span></p>
+          <p className="preview-note"><Eye size={16} aria-hidden="true" /><span><strong>Shared team preview.</strong> Your own teams stay unchanged until you save this one.</span></p>
           <SaveTeamForm label="Save as my team" fallbackName="Shared team" placeholder="Shared team" primary onSave={planNotice.saveCopy} />
         </div>}
         {progressPage && <PhoneDisclosure label="Planner settings" summary={settingsSummary}><PlannerSettings state={state} dispatch={dispatch} /></PhoneDisclosure>}
@@ -183,7 +186,7 @@ export default function App({ initialGame }: { initialGame: GameData }) {
         {game.game.planner === null && <p className="field-hint" role="status">You can still use the Team Planner for {game.game.name}. Progress planning is not available yet.</p>}
         {progressPage && error && <div className="error-message" role="alert"><strong>The guide could not check access.</strong><p>{error}</p><button type="button" className="secondary-button" onClick={retry}>Check again</button></div>}
         <TeamEditor team={state.team} teamRef={teamSlots} issues={issues} snapshot={progressPage ? snapshot : null} progressPage={progressPage} activeSlot={activeSlot} onChoose={choose} onDetails={setDetails} onRemove={remove}>
-          {progressPage && team.length > 0 && (snapshot && teamCheck ? <TeamWarnings snapshot={snapshot} check={teamCheck} team={team} target={state.target} onDetails={setDetails} /> : <LoadingNote title="Checking team access…" detail={state.respectLevelLimit ? 'Using the level limit for each team member.' : 'Checking without the level limit.'} />)}
+          {progressPage && team.length > 0 && (snapshot && teamCheck ? <TeamWarnings snapshot={snapshot} check={teamCheck} target={state.target} onDetails={setDetails} /> : <p className="sr-only" role="status">Checking team access…</p>)}
         </TeamEditor>
         {progressPage && !error && <TeamTimeline snapshot={snapshot} team={state.team} onDetails={setDetails} />}
         {page==='team' && team.length > 0 && <TypeAnalysis team={state.team} />}
